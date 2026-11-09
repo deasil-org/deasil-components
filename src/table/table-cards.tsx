@@ -1,11 +1,11 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { isValidElement } from "react";
 import type { Key, Selection } from "react-aria-components";
 import { ToggleButton } from "../button/index.ts";
 import { Checkbox } from "../check/index.ts";
 import { useStrings } from "../i18n/use-strings.ts";
 import { Icon } from "../icons/index.ts";
 import { Select } from "../select/index.ts";
+import { textOf } from "../shared/text-of.ts";
 import type { TableColumn, TableProps, TableSort } from "./table.tsx";
 
 interface TableCardsProps<T>
@@ -20,14 +20,6 @@ interface TableCardsProps<T>
 /** Every key of `keys` when it stands for all of `all`. */
 function expand(keys: Selection, all: string[]): Set<Key> {
   return keys === "all" ? new Set(all) : new Set(keys);
-}
-
-/** The text a node shows, read from strings, numbers and the children of elements. */
-function textOf(node: React.ReactNode): string {
-  if (typeof node === "string" || typeof node === "number") return String(node);
-  if (Array.isArray(node)) return node.map(textOf).join("");
-  if (isValidElement<{ children?: React.ReactNode }>(node)) return textOf(node.props.children);
-  return "";
 }
 
 /** The row name for its checkbox: `rowLabel`, else the first cell text, else its 1-based position. */

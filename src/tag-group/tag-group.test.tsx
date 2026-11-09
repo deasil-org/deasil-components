@@ -134,3 +134,49 @@ describe("TagGroup", () => {
     expect(TAG_CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
   });
 });
+
+describe("TagGroup remove button names", () => {
+  it("reads the text out of mixed children", () => {
+    render(
+      <TagGroup label="Filters" onRemove={() => {}}>
+        <Tag id="a">Country · {"Ada"}</Tag>
+      </TagGroup>,
+    );
+    expect(screen.getByRole("button", { name: "Remove filter Country · Ada" })).toBeInTheDocument();
+  });
+
+  it("reads numeric children", () => {
+    render(
+      <TagGroup label="Filters" onRemove={() => {}}>
+        <Tag id="a">{42}</Tag>
+      </TagGroup>,
+    );
+    expect(screen.getByRole("button", { name: "Remove filter 42" })).toBeInTheDocument();
+  });
+
+  it("lets an explicit textValue win", () => {
+    render(
+      <TagGroup label="Filters" onRemove={() => {}}>
+        <Tag id="a" textValue="Country">
+          <b>France</b>
+        </Tag>
+      </TagGroup>,
+    );
+    expect(screen.getByRole("button", { name: "Remove filter Country" })).toBeInTheDocument();
+  });
+
+  it.each([
+    ["fr-FR", "Retirer le filtre Pays"],
+    ["es-ES", "Quitar el filtro Pays"],
+    ["pt-BR", "Remover o filtro Pays"],
+  ])("says it in %s", (locale, name) => {
+    render(
+      <I18nProvider locale={locale}>
+        <TagGroup label="Filters" onRemove={() => {}}>
+          <Tag id="a">Pays</Tag>
+        </TagGroup>
+      </I18nProvider>,
+    );
+    expect(screen.getByRole("button", { name })).toBeInTheDocument();
+  });
+});

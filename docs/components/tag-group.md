@@ -46,7 +46,7 @@ import { Tag, TagGroup } from "deasil-components";
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `id` | `Key` | | The tag's key. |
-| `textValue` | `string` | the children, when text | Names the tag, and fills `{filter}` in the remove button's name. Give it when the children are not plain text. |
+| `textValue` | `string` | the text read from the children | Names the tag, and fills `{filter}` in the remove button name. Wins over the children, so give it when the text is not what you want read. |
 | `isDisabled` | `boolean` | `false` | |
 
 Every other prop keeps React Aria's name: `selectionMode`, `selectedKeys`, `defaultSelectedKeys`,

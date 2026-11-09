@@ -165,12 +165,19 @@
     font-weight: var(--dc-font-weight-bold);
   }
 
-  /* A duration token of 0 does not stop an infinite loop, so stop it outright
-     and show the unknown length as a static, part-filled bar. */
+  /* A duration token of 0 does not stop an infinite loop, so stop it outright.
+     A static part-filled bar would read as a value, so unknown length is a
+     full-width striped fill instead. */
   @media (prefers-reduced-motion: reduce) {
     .dc-progress[data-indeterminate] .dc-progress-fill {
       animation: none;
       transform: none;
+      inline-size: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--dc-color-accent) 0 var(--dc-space-2),
+        var(--dc-color-neutral-soft) var(--dc-space-2) var(--dc-space-3)
+      );
     }
   }
 
@@ -187,6 +194,14 @@
     .dc-progress[data-tone] .dc-progress-fill {
       background: Highlight;
       border-inline-end: var(--dc-border-width) solid CanvasText;
+    }
+
+    /* Gradients may be dropped too, so unknown length is a dashed edge across
+       the full track. */
+    .dc-progress[data-indeterminate][data-tone] .dc-progress-fill {
+      inline-size: 100%;
+      background: transparent;
+      border: var(--dc-border-width) dashed CanvasText;
     }
 
     .dc-meter-mark::before {

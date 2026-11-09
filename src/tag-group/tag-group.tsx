@@ -10,6 +10,7 @@ import {
   type TagProps as AriaTagProps,
 } from "react-aria-components";
 import { useStrings } from "../i18n/index.ts";
+import { textOf } from "../shared/text-of.ts";
 import { Icon } from "../icons/index.ts";
 import "./tag-group.css";
 
@@ -47,11 +48,11 @@ export function TagGroup({ label, hideLabel, emptyState, children, className, ..
   );
 }
 
-/** One tag in a `TagGroup`. Give `textValue` when the children are not plain text. */
+/** One tag in a `TagGroup`. The text is read from the children; give `textValue` to name it otherwise. */
 export function Tag({ children, className, textValue, ...props }: TagProps) {
   const t = useStrings();
   const removeId = useId();
-  const text = textValue ?? (typeof children === "string" ? children : undefined);
+  const text = textValue ?? textOf(children);
   return (
     <AriaTag {...props} textValue={text} className={className ? `dc-tag ${className}` : "dc-tag"}>
       {({ allowsRemoving, isSelected }) => (

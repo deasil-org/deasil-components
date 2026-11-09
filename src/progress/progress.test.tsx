@@ -156,3 +156,18 @@ describe("progress styles", () => {
     expect(CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
   });
 });
+
+describe("indeterminate without a false value", () => {
+  it("draws a full-width striped fill under reduced motion, from tokens", () => {
+    const reduced = CSS.slice(CSS.indexOf("@media (prefers-reduced-motion: reduce)"));
+    const block = reduced.slice(0, reduced.indexOf("@media (forced-colors"));
+    expect(block).toMatch(/inline-size:\s*100%/);
+    expect(block).toMatch(/repeating-linear-gradient\([^;]*var\(--dc-color-accent\)[^;]*var\(--dc-color-neutral-soft\)/s);
+  });
+
+  it("draws a dashed CanvasText border across the full track in forced colours", () => {
+    const forced = CSS.slice(CSS.indexOf("@media (forced-colors: active)"));
+    expect(forced).toMatch(/\[data-indeterminate\][^{]*\{[^}]*inline-size:\s*100%/s);
+    expect(forced).toMatch(/\[data-indeterminate\][^{]*\{[^}]*border[^;]*dashed\s+CanvasText/s);
+  });
+});
