@@ -1,0 +1,28 @@
+@layer dc.components {
+  .dc-spinner {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .dc-spinner::before {
+    content: "";
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: dc-spin 800ms linear infinite;
+  }
+
+  @keyframes dc-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dc-spinner::before {
+      animation: none;
+    }
+  }
+}

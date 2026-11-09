@@ -56,6 +56,13 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       ]}
     />
   ),
+  TextField: () => (
+    <main.TextField label="Name" description="Shown on invoices" maxLength={40} showValid isPending />
+  ),
+  SearchField: () => <main.SearchField label="Search" defaultValue="usage" />,
+  NumberField: () => (
+    <main.NumberField label="Seats" defaultValue={3} formatOptions={{ style: "decimal" }} />
+  ),
   Icon: () => <Icon icon={Search} label="Search" />,
   FieldLabel: () => <FieldLabel necessity="required">Email</FieldLabel>,
   FieldDescription: () => <FieldDescription>Help text</FieldDescription>,

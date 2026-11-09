@@ -2,11 +2,10 @@ import type { ReactNode } from "react";
 import {
   Button as AriaButton,
   Link as AriaLink,
-  ProgressBar,
   type ButtonProps as AriaButtonProps,
   type LinkProps as AriaLinkProps,
 } from "react-aria-components";
-import { useStrings } from "../i18n/index.ts";
+import { Spinner } from "./spinner.tsx";
 import "./button.css";
 
 export type ButtonVariant = "solid" | "soft" | "outlined" | "plain";
@@ -51,17 +50,10 @@ function Content({
   loadingLabel,
   children,
 }: Pick<ButtonStyleProps, "isPending" | "loadingLabel" | "children">) {
-  const t = useStrings();
   return (
     <>
       <span className="dc-button-label">{children}</span>
-      {isPending ? (
-        <ProgressBar
-          isIndeterminate
-          aria-label={loadingLabel ?? t("loading")}
-          className="dc-button-spinner"
-        />
-      ) : null}
+      {isPending ? <Spinner label={loadingLabel} className="dc-button-spinner" /> : null}
     </>
   );
 }

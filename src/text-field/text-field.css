@@ -1,0 +1,127 @@
+@layer dc.components {
+  .dc-field {
+    display: grid;
+    gap: var(--dc-space-2);
+    min-width: 0;
+  }
+
+  /* The input fills the box; the box draws the border and the focus ring. */
+  .dc-field-input {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: var(--dc-space-2) 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+  }
+
+  .dc-field-input::placeholder {
+    color: var(--dc-color-text-muted);
+    opacity: 1;
+  }
+
+  .dc-field-input:disabled {
+    cursor: not-allowed;
+  }
+
+  /* A multi-line field grows with its text up to eight lines, then scrolls.
+     Where field-sizing is unsupported it stays at its three rows and scrolls. */
+  .dc-field-input[data-multiline] {
+    box-sizing: border-box;
+    field-sizing: content;
+    min-block-size: calc(3 * var(--dc-text-md-line-height) * 1em + 2 * var(--dc-space-2));
+    max-block-size: calc(8 * var(--dc-text-md-line-height) * 1em + 2 * var(--dc-space-2));
+    overflow-y: auto;
+    resize: none;
+  }
+
+  .dc-field:has(.dc-field-input[data-multiline]) .dc-field-group {
+    align-items: flex-start;
+  }
+
+  .dc-field[data-readonly] .dc-field-group {
+    background: var(--dc-color-surface-raised);
+  }
+
+  .dc-field-group[data-valid] {
+    border-color: var(--dc-color-success);
+  }
+
+  .dc-field-valid {
+    color: var(--dc-color-success);
+  }
+
+  .dc-field-clear,
+  .dc-field-stepper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--dc-radius-small);
+    background: transparent;
+    color: var(--dc-color-text-muted);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .dc-field-clear,
+  .dc-field-stepper {
+    min-inline-size: var(--dc-control-height-sm);
+    min-block-size: var(--dc-control-height-sm);
+  }
+
+  .dc-field-steppers {
+    display: inline-flex;
+    flex: none;
+    align-self: stretch;
+    margin-inline-end: calc(-1 * var(--dc-space-3));
+    border-inline-start: var(--dc-border-width) solid var(--dc-color-border);
+  }
+
+  .dc-field-stepper {
+    border-radius: 0;
+  }
+
+  .dc-field-clear[data-hovered],
+  .dc-field-clear[data-pressed],
+  .dc-field-stepper[data-hovered],
+  .dc-field-stepper[data-pressed] {
+    background: var(--dc-color-neutral-soft);
+    color: var(--dc-color-on-neutral-soft);
+  }
+
+  .dc-field-clear[data-focus-visible],
+  .dc-field-stepper[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: calc(-1 * var(--dc-focus-ring-width));
+  }
+
+  .dc-field-stepper[data-disabled] {
+    opacity: var(--dc-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  .dc-field .dc-character-count {
+    justify-self: end;
+  }
+
+  @media (pointer: coarse) {
+    .dc-field-clear {
+      min-inline-size: var(--dc-touch-target);
+      min-block-size: var(--dc-touch-target);
+    }
+
+    .dc-field-stepper {
+      min-inline-size: var(--dc-touch-target);
+      min-block-size: var(--dc-touch-target);
+    }
+  }
+}

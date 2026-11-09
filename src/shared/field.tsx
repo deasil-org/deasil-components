@@ -38,14 +38,24 @@ export function FieldErrorText({ children }: { children?: FieldErrorProps["child
 export function FieldGroup({
   prefix,
   suffix,
+  isPending,
+  isValid,
   children,
 }: {
   prefix?: ReactNode;
   suffix?: ReactNode;
+  /** A check is in progress: the group is announced as busy. */
+  isPending?: boolean;
+  /** The value has been checked and passed: the group carries `data-valid`. */
+  isValid?: boolean;
   children: ReactNode;
 }) {
   return (
-    <Group className="dc-field-group">
+    <Group
+      className="dc-field-group"
+      aria-busy={isPending ? "true" : undefined}
+      data-valid={isValid ? "" : undefined}
+    >
       {prefix ? <span className="dc-field-adornment">{prefix}</span> : null}
       {children}
       {suffix ? <span className="dc-field-adornment">{suffix}</span> : null}
