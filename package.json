@@ -5,7 +5,9 @@
   "packageManager": "pnpm@12.5.1",
   "type": "module",
   "license": "UNLICENSED",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./charts": "./src/charts/index.ts",
@@ -28,6 +30,8 @@
     "react-dom": "^19.2"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
     "lucide-react": "^1.70.0"
   },
   "devDependencies": {

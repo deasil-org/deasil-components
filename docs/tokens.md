@@ -6,10 +6,10 @@ in theme files.
 
 ## Light and dark
 
-A theme sets every token for light mode. For dark mode it sets every colour token except the code
-tokens, plus the two shadows (`--dc-shadow-raised` and `--dc-shadow-overlay`). Those are the only
-tokens that change between light and dark. The code tokens and every other token are the same in
-both modes.
+A theme sets every token for light mode. For dark mode it sets every colour token, plus the two
+shadows (`--dc-shadow-raised` and `--dc-shadow-overlay`). Those are the only tokens set in both
+blocks. The code tokens are set in the dark block too, with the same values as in light, and every
+other token is set once and is the same in both modes.
 
 ## Surfaces
 
@@ -48,7 +48,7 @@ The product's main colour, used for the primary action.
 | Token | Job | Read by |
 |---|---|---|
 | `--dc-color-accent` | Fill of accent solid controls, and accent text and icons on a plain surface | Button, Badge, Link, Alert, Meter |
-| `--dc-color-accent-hover` | Fill of a accent solid control while hovered or pressed | Button, ToggleButton |
+| `--dc-color-accent-hover` | Fill of an accent solid control while hovered or pressed | Button, ToggleButton |
 | `--dc-color-on-accent` | Text and icons on top of the accent fill | Button, Badge |
 | `--dc-color-accent-soft` | Quiet background for accent soft controls and messages | Button, Badge, Alert, Tag |
 | `--dc-color-on-accent-soft` | Text and icons on top of the accent soft background | Button, Badge, Alert, Tag |
