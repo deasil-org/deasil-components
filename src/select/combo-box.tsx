@@ -82,7 +82,7 @@ export function ComboBox({
           </FieldGroup>
           {description ? <FieldDescription>{description}</FieldDescription> : null}
           <FieldErrorText>{errorMessage ?? phoneError}</FieldErrorText>
-          <ResponsiveOverlay label={label}>
+          <ResponsiveOverlay isCollectionField label={label}>
             <ComboBoxPopup placeholder={placeholder}>{items ? optionFor : children}</ComboBoxPopup>
           </ResponsiveOverlay>
         </>
@@ -284,12 +284,19 @@ function SheetInput({ placeholder }: { placeholder?: string }) {
   useEffect(() => {
     latest.current = state;
   });
+  // Focused once the sheet has settled, not with the autoFocus attribute: that
+  // focuses during the mount, before an enclosing modal's focus trap knows the
+  // sheet is part of it, and the trap would pull focus back and close the sheet.
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    input.current?.focus();
+  }, []);
   // The input is removed with the sheet without a blur, so tell the combobox
   // it has lost focus.
   useEffect(() => () => latest.current.setFocused(false), []);
   return (
     <div className="dc-field-group dc-sheet-input">
-      <Input className="dc-field-input" placeholder={placeholder} autoFocus />
+      <Input ref={input} className="dc-field-input" placeholder={placeholder} />
     </div>
   );
 }

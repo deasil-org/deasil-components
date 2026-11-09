@@ -87,7 +87,7 @@ export function Select({
           </GroupContext.Provider>
           {description ? <FieldDescription>{description}</FieldDescription> : null}
           <FieldErrorText>{errorMessage}</FieldErrorText>
-          <ResponsiveOverlay label={label}>
+          <ResponsiveOverlay isCollectionField label={label}>
             <ListBox className="dc-listbox" items={items} autoFocus={narrow ? "first" : undefined}>
               {items ? optionFor : children}
             </ListBox>

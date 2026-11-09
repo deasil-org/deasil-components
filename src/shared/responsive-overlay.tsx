@@ -1,11 +1,13 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useContext } from "react";
 import {
+  ComboBoxStateContext,
   Dialog,
   DialogContext,
   Modal,
   ModalOverlay,
   Popover,
   type PopoverProps,
+  SelectStateContext,
 } from "react-aria-components";
 import "./overlay-layer.css";
 import "./responsive-overlay.css";
@@ -26,6 +28,14 @@ export type ResponsiveOverlayProps = Omit<PopoverProps, "children"> & {
    * phone they are wrapped in a dialog labelled with `label`.
    */
   hasDialog?: boolean;
+  /**
+   * Set by Select and ComboBox. They read their options by rendering their
+   * children a second time, out of sight, before any open state exists. The
+   * sheet must stay shut in that reading; left to itself it would take the
+   * open state of whatever overlay encloses the field, and draw a second copy
+   * of the options.
+   */
+  isCollectionField?: boolean;
 };
 
 /**
@@ -43,9 +53,11 @@ export function ResponsiveOverlay({
   children,
   label,
   hasDialog = false,
+  isCollectionField = false,
   ...popoverProps
 }: ResponsiveOverlayProps) {
   const narrow = useIsNarrow();
+  const fieldState = useContext(SelectStateContext) ?? useContext(ComboBoxStateContext);
 
   if (!narrow) {
     const { className, ...rest } = popoverProps;
@@ -59,6 +71,8 @@ export function ResponsiveOverlay({
       </Popover>
     );
   }
+
+  if (isCollectionField && !fieldState) return <CollectionCarrier>{children}</CollectionCarrier>;
 
   return (
     <>
