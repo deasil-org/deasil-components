@@ -1,0 +1,4 @@
+# pnpm 11 blocks dependency build scripts until approved. esbuild is
+# first-party tooling that Vite and Storybook need.
+allowBuilds:
+  esbuild: true
