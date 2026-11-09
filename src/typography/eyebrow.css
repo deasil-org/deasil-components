@@ -1,0 +1,12 @@
+@layer dc.components {
+  .dc-eyebrow {
+    margin: 0;
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-xs);
+    line-height: var(--dc-text-xs-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    letter-spacing: var(--dc-tracking-wide);
+    text-transform: uppercase;
+    color: var(--dc-color-text-muted);
+  }
+}

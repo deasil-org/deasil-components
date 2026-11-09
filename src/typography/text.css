@@ -1,0 +1,44 @@
+@layer dc.components {
+  .dc-text {
+    margin: 0;
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+    color: var(--dc-color-text);
+  }
+
+  .dc-text[data-size="xs"] {
+    font-size: var(--dc-text-xs);
+    line-height: var(--dc-text-xs-line-height);
+  }
+
+  .dc-text[data-size="sm"] {
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+  }
+
+  .dc-text[data-size="lg"] {
+    font-size: var(--dc-text-lg);
+    line-height: var(--dc-text-lg-line-height);
+  }
+
+  .dc-text[data-muted] {
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-text[data-weight="regular"] {
+    font-weight: var(--dc-font-weight-regular);
+  }
+
+  .dc-text[data-weight="medium"] {
+    font-weight: var(--dc-font-weight-medium);
+  }
+
+  .dc-text[data-weight="semibold"] {
+    font-weight: var(--dc-font-weight-semibold);
+  }
+
+  .dc-text[data-weight="bold"] {
+    font-weight: var(--dc-font-weight-bold);
+  }
+}

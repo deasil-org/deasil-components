@@ -1,0 +1,7 @@
+@layer dc.components {
+  .dc-code {
+    font-family: var(--dc-font-mono);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+}

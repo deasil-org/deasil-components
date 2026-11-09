@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { type CSSProperties, useId } from "react";
+import { Bell, Check, ChevronDown, Search, Settings, Trash2 } from "lucide-react";
 import { contrastRatio } from "./colour.ts";
+import { Icon } from "./icons/icon.tsx";
 import { COLOUR_TOKENS, cssName, OTHER_TOKENS, type Theme } from "./tokens.ts";
 import { theme as analyticstrend } from "../themes/analyticstrend.ts";
 import { theme as joy } from "../themes/joy.ts";
@@ -137,13 +139,34 @@ export const Tokens: Story = {
   ),
 };
 
-// Icons arrive with the icon set; until then this page says so.
+// Icons come from lucide-react; Icon sets the size, stroke and colour.
+const SAMPLE_ICONS = [
+  ["Search", Search],
+  ["Bell", Bell],
+  ["Check", Check],
+  ["Settings", Settings],
+  ["Trash2", Trash2],
+  ["ChevronDown", ChevronDown],
+] as const;
+
 function IconsPage() {
   const id = useId();
   return (
     <section className="sb-stack" aria-labelledby={id}>
       <h2 id={id}>Icons</h2>
-      <p>No icons are exported yet.</p>
+      <p>Products import icons from lucide-react and draw them with Icon.</p>
+      <ul className="sb-grid">
+        {SAMPLE_ICONS.map(([name, glyph]) => (
+          <li key={name} className="sb-swatch">
+            <span style={{ display: "flex", gap: "var(--dc-space-3)", alignItems: "center" }}>
+              <Icon icon={glyph} size="sm" />
+              <Icon icon={glyph} size="md" />
+              <Icon icon={glyph} size="lg" />
+            </span>
+            <code>{name}</code>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

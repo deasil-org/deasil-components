@@ -1,0 +1,6 @@
+@layer dc.components {
+  .dc-icon {
+    flex: none;
+    vertical-align: middle;
+  }
+}
