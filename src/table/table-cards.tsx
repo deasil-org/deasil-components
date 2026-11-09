@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
+import { isValidElement } from "react";
 import type { Key, Selection } from "react-aria-components";
 import { ToggleButton } from "../button/index.ts";
 import { Checkbox } from "../check/index.ts";
@@ -21,15 +22,23 @@ function expand(keys: Selection, all: string[]): Set<Key> {
   return keys === "all" ? new Set(all) : new Set(keys);
 }
 
-/** The row's name for its checkbox: `rowLabel`, else the first value when that is text. */
+/** The text a node shows, read from strings, numbers and the children of elements. */
+function textOf(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (isValidElement<{ children?: React.ReactNode }>(node)) return textOf(node.props.children);
+  return "";
+}
+
+/** The row name for its checkbox: `rowLabel`, else the first cell text, else its 1-based position. */
 function nameOf<T>(
   row: T,
-  key: string,
+  position: number,
   { rowLabel, columns, cell }: Pick<TableProps<T>, "rowLabel" | "columns" | "cell">,
 ): string {
   if (rowLabel) return rowLabel(row);
-  const first = columns[0] ? cell(row, columns[0].id) : undefined;
-  return typeof first === "string" || typeof first === "number" ? String(first) : key;
+  const text = columns[0] ? textOf(cell(row, columns[0].id)).trim() : "";
+  return text || String(position);
 }
 
 /**
@@ -105,14 +114,14 @@ export function TableCards<T>({
       {rows.length === 0 ? (
         emptyState()
       ) : (
-        <ul className="dc-table-cards" aria-labelledby={captionId}>
+        <ul className="dc-table-cards" role="list" aria-labelledby={captionId}>
           {rows.map((row, index) => {
             const key = keys[index];
             return (
               <li key={key} className="dc-table-card" data-selected={chosen.has(key) || undefined}>
                 {selectionMode !== "none" ? (
                   <Checkbox
-                    aria-label={t("selectRow", { row: nameOf(row, key, { rowLabel, columns, cell }) })}
+                    aria-label={t("selectRow", { row: nameOf(row, index + 1, { rowLabel, columns, cell }) })}
                     isSelected={chosen.has(key)}
                     onChange={(isSelected) => toggle(key, isSelected)}
                   >

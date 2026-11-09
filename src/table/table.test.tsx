@@ -220,6 +220,37 @@ describe("Table", () => {
       expect(screen.getByRole("checkbox", { name: "Select page docs" })).toBeInTheDocument();
     });
 
+    it("falls back to the row position, never the key, when the first cell has no text", () => {
+      mockMedia(true);
+      render(
+        <Demo
+          narrowLayout="cards"
+          selectionMode="multiple"
+          cell={(row, column) => (column === "page" ? <b /> : String(row[column as keyof Row]))}
+        />,
+      );
+      expect(screen.getByRole("checkbox", { name: "Select 3" })).toBeInTheDocument();
+      expect(screen.queryByRole("checkbox", { name: /docs|home|pricing/ })).toBeNull();
+    });
+
+    it("names a checkbox after a strong first cell", () => {
+      mockMedia(true);
+      render(
+        <Demo
+          narrowLayout="cards"
+          selectionMode="multiple"
+          cell={(row, column) => (column === "page" ? <strong>Ada</strong> : String(row[column as keyof Row]))}
+        />,
+      );
+      expect(screen.getAllByRole("checkbox", { name: /Ada/ }).length).toBe(3);
+    });
+
+    it("keeps the cards a list for Safari, which drops the semantics of list-style: none", () => {
+      mockMedia(true);
+      render(<Demo narrowLayout="cards" />);
+      expect(screen.getByRole("list", { name: "Top pages" })).toHaveAttribute("role", "list");
+    });
+
     it("keeps select all above the cards", async () => {
       mockMedia(true);
       const user = userEvent.setup();
