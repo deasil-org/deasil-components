@@ -1,0 +1,76 @@
+import type { ReactNode } from "react";
+import {
+  Dialog,
+  DialogContext,
+  Modal,
+  ModalOverlay,
+  Popover,
+  type PopoverProps,
+} from "react-aria-components";
+import "./responsive-overlay.css";
+import { useIsNarrow } from "./use-is-narrow.ts";
+
+export type ResponsiveOverlayProps = Omit<PopoverProps, "children"> & {
+  children: ReactNode;
+  /** Names the overlay for assistive technology. On a phone it labels the sheet's dialog. */
+  label: string;
+  /**
+   * Set when `children` already render their own `Dialog`, as a date range
+   * picker does. The sheet then adds no dialog of its own; the caller's
+   * `Dialog` is named with `label` unless it sets its own `aria-label`.
+   * Leave it unset when `children` are a list, a menu or other content: on a
+   * phone they are wrapped in a dialog labelled with `label`.
+   */
+  hasDialog?: boolean;
+};
+
+/**
+ * A popover beside its trigger on wide screens, and a bottom sheet on phones.
+ * Render it inside the trigger that owns it (Select, ComboBox, MenuTrigger,
+ * DialogTrigger); the sheet shares that trigger's open state, so it closes on
+ * Escape and on a press outside it, and focus returns to the trigger.
+ * Popover props pass through on wide screens; the sheet takes only the open
+ * state. The server and the first render draw the popover, so the sheet
+ * appears only after mount.
+ */
+export function ResponsiveOverlay({
+  children,
+  label,
+  hasDialog = false,
+  ...popoverProps
+}: ResponsiveOverlayProps) {
+  const narrow = useIsNarrow();
+
+  if (!narrow) {
+    const { className, ...rest } = popoverProps;
+    return (
+      <Popover
+        aria-label={label}
+        {...rest}
+        className={typeof className === "string" ? `dc-popover ${className}` : "dc-popover"}
+      >
+        {children}
+      </Popover>
+    );
+  }
+
+  return (
+    <ModalOverlay
+      className="dc-sheet-overlay"
+      isDismissable
+      isOpen={popoverProps.isOpen}
+      onOpenChange={popoverProps.onOpenChange}
+    >
+      <Modal className="dc-sheet">
+        <div className="dc-sheet-handle" aria-hidden="true" />
+        {hasDialog ? (
+          <DialogContext.Provider value={{ "aria-label": label }}>{children}</DialogContext.Provider>
+        ) : (
+          <Dialog className="dc-sheet-dialog" aria-label={label}>
+            {children}
+          </Dialog>
+        )}
+      </Modal>
+    </ModalOverlay>
+  );
+}

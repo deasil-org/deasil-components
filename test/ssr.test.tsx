@@ -1,0 +1,121 @@
+import { act } from "@testing-library/react";
+import { Search } from "lucide-react";
+import type { ReactElement } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { Button, DialogTrigger, Input, TextField } from "react-aria-components";
+import { describe, expect, it, vi } from "vitest";
+import * as main from "../src/index.ts";
+import * as icons from "../src/icons/index.ts";
+import * as charts from "../src/charts/index.ts";
+import * as views from "../src/views/index.ts";
+import { Icon } from "../src/icons/index.ts";
+import {
+  CharacterCount,
+  FieldDescription,
+  FieldErrorText,
+  FieldGroup,
+  FieldLabel,
+} from "../src/shared/field.tsx";
+import { ResponsiveOverlay } from "../src/shared/responsive-overlay.tsx";
+
+/**
+ * A minimal, valid use of every component, keyed by its export name. Each
+ * component adds its own entry; the guard below fails if one is missing.
+ */
+export const FIXTURES: Record<string, () => ReactElement> = {
+  Heading: () => <main.Heading level={2}>Title</main.Heading>,
+  Text: () => <main.Text>Body</main.Text>,
+  Code: () => <main.Code>npm install</main.Code>,
+  Eyebrow: () => <main.Eyebrow>Section</main.Eyebrow>,
+  Prose: () => (
+    <main.Prose>
+      <p>Paragraph</p>
+    </main.Prose>
+  ),
+  Icon: () => <Icon icon={Search} label="Search" />,
+  FieldLabel: () => <FieldLabel necessity="required">Email</FieldLabel>,
+  FieldDescription: () => <FieldDescription>Help text</FieldDescription>,
+  FieldErrorText: () => (
+    <TextField isInvalid>
+      <Input aria-label="Email" />
+      <FieldErrorText>Enter an address</FieldErrorText>
+    </TextField>
+  ),
+  FieldGroup: () => (
+    <TextField aria-label="Price">
+      <FieldGroup prefix={<span>$</span>} suffix={<span>USD</span>}>
+        <Input />
+      </FieldGroup>
+    </TextField>
+  ),
+  CharacterCount: () => <CharacterCount value="hello" max={20} />,
+  ResponsiveOverlay: () => (
+    <DialogTrigger>
+      <Button>Open</Button>
+      <ResponsiveOverlay label="Pick one">
+        <p>Contents</p>
+      </ResponsiveOverlay>
+    </DialogTrigger>
+  ),
+};
+
+// Hooks, helpers and constants are exported beside components; a component is
+// a capitalised function, and anything else capitalised that is not one is
+// listed here.
+const NOT_COMPONENTS = new Set<string>(["STRINGS"]);
+
+function componentNames(module: Record<string, unknown>): string[] {
+  return Object.entries(module)
+    .filter(
+      ([name, value]) =>
+        /^[A-Z]/.test(name) &&
+        !NOT_COMPONENTS.has(name) &&
+        (typeof value === "function" || (typeof value === "object" && value !== null)),
+    )
+    .map(([name]) => name);
+}
+
+describe("fixtures", () => {
+  it("covers every component exported from an entry point", () => {
+    const exported = [main, icons, charts, views].flatMap((module) => componentNames(module));
+    const missing = exported.filter((name) => !(name in FIXTURES));
+    expect(missing, `add a FIXTURES entry for: ${missing.join(", ")}`).toEqual([]);
+  });
+
+  it("names nothing that does not exist", () => {
+    const exported = new Set(
+      [main, icons, charts, views].flatMap((module) => componentNames(module)),
+    );
+    const internal = new Set([
+      "FieldLabel",
+      "FieldDescription",
+      "FieldErrorText",
+      "FieldGroup",
+      "CharacterCount",
+      "ResponsiveOverlay",
+    ]);
+    const stale = Object.keys(FIXTURES).filter((name) => !exported.has(name) && !internal.has(name));
+    expect(stale).toEqual([]);
+  });
+});
+
+describe("server rendering", () => {
+  it.each(Object.entries(FIXTURES))(
+    "%s renders on the server and hydrates without mismatch",
+    async (_name, fixture: () => ReactElement) => {
+      const html = renderToString(fixture());
+      const container = document.createElement("div");
+      container.innerHTML = html;
+      document.body.append(container);
+      const onRecoverableError = vi.fn();
+      let root!: ReturnType<typeof hydrateRoot>;
+      await act(async () => {
+        root = hydrateRoot(container, fixture(), { onRecoverableError });
+      });
+      act(() => root.unmount());
+      container.remove();
+      expect(onRecoverableError).not.toHaveBeenCalled();
+    },
+  );
+});
