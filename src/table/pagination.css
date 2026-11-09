@@ -1,0 +1,39 @@
+@layer dc.components {
+  /* Under a long table: where the page is on the left, previous and next on the
+     right. It wraps, so a long translation never pushes the page sideways. */
+  .dc-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dc-space-3);
+    inline-size: 100%;
+    padding-block-start: var(--dc-space-3);
+    font-family: var(--dc-font-body);
+  }
+
+  .dc-pagination-place {
+    margin: 0;
+    min-inline-size: 0;
+    color: var(--dc-color-text-muted);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dc-pagination-buttons {
+    display: flex;
+    gap: var(--dc-space-2);
+  }
+
+  /* Icon-only buttons are as wide as they are tall: the control height, which
+     base.css grows to the touch target under a coarse pointer. */
+  .dc-pagination-buttons .dc-button {
+    min-inline-size: var(--dc-control-height-md);
+  }
+
+  /* The chevrons point the way the page turns. */
+  .dc-pagination-icon:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}

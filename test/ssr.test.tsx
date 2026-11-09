@@ -172,6 +172,25 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       <main.SelectOption id="fr" label="France" />
     </main.ListBox>
   ),
+  Table: () => (
+    <main.Table
+      caption="Pages"
+      columns={[
+        { id: "path", label: "Page", sortable: true },
+        { id: "views", label: "Views", numeric: true },
+      ]}
+      rows={[
+        { id: "a", path: "/a", views: 3 },
+        { id: "b", path: "/b", views: 2 },
+      ]}
+      rowKey={(row) => row.id}
+      cell={(row, column) => String(row[column as "path" | "views"])}
+      sort={{ column: "path", direction: "ascending" }}
+      selectionMode="multiple"
+      narrowLayout="cards"
+    />
+  ),
+  Pagination: () => <main.Pagination label="Pages" page={2} pages={3} setPage={() => {}} />,
   Form: () => (
     <main.Form labelPlacement="side" isPending lockWhilePending>
       <main.TextField label="Email" name="email" type="email" isRequired />

@@ -1,0 +1,294 @@
+@layer dc.components {
+  /* A data table: muted headers over a hairline, rows divided by hairlines, numbers
+     right-aligned in tabular figures, and the row under the pointer on the raised
+     surface. The table keeps its table display at every width; on a phone it
+     scrolls inside .dc-table-scroll, or the Table swaps it for cards. */
+  .dc-table-wrap {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font-family: var(--dc-font-body);
+  }
+
+  .dc-table-caption {
+    margin: 0 0 var(--dc-space-2);
+    font-size: var(--dc-text-xs);
+    line-height: var(--dc-text-xs-line-height);
+    color: var(--dc-color-text-muted);
+  }
+
+  /* The one thing that scrolls sideways. It is focusable, so a keyboard can scroll
+     it, and it takes a max-block-size from the product for the sticky header. */
+  .dc-table-scroll {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    max-block-size: inherit;
+  }
+
+  .dc-table-scroll:focus-visible {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  .dc-table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    outline: none;
+  }
+
+  .dc-table-column {
+    padding: var(--dc-space-3) var(--dc-space-4) var(--dc-space-3) 0;
+    border-block-end: var(--dc-border-width) solid var(--dc-color-border);
+    background: var(--dc-color-surface);
+    color: var(--dc-color-text-muted);
+    font-size: var(--dc-text-sm);
+    font-weight: var(--dc-font-weight-semibold);
+    text-align: start;
+    white-space: nowrap;
+    outline: none;
+  }
+
+  .dc-table-cell {
+    padding: var(--dc-space-3) var(--dc-space-4) var(--dc-space-3) 0;
+    border-block-end: var(--dc-border-width) solid var(--dc-color-border);
+    background: var(--dc-color-surface);
+    color: var(--dc-color-text);
+    outline: none;
+  }
+
+  .dc-table-column:last-child,
+  .dc-table-cell:last-child {
+    padding-inline-end: 0;
+  }
+
+  .dc-table-column[data-allows-sorting] {
+    cursor: pointer;
+  }
+
+  .dc-table-column[data-hovered],
+  .dc-table-column[aria-sort="ascending"],
+  .dc-table-column[aria-sort="descending"] {
+    color: var(--dc-color-text);
+  }
+
+  .dc-table-column-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dc-space-1);
+  }
+
+  .dc-table-column[data-numeric],
+  .dc-table-cell[data-numeric] {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dc-table-column[data-numeric] .dc-table-column-label {
+    justify-content: flex-end;
+  }
+
+  .dc-table-row[data-hovered] .dc-table-cell {
+    background: var(--dc-color-surface-raised);
+  }
+
+  .dc-table-row[data-selected] .dc-table-cell {
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+  }
+
+  .dc-table-row[data-focus-visible],
+  .dc-table-cell[data-focus-visible],
+  .dc-table-column[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: calc(var(--dc-focus-ring-width) * -1);
+  }
+
+  .dc-table-empty {
+    display: grid;
+    padding: var(--dc-space-5) 0;
+    color: var(--dc-color-text-muted);
+    font-size: var(--dc-text-sm);
+  }
+
+  /* ---------- the selection column ---------- */
+
+  .dc-table-select {
+    inline-size: var(--dc-touch-target);
+    min-inline-size: var(--dc-touch-target);
+    padding-inline-end: 0;
+  }
+
+  /* ---------- fixed first column and sticky header ---------- */
+
+  /* The first column stays put while the rest scrolls. Its cells need a surface,
+     or the cells passing under them show through. */
+  .dc-table-cell[data-row-header] {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+  }
+
+  .dc-table-column[data-row-header] {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+  }
+
+  .dc-table-select {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+  }
+
+  /* With a selection column in front, the fixed column sits beside it. */
+  .dc-table[data-selectable] .dc-table-cell[data-row-header],
+  .dc-table[data-selectable] .dc-table-column[data-row-header] {
+    inset-inline-start: var(--dc-touch-target);
+  }
+
+  .dc-table[data-sticky-header] .dc-table-column {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+
+  /* The corner is in both the fixed column and the sticky header, so it stays
+     above the header cells and the column cells passing under it. */
+  .dc-table[data-sticky-header] .dc-table-column[data-row-header] {
+    z-index: 3;
+  }
+
+  .dc-table[data-sticky-header] .dc-table-column.dc-table-select {
+    z-index: 3;
+  }
+
+  /* ---------- cards ---------- */
+
+  .dc-table-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--dc-space-3) var(--dc-space-4);
+    margin-block-end: var(--dc-space-3);
+  }
+
+  .dc-table-sort {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--dc-space-2);
+    min-inline-size: 0;
+    flex: 1 1 14rem;
+  }
+
+  .dc-table-sort > .dc-select {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .dc-table-cards {
+    display: grid;
+    gap: var(--dc-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dc-table-card {
+    display: grid;
+    gap: var(--dc-space-2);
+    min-inline-size: 0;
+    padding: var(--dc-space-3) var(--dc-space-4);
+    border: var(--dc-border-width) solid var(--dc-color-border);
+    border-radius: var(--dc-radius-panel);
+    background: var(--dc-color-surface);
+    color: var(--dc-color-text);
+  }
+
+  .dc-table-card[data-selected] {
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+  }
+
+  .dc-table-card-fields {
+    display: grid;
+    gap: var(--dc-space-1);
+    margin: 0;
+  }
+
+  /* The column's name on the left and the value on the right. */
+  .dc-table-card-field {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--dc-space-3);
+    min-inline-size: 0;
+  }
+
+  .dc-table-card-field dt {
+    flex: none;
+    max-inline-size: 50%;
+    color: var(--dc-color-text-muted);
+    font-size: var(--dc-text-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .dc-table-card[data-selected] .dc-table-card-field dt {
+    color: inherit;
+  }
+
+  .dc-table-card-field dd {
+    margin: 0;
+    min-inline-size: 0;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-table-card-field dd[data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- touch ---------- */
+
+  @media (pointer: coarse) {
+    .dc-table-column[data-allows-sorting],
+    .dc-table-cell {
+      min-block-size: var(--dc-touch-target);
+    }
+  }
+
+  /* ---------- forced colours ---------- */
+
+  /* Backgrounds are dropped, so a chosen row or card is Highlight, and the focus
+     ring is drawn in CanvasText where it would vanish against Highlight. */
+  @media (forced-colors: active) {
+    .dc-table-row[data-selected] .dc-table-cell,
+    .dc-table-card[data-selected] {
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .dc-table-row[data-selected] .dc-table-cell[data-focus-visible],
+    .dc-table-row[data-selected][data-focus-visible] {
+      outline-color: HighlightText;
+    }
+
+    .dc-table-row[data-focus-visible],
+    .dc-table-cell[data-focus-visible],
+    .dc-table-column[data-focus-visible],
+    .dc-table-scroll:focus-visible {
+      outline-color: CanvasText;
+    }
+
+    .dc-table-column {
+      border-block-end-color: CanvasText;
+    }
+
+    .dc-table-cell,
+    .dc-table-card {
+      border-color: CanvasText;
+    }
+  }
+}

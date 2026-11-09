@@ -7,3 +7,4 @@ export * from "./select/index.ts";
 export * from "./form/index.ts";
 export * from "./menu/index.ts";
 export * from "./list-box/index.ts";
+export * from "./table/index.ts";
