@@ -78,6 +78,63 @@ describe("Checkbox", () => {
     expect(box).toHaveAccessibleDescription("Help Accept to continue");
   });
 
+
+  it("shows the error for native required validation after a submit, and links it", async () => {
+    const user = userEvent.setup();
+    render(
+      <form aria-label="f" onSubmit={(e) => e.preventDefault()}>
+        <Checkbox isRequired validationBehavior="native" errorMessage="Accept to continue">
+          Terms
+        </Checkbox>
+        <button type="submit">Send</button>
+      </form>,
+    );
+    expect(screen.queryByText("Accept to continue")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    const box = screen.getByRole("checkbox", { name: "Terms" });
+    expect(screen.getByText("Accept to continue")).toBeInTheDocument();
+    expect(box).toHaveAccessibleDescription("Accept to continue");
+  });
+
+  it("falls back to the validation message when no errorMessage is given", async () => {
+    const user = userEvent.setup();
+    render(
+      <form aria-label="f" onSubmit={(e) => e.preventDefault()}>
+        <Checkbox isRequired validationBehavior="native">
+          Terms
+        </Checkbox>
+        <button type="submit">Send</button>
+      </form>,
+    );
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    expect(screen.getByRole("checkbox", { name: "Terms" }).getAttribute("aria-describedby")).toBeTruthy();
+    expect(document.querySelector(".dc-check-error")?.textContent).not.toBe("");
+  });
+
+  it("shows the message a validate function returns", () => {
+    render(
+      <Checkbox isSelected validationBehavior="aria" validate={(on) => (on ? "Not that one" : null)}>
+        Terms
+      </Checkbox>,
+    );
+    expect(screen.getByText("Not that one")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Terms" })).toHaveAccessibleDescription("Not that one");
+  });
+
+  it("gives a function errorMessage the validation result", () => {
+    render(
+      <Checkbox
+        isSelected
+        validationBehavior="aria"
+        validate={() => "bad"}
+        errorMessage={({ validationErrors, isInvalid }) => `${isInvalid}: ${validationErrors.join()}`}
+      >
+        Terms
+      </Checkbox>,
+    );
+    expect(screen.getByText("true: bad")).toBeInTheDocument();
+  });
+
   it("is not focusable when disabled", async () => {
     const user = userEvent.setup();
     render(<Checkbox isDisabled>A</Checkbox>);

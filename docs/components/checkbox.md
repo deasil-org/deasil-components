@@ -50,7 +50,7 @@ The label row carries React Aria's `data-selected`, `data-indeterminate`, `data-
 |---|---|---|
 | `children` | `ReactNode` | Required. The label. |
 | `description` | `ReactNode` | Help text under the label. It describes the control and is not part of its name. |
-| `errorMessage` | `ReactNode` | `Checkbox` only. Shown while `isInvalid`, and linked with `aria-describedby`. |
+| `errorMessage` | `ReactNode | (validation) => string` | `Checkbox` only. Shown whenever the checkbox is invalid, whether `isInvalid` is set or validation (`validate`, or `isRequired`) found a problem; falls back to the validation message. Linked with `aria-describedby`. |
 
 `CheckboxGroup` and `RadioGroup`:
 
