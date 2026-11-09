@@ -1,0 +1,220 @@
+@layer dc.components {
+  /* Checkbox, radio and switch: a control, its label beside it, and an optional
+     description under the label, outside it, so it describes rather than names. */
+
+  .dc-check {
+    display: grid;
+    gap: var(--dc-space-1);
+    min-width: 0;
+  }
+
+  .dc-checkbox-group,
+  .dc-radio-group {
+    display: grid;
+    gap: var(--dc-space-2);
+    min-width: 0;
+  }
+
+  .dc-check-options {
+    display: grid;
+    gap: var(--dc-space-2);
+    min-width: 0;
+  }
+
+  .dc-radio-group[data-orientation="horizontal"] .dc-check-options,
+  .dc-checkbox-group[data-orientation="horizontal"] .dc-check-options {
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    justify-content: start;
+    column-gap: var(--dc-space-5);
+  }
+
+  /* Each is a label: the whole row is the click target. */
+  .dc-checkbox,
+  .dc-radio,
+  .dc-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dc-space-3);
+    min-block-size: var(--dc-control-height-sm);
+    margin: 0;
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+    font-weight: var(--dc-font-weight-medium);
+    color: var(--dc-color-text);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .dc-check-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Lined up under the label, past the control and the gap. */
+  .dc-check-description {
+    margin: 0;
+    padding-inline-start: calc(1.125rem + var(--dc-space-3));
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-check-description[data-wide] {
+    padding-inline-start: calc(2.25rem + var(--dc-space-3));
+  }
+
+  .dc-check-error {
+    margin: 0;
+    padding-inline-start: calc(1.125rem + var(--dc-space-3));
+  }
+
+  /* ---------- the box and the ring ---------- */
+
+  .dc-checkbox-box,
+  .dc-radio-dot {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border: calc(var(--dc-border-width) * 1.5) solid var(--dc-color-border-strong);
+    background: var(--dc-color-surface);
+    color: var(--dc-color-on-accent);
+  }
+
+  .dc-checkbox-box {
+    border-radius: var(--dc-radius-small);
+  }
+
+  .dc-radio-dot {
+    border-radius: var(--dc-radius-pill);
+  }
+
+  .dc-checkbox-box .dc-icon {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+
+  .dc-checkbox[data-hovered] .dc-checkbox-box,
+  .dc-radio[data-hovered] .dc-radio-dot {
+    border-color: var(--dc-color-accent);
+  }
+
+  .dc-checkbox[data-pressed] .dc-checkbox-box,
+  .dc-radio[data-pressed] .dc-radio-dot {
+    border-color: var(--dc-color-accent-hover);
+    background: var(--dc-color-accent-soft);
+  }
+
+  .dc-checkbox[data-selected] .dc-checkbox-box,
+  .dc-checkbox[data-indeterminate] .dc-checkbox-box {
+    border-color: var(--dc-color-accent);
+    background: var(--dc-color-accent);
+  }
+
+  .dc-checkbox[data-selected][data-hovered] .dc-checkbox-box,
+  .dc-checkbox[data-selected][data-pressed] .dc-checkbox-box {
+    border-color: var(--dc-color-accent-hover);
+    background: var(--dc-color-accent-hover);
+  }
+
+  /* A thick ring of accent around the surface: the chosen one. */
+  .dc-radio[data-selected] .dc-radio-dot {
+    border: var(--dc-space-1) solid var(--dc-color-accent);
+    background: var(--dc-color-surface);
+  }
+
+  .dc-checkbox[data-focus-visible] .dc-checkbox-box,
+  .dc-radio[data-focus-visible] .dc-radio-dot,
+  .dc-switch[data-focus-visible] .dc-switch-track {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  /* Invalid also keeps its error text, so the colour is never alone. */
+  .dc-checkbox[data-invalid] .dc-checkbox-box,
+  .dc-radio[data-invalid] .dc-radio-dot {
+    border-color: var(--dc-color-danger);
+  }
+
+  .dc-checkbox[data-invalid][data-selected] .dc-checkbox-box,
+  .dc-checkbox[data-invalid][data-indeterminate] .dc-checkbox-box {
+    background: var(--dc-color-danger);
+  }
+
+  .dc-checkbox[data-disabled],
+  .dc-radio[data-disabled],
+  .dc-switch[data-disabled] {
+    opacity: var(--dc-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  .dc-checkbox[data-readonly],
+  .dc-radio[data-readonly],
+  .dc-switch[data-readonly] {
+    cursor: default;
+  }
+
+  /* ---------- the switch ---------- */
+
+  /* Off is the strong border colour, which clears 3:1 against the surface; on is
+     the accent with the thumb at the far end. The thumb is the surface on either. */
+  .dc-switch-track {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: 2.25rem;
+    block-size: 1.25rem;
+    padding: calc(var(--dc-space-1) * 0.75);
+    border-radius: var(--dc-radius-pill);
+    background: var(--dc-color-border-strong);
+  }
+
+  .dc-switch-thumb {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    border-radius: var(--dc-radius-pill);
+    background: var(--dc-color-surface);
+  }
+
+  .dc-switch[data-hovered] .dc-switch-track {
+    background: var(--dc-color-text-muted);
+  }
+
+  .dc-switch[data-selected] .dc-switch-track {
+    background: var(--dc-color-accent);
+  }
+
+  .dc-switch[data-selected][data-hovered] .dc-switch-track,
+  .dc-switch[data-selected][data-pressed] .dc-switch-track {
+    background: var(--dc-color-accent-hover);
+  }
+
+  .dc-switch[data-selected] .dc-switch-thumb {
+    background: var(--dc-color-on-accent);
+    transform: translateX(1rem);
+  }
+
+  .dc-switch[data-selected] .dc-switch-thumb:dir(rtl) {
+    transform: translateX(-1rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dc-switch-thumb {
+      transition: transform var(--dc-motion-fast) var(--dc-motion-easing);
+    }
+  }
+
+  /* The whole label row is the target on a touch screen. */
+  @media (pointer: coarse) {
+    .dc-checkbox,
+    .dc-radio,
+    .dc-switch {
+      min-block-size: var(--dc-touch-target);
+    }
+  }
+}

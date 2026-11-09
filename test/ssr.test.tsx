@@ -63,6 +63,35 @@ export const FIXTURES: Record<string, () => ReactElement> = {
   NumberField: () => (
     <main.NumberField label="Seats" defaultValue={3} formatOptions={{ style: "decimal" }} />
   ),
+  Checkbox: () => (
+    <main.Checkbox isIndeterminate description="Help" isInvalid errorMessage="Required">
+      Terms
+    </main.Checkbox>
+  ),
+  CheckboxGroup: () => (
+    <main.CheckboxGroup label="Notify" necessity="optional" description="Pick any">
+      <main.Checkbox value="a">A</main.Checkbox>
+      <main.Checkbox value="b">B</main.Checkbox>
+    </main.CheckboxGroup>
+  ),
+  RadioGroup: () => (
+    <main.RadioGroup label="Plan" name="plan" defaultValue="a">
+      <main.Radio value="a" description="First">
+        A
+      </main.Radio>
+      <main.Radio value="b">B</main.Radio>
+    </main.RadioGroup>
+  ),
+  Radio: () => (
+    <main.RadioGroup label="Plan" name="plan">
+      <main.Radio value="a">A</main.Radio>
+    </main.RadioGroup>
+  ),
+  Switch: () => (
+    <main.Switch defaultSelected description="Help">
+      Alerts
+    </main.Switch>
+  ),
   Icon: () => <Icon icon={Search} label="Search" />,
   FieldLabel: () => <FieldLabel necessity="required">Email</FieldLabel>,
   FieldDescription: () => <FieldDescription>Help text</FieldDescription>,
