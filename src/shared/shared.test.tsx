@@ -134,6 +134,23 @@ describe("ResponsiveOverlay", () => {
     expect(document.querySelector(".dc-sheet-dialog")).toBeNull();
   });
 
+  it("names the children's own dialog on wide screens too", () => {
+    mockMedia(false);
+    render(
+      <DialogTrigger defaultOpen>
+        <Button>Open</Button>
+        <ResponsiveOverlay label="Pick one" hasDialog>
+          <Dialog>
+            <p>Contents</p>
+          </Dialog>
+        </ResponsiveOverlay>
+      </DialogTrigger>,
+    );
+    expect(screen.getByRole("dialog", { name: "Pick one", hidden: true })).toContainElement(
+      screen.getByText("Contents"),
+    );
+  });
+
   it("passes popover props through on wide screens", () => {
     mockMedia(false);
     render(

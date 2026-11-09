@@ -49,7 +49,7 @@ export function ResponsiveOverlay({
         {...rest}
         className={typeof className === "string" ? `dc-popover ${className}` : "dc-popover"}
       >
-        {children}
+        {hasDialog ? labelChildDialog(children, label) : children}
       </Popover>
     );
   }
@@ -64,7 +64,7 @@ export function ResponsiveOverlay({
       <Modal className="dc-sheet">
         <div className="dc-sheet-handle" aria-hidden="true" />
         {hasDialog ? (
-          <DialogContext.Provider value={{ "aria-label": label }}>{children}</DialogContext.Provider>
+          labelChildDialog(children, label)
         ) : (
           <Dialog className="dc-sheet-dialog" aria-label={label}>
             {children}
@@ -73,4 +73,9 @@ export function ResponsiveOverlay({
       </Modal>
     </ModalOverlay>
   );
+}
+
+/** Names the children's own Dialog with `label`, unless that Dialog sets its own aria-label. */
+function labelChildDialog(children: ReactNode, label: string) {
+  return <DialogContext.Provider value={{ "aria-label": label }}>{children}</DialogContext.Provider>;
 }
