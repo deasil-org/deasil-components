@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import type { CSSProperties } from "react";
+import { type CSSProperties, useId } from "react";
 import { contrastRatio } from "./colour.ts";
 import { COLOUR_TOKENS, cssName, OTHER_TOKENS, type Theme } from "./tokens.ts";
 import { theme as analyticstrend } from "../themes/analyticstrend.ts";
@@ -26,9 +26,10 @@ const withPrefix = (names: readonly string[], prefix: string) =>
   names.filter((name) => name.startsWith(prefix) && !name.endsWith("-line-height"));
 
 function Colours({ theme }: { theme: Theme }) {
+  const id = useId();
   return (
-    <section aria-labelledby="sb-colours">
-      <h2 id="sb-colours">Colour</h2>
+    <section aria-labelledby={id}>
+      <h2 id={id}>Colour</h2>
       <p>Contrast is measured against the surface of the same mode.</p>
       <ul className="sb-grid">
         {COLOUR_TOKENS.map((token) => (
@@ -50,9 +51,10 @@ function Colours({ theme }: { theme: Theme }) {
 }
 
 function TypeScale() {
+  const id = useId();
   return (
-    <section aria-labelledby="sb-type">
-      <h2 id="sb-type">Type scale</h2>
+    <section aria-labelledby={id}>
+      <h2 id={id}>Type scale</h2>
       {withPrefix(OTHER_TOKENS, "text-").map((token) => (
         <p
           key={token}
@@ -70,9 +72,10 @@ function TypeScale() {
 }
 
 function Spacing() {
+  const id = useId();
   return (
-    <section aria-labelledby="sb-spacing">
-      <h2 id="sb-spacing">Spacing</h2>
+    <section aria-labelledby={id}>
+      <h2 id={id}>Spacing</h2>
       {withPrefix(OTHER_TOKENS, "space-").map((token) => (
         <div key={token} className="sb-row">
           <code>{cssName(token)}</code>
@@ -83,12 +86,12 @@ function Spacing() {
   );
 }
 
-function Samples({ id, title, tokens, property }: {
-  id: string;
+function Samples({ title, tokens, property }: {
   title: string;
   tokens: string[];
   property: "borderRadius" | "boxShadow";
 }) {
+  const id = useId();
   return (
     <section aria-labelledby={id}>
       <h2 id={id}>{title}</h2>
@@ -114,8 +117,8 @@ function Foundations({ theme }: { theme: Theme }) {
       <Colours theme={theme} />
       <TypeScale />
       <Spacing />
-      <Samples id="sb-radii" title="Radii" tokens={withPrefix(OTHER_TOKENS, "radius-")} property="borderRadius" />
-      <Samples id="sb-shadows" title="Shadows" tokens={withPrefix(OTHER_TOKENS, "shadow-")} property="boxShadow" />
+      <Samples title="Radii" tokens={withPrefix(OTHER_TOKENS, "radius-")} property="borderRadius" />
+      <Samples title="Shadows" tokens={withPrefix(OTHER_TOKENS, "shadow-")} property="boxShadow" />
     </div>
   );
 }
@@ -135,11 +138,16 @@ export const Tokens: Story = {
 };
 
 // Icons arrive with the icon set; until then this page says so.
-export const Icons: Story = {
-  render: () => (
-    <section className="sb-stack" aria-labelledby="sb-icons">
-      <h2 id="sb-icons">Icons</h2>
+function IconsPage() {
+  const id = useId();
+  return (
+    <section className="sb-stack" aria-labelledby={id}>
+      <h2 id={id}>Icons</h2>
       <p>No icons are exported yet.</p>
     </section>
-  ),
+  );
+}
+
+export const Icons: Story = {
+  render: () => <IconsPage />,
 };

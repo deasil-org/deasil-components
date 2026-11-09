@@ -34,5 +34,18 @@ describe.each(THEME_NAMES)("%s theme", (theme) => {
       const { container } = render(<Story />);
       await expectNoAxeViolations(container);
     });
+    // Side by side draws the story twice in one document, so ids must be unique.
+    it.each(stories)("%s passes axe in side-by-side mode", async (_name, Story) => {
+      const { container } = render(
+        <preview.SideBySide>
+          <Story />
+        </preview.SideBySide>,
+      );
+      await expectNoAxeViolations(container);
+      // axe 4.13 no longer ships duplicate-id-aria (WCAG 4.1.1 is obsolete in
+      // 2.2), so check the ids directly: two panes must not share one.
+      const ids = [...container.querySelectorAll("[id]")].map((element) => element.id);
+      expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
+    });
   });
 });

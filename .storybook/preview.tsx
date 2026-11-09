@@ -1,4 +1,5 @@
 import type { Decorator, Preview } from "@storybook/react";
+import type { ReactNode } from "react";
 import { I18nProvider } from "react-aria-components";
 import "../styles/base.css";
 import "./preview.css";
@@ -18,6 +19,20 @@ const withTheme: Decorator = (Story, context) => {
   return <Story />;
 };
 
+/** The light and dark panes of side-by-side mode; the stories test renders them too. */
+export function SideBySide({ children }: { children: ReactNode }) {
+  return (
+    <div className="sb-side-by-side">
+      {(["light", "dark"] as const).map((each) => (
+        <div key={each} className="sb-mode-pane" data-theme={each}>
+          <p className="sb-mode-name">{each}</p>
+          {children}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // Light and dark set data-theme on the document, as a product's mode switch
 // does. Side by side draws the story twice, each pane carrying its own
 // data-theme. Overlays open in a layer on the document, so open those in the
@@ -30,16 +45,7 @@ const withMode: Decorator = (Story, context) => {
     else delete document.documentElement.dataset.theme;
   }
   if (mode !== "side-by-side") return <Story />;
-  return (
-    <div className="sb-side-by-side">
-      {(["light", "dark"] as const).map((each) => (
-        <div key={each} className="sb-mode-pane" data-theme={each}>
-          <p className="sb-mode-name">{each}</p>
-          <Story />
-        </div>
-      ))}
-    </div>
-  );
+  return <SideBySide><Story /></SideBySide>;
 };
 
 const withLocale: Decorator = (Story, context) => (
