@@ -55,6 +55,8 @@ describe("StatTile", () => {
     const delta = container.querySelector(".dc-stat-tile-delta")!;
     expect(delta).toHaveAttribute("data-direction", "flat");
     expect(delta).toHaveTextContent("0%");
+    expect(delta.querySelector("svg")).toBeNull();
+    expect(delta.textContent).not.toMatch(/[-−–]/);
   });
 
   it("shows no direction for a change that rounds to zero", () => {
@@ -63,7 +65,8 @@ describe("StatTile", () => {
     expect(delta).toHaveAttribute("data-direction", "flat");
     expect(delta).toHaveTextContent("0%");
     expect(delta.querySelector(".dc-badge")).toHaveAttribute("data-tone", "neutral");
-    expect(delta.innerHTML).not.toMatch(/lucide-arrow/);
+    expect(delta.querySelector("svg")).toBeNull();
+    expect(delta.textContent).not.toMatch(/[-−–]/);
   });
 
   it("draws the good direction in the success tone, either way round", () => {

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Minus } from "lucide-react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import type { ReactNode } from "react";
 import { useLocale } from "react-aria-components";
 import { Badge } from "../badge/index.ts";
@@ -48,7 +48,7 @@ export function StatTile({ label, value, delta, deltaLabel, lowerIsBetter = fals
       {direction !== null && delta !== undefined ? (
         <div className="dc-stat-tile-delta" data-direction={direction}>
           <Badge tone={good ? "success" : "neutral"}>
-            <Icon icon={direction === "up" ? ArrowUp : direction === "down" ? ArrowDown : Minus} size="sm" />
+            {direction === "flat" ? null : <Icon icon={direction === "up" ? ArrowUp : ArrowDown} size="sm" />}
             {formatNumber(delta, locale, { style: "percent", maximumFractionDigits: 0, signDisplay: "exceptZero" })}
           </Badge>
           {deltaLabel ? (
