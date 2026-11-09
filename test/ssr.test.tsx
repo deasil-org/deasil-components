@@ -92,6 +92,42 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       Alerts
     </main.Switch>
   ),
+  Select: () => (
+    <main.Select
+      label="Country"
+      description="Where you live"
+      defaultSelectedKey="fr"
+      isPending
+      items={[
+        { id: "ca", label: "Canada" },
+        { id: "fr", label: "France" },
+      ]}
+    />
+  ),
+  ComboBox: () => (
+    <main.ComboBox
+      label="Country"
+      description="Where you live"
+      defaultSelectedKey="fr"
+      isPending
+      items={[
+        { id: "ca", label: "Canada" },
+        { id: "fr", label: "France" },
+      ]}
+    />
+  ),
+  SelectOption: () => (
+    <main.Select label="Country" defaultSelectedKey="fr">
+      <main.SelectOption id="fr" label="France" />
+    </main.Select>
+  ),
+  SelectSection: () => (
+    <main.ComboBox label="Region" defaultSelectedKey="fr">
+      <main.SelectSection title="Europe">
+        <main.SelectOption id="fr" label="France" />
+      </main.SelectSection>
+    </main.ComboBox>
+  ),
   Icon: () => <Icon icon={Search} label="Search" />,
   FieldLabel: () => <FieldLabel necessity="required">Email</FieldLabel>,
   FieldDescription: () => <FieldDescription>Help text</FieldDescription>,

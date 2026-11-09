@@ -1,0 +1,204 @@
+@layer dc.components {
+  /* The box, label, description and error are the shared field anatomy
+     (shared/field.css). The trigger fills the box and the box draws the
+     border and focus ring. */
+  .dc-select-button,
+  .dc-combobox-button {
+    display: flex;
+    align-items: center;
+    gap: var(--dc-space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .dc-select-button {
+    flex: 1;
+    min-width: 0;
+    align-self: stretch;
+    justify-content: space-between;
+    padding: var(--dc-space-2) 0;
+    text-align: start;
+  }
+
+  .dc-combobox-button {
+    flex: none;
+    justify-content: center;
+    min-inline-size: var(--dc-control-height-sm);
+    min-block-size: var(--dc-control-height-sm);
+    border-radius: var(--dc-radius-small);
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-combobox-button[data-hovered],
+  .dc-combobox-button[data-pressed] {
+    background: var(--dc-color-neutral-soft);
+    color: var(--dc-color-on-neutral-soft);
+  }
+
+  .dc-select-button[data-disabled],
+  .dc-combobox-button[data-disabled] {
+    cursor: not-allowed;
+  }
+
+  .dc-select-value {
+    display: flex;
+    align-items: center;
+    gap: var(--dc-space-2);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dc-select-value[data-placeholder] {
+    color: var(--dc-color-text-muted);
+  }
+
+  /* The description belongs to the list, not to the trigger. */
+  .dc-select-value .dc-option-description {
+    display: none;
+  }
+
+  .dc-select-chevron {
+    flex: none;
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-field[data-open] .dc-field-group {
+    border-color: var(--dc-color-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dc-select-chevron {
+      transition: transform var(--dc-motion-fast) var(--dc-motion-easing);
+    }
+  }
+
+  .dc-field[data-open] .dc-select-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* The list. In a popover the popover's own height limit applies and the
+     list scrolls; in a sheet the sheet scrolls. */
+  .dc-popover:has(> .dc-listbox) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dc-listbox {
+    min-height: 0;
+    overflow: auto;
+    outline: none;
+  }
+
+  .dc-option {
+    display: flex;
+    align-items: center;
+    gap: var(--dc-space-2);
+    min-height: var(--dc-control-height-md);
+    padding: var(--dc-space-1) var(--dc-space-3);
+    border-radius: var(--dc-radius-small);
+    color: var(--dc-color-text);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .dc-option-text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dc-option-label {
+    overflow-wrap: anywhere;
+  }
+
+  .dc-option-description {
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-option-icon,
+  .dc-option-check {
+    flex: none;
+  }
+
+  .dc-option[data-selected] .dc-option-label {
+    font-weight: var(--dc-font-weight-semibold);
+  }
+
+  .dc-option[data-hovered],
+  .dc-option[data-focused] {
+    background: var(--dc-color-neutral-soft);
+    color: var(--dc-color-on-neutral-soft);
+  }
+
+  .dc-option[data-hovered] .dc-option-description,
+  .dc-option[data-focused] .dc-option-description {
+    color: inherit;
+  }
+
+  .dc-option[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: calc(-1 * var(--dc-focus-ring-width));
+  }
+
+  .dc-option[data-disabled] {
+    opacity: var(--dc-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  .dc-option-section + .dc-option-section {
+    margin-block-start: var(--dc-space-1);
+  }
+
+  .dc-option-section-title {
+    padding: var(--dc-space-2) var(--dc-space-3) var(--dc-space-1);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-listbox-empty {
+    padding: var(--dc-space-3);
+    font-size: var(--dc-text-md);
+    color: var(--dc-color-text-muted);
+  }
+
+  /* The sheet's text input stays above the list while it scrolls. */
+  .dc-sheet-input {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    margin-block-end: var(--dc-space-2);
+  }
+
+  .dc-sheet-input:focus-within {
+    border-color: var(--dc-color-focus);
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: 1px;
+  }
+
+  @media (pointer: coarse) {
+    .dc-option {
+      min-height: var(--dc-touch-target);
+    }
+
+    .dc-combobox-button {
+      min-inline-size: var(--dc-touch-target);
+      min-block-size: var(--dc-touch-target);
+    }
+  }
+}

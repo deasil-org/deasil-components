@@ -26,6 +26,7 @@ const EN = {
   required: "Required",
   optional: "Optional",
   characterCount: "{count} of {max} characters",
+  noMatches: "No matches",
 } as const;
 
 export type StringKey = keyof typeof EN;
@@ -55,6 +56,7 @@ const FR: Record<StringKey, string> = {
   required: "Obligatoire",
   optional: "Facultatif",
   characterCount: "{count} caractères sur {max}",
+  noMatches: "Aucun résultat",
 };
 
 const ES: Record<StringKey, string> = {
@@ -81,6 +83,7 @@ const ES: Record<StringKey, string> = {
   required: "Obligatorio",
   optional: "Opcional",
   characterCount: "{count} de {max} caracteres",
+  noMatches: "Sin coincidencias",
 };
 
 const PT: Record<StringKey, string> = {
@@ -107,6 +110,7 @@ const PT: Record<StringKey, string> = {
   required: "Obrigatório",
   optional: "Opcional",
   characterCount: "{count} de {max} caracteres",
+  noMatches: "Nenhuma correspondência",
 };
 
 const DE: Record<StringKey, string> = {
@@ -133,6 +137,7 @@ const DE: Record<StringKey, string> = {
   required: "Erforderlich",
   optional: "Optional",
   characterCount: "{count} von {max} Zeichen",
+  noMatches: "Keine Treffer",
 };
 
 export const STRINGS: Record<Language, Record<StringKey, string>> = {

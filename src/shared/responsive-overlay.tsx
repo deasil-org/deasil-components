@@ -55,24 +55,39 @@ export function ResponsiveOverlay({
   }
 
   return (
-    <ModalOverlay
-      className="dc-sheet-overlay"
-      isDismissable
-      isOpen={popoverProps.isOpen}
-      onOpenChange={popoverProps.onOpenChange}
-    >
-      <Modal className="dc-sheet">
-        <div className="dc-sheet-handle" aria-hidden="true" />
-        {hasDialog ? (
-          labelChildDialog(children, label)
-        ) : (
-          <Dialog className="dc-sheet-dialog" aria-label={label}>
-            {children}
-          </Dialog>
-        )}
-      </Modal>
-    </ModalOverlay>
+    <>
+      <CollectionCarrier>{children}</CollectionCarrier>
+      <ModalOverlay
+        className="dc-sheet-overlay"
+        isDismissable
+        isOpen={popoverProps.isOpen}
+        onOpenChange={popoverProps.onOpenChange}
+      >
+        <Modal className="dc-sheet">
+          <div className="dc-sheet-handle" aria-hidden="true" />
+          {hasDialog ? (
+            labelChildDialog(children, label)
+          ) : (
+            <Dialog className="dc-sheet-dialog" aria-label={label}>
+              {children}
+            </Dialog>
+          )}
+        </Modal>
+      </ModalOverlay>
+    </>
   );
+}
+
+/**
+ * Keeps a collection component's options known while the sheet is closed.
+ * Select and ComboBox read their options from what their overlay renders, and
+ * only a Popover passes its children on in that reading; a sheet renders
+ * nothing until it opens, so a closed phone-width Select would have no options
+ * and could not show its value. A closed Popover renders nothing visible, and
+ * is read as the children, so this adds no element.
+ */
+function CollectionCarrier({ children }: { children: ReactNode }) {
+  return <Popover isOpen={false}>{children}</Popover>;
 }
 
 /** Names the children's own Dialog with `label`, unless that Dialog sets its own aria-label. */

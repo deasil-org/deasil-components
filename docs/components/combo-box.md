@@ -1,0 +1,78 @@
+# ComboBox
+
+A text input with a list of options that narrows as the person types, built on React Aria's
+`ComboBox`. It shares `Select`'s options, sections, field anatomy and props (see its page), and
+adds typing, filtering and custom values.
+
+```tsx
+import { ComboBox } from "deasil-components";
+
+<ComboBox
+  label="Country"
+  name="country"
+  items={[
+    { id: "ca", label: "Canada" },
+    { id: "fr", label: "France" },
+  ]}
+/>
+
+<ComboBox label="Country or territory" items={items} allowsCustomValue />
+```
+
+## Anatomy
+
+```
+.dc-field.dc-combobox                data-open, data-invalid, data-disabled, data-readonly, data-required
+  .dc-field-label
+  .dc-field-group                    the box; aria-busy while pending
+    .dc-field-input                  the combobox input (wide screens)
+    .dc-combobox-button              the chevron button (wide screens)
+    .dc-select-button                shows the text and opens the sheet (phones)
+    .dc-field-adornment              the spinner while pending
+  .dc-field-description, .dc-field-error
+
+Wide screens:  .dc-popover > .dc-listbox
+Phones:        .dc-sheet-overlay > .dc-sheet > .dc-sheet-dialog > .dc-sheet-content
+                 > .dc-sheet-input > .dc-field-input, then .dc-listbox
+```
+
+Options and sections are the same as `Select`'s (`.dc-option`, `.dc-option-section`).
+
+## Props
+
+`label`, `items`, `children`, `description`, `errorMessage`, `necessity`, `isPending`,
+`loadingLabel`, `placeholder` and `className` behave as on `Select`. Every other prop keeps React
+Aria's name: `selectedKey`, `defaultSelectedKey`, `onSelectionChange`, `inputValue`,
+`defaultInputValue`, `onInputChange`, `allowsCustomValue`, `menuTrigger`, `isDisabled`,
+`isReadOnly`, `isRequired`, `isInvalid`, `name`, `formValue` and so on.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `items` | as `Select` | | Filtered by React Aria's default: a "contains" match for the active language, ignoring case and accents. They are passed as `defaultItems`. |
+| `allowsCustomValue` | `boolean` | `false` | Lets text that matches nothing stand. A form then posts the text under `name`. |
+
+When nothing matches, the list shows "No matches" in the active language.
+
+## Variants
+
+| State | Behaviour |
+|---|---|
+| Required | The input is `required`; `necessity` says so in words. |
+| Invalid | Danger border; the error text is shown and linked to the input. |
+| Disabled | Dimmed and not focusable. |
+| Read only | Focusable and announced as read-only; the text cannot change. |
+| Pending | A spinner after the chevron, and `aria-busy` on the box. |
+
+**Phones.** The bottom sheet would cover the input, so on a phone the field in the page shows the
+current text and opens the sheet, and the combobox's input sits inside the sheet, above the list.
+It is the same input, so typing filters the list below it, the arrow keys move through the options
+while focus stays in the input, Enter chooses, and Escape closes. Opening puts focus in that
+input; choosing an option fills the field and closes the sheet, and focus returns to the field. The
+input is not shown in the page at phone width, so a `name` with `allowsCustomValue` is posted from
+a hidden input that follows the text.
+
+## Departures
+
+This component is new. The phone sheet moves the combobox's input rather than adding a second
+one, so there is only one combobox to hear, and an empty result is a message from the library's
+own words in five languages.
