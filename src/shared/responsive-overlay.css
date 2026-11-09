@@ -13,7 +13,6 @@
   .dc-sheet-overlay {
     position: fixed;
     inset: 0;
-    z-index: 100;
     display: flex;
     align-items: flex-end;
     background: var(--dc-color-backdrop);
@@ -25,6 +24,7 @@
     max-height: 85vh;
     max-height: 85dvh;
     overflow: auto;
+    overscroll-behavior: contain;
     padding: var(--dc-space-2) var(--dc-space-4)
       calc(var(--dc-space-4) + env(safe-area-inset-bottom, 0px));
     background: var(--dc-color-surface-overlay);
@@ -47,6 +47,13 @@
     outline: none;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .dc-popover[data-entering],
+    .dc-sheet[data-entering] {
+      animation: none;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .dc-popover[data-entering] {
       animation: dc-popover-in var(--dc-motion-fast) var(--dc-motion-easing);
@@ -54,6 +61,18 @@
 
     .dc-sheet[data-entering] {
       animation: dc-sheet-in var(--dc-motion-normal) var(--dc-motion-easing);
+    }
+  }
+
+  /* Shadows are dropped, so the edge is drawn with a border in the system's text colour. */
+  @media (forced-colors: active) {
+    .dc-popover,
+    .dc-sheet {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+
+    .dc-sheet-handle {
+      background: CanvasText;
     }
   }
 

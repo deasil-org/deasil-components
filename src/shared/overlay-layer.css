@@ -1,0 +1,15 @@
+/*
+ * The one stacking layer for every overlay that covers the page: sheets,
+ * modals, drawers and the like. Popovers and tooltips are placed by React
+ * Aria, which gives them this same value inline (100000). Because every
+ * overlay shares one layer, whichever opens last is later in the document,
+ * since React Aria portals each overlay to the end of the body, and so is
+ * painted on top. A sheet opened from inside a modal or a drawer therefore
+ * sits above it with no ladder of values. Add `dc-overlay` to an overlay's
+ * outermost element; never give an overlay a z-index of its own.
+ */
+@layer dc.components {
+  .dc-overlay {
+    z-index: 100000;
+  }
+}

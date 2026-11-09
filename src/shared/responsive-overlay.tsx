@@ -7,6 +7,7 @@ import {
   Popover,
   type PopoverProps,
 } from "react-aria-components";
+import "./overlay-layer.css";
 import "./responsive-overlay.css";
 import { useIsNarrow } from "./use-is-narrow.ts";
 
@@ -18,6 +19,9 @@ export type ResponsiveOverlayProps = Omit<PopoverProps, "children"> & {
    * Set when `children` already render their own `Dialog`, as a date range
    * picker does. The sheet then adds no dialog of its own; the caller's
    * `Dialog` is named with `label` unless it sets its own `aria-label`.
+   * The label reaches every Dialog below, so a Dialog that sits deeper (an
+   * alert opened from the content) must name itself; this library's Dialog
+   * does, and clears the inherited name.
    * Leave it unset when `children` are a list, a menu or other content: on a
    * phone they are wrapped in a dialog labelled with `label`.
    */
@@ -31,7 +35,9 @@ export type ResponsiveOverlayProps = Omit<PopoverProps, "children"> & {
  * Escape and on a press outside it, and focus returns to the trigger.
  * Popover props pass through on wide screens; the sheet takes only the open
  * state. The server and the first render draw the popover, so the sheet
- * appears only after mount.
+ * appears only after mount. The sheet shares the one overlay layer
+ * (overlay-layer.css), so a sheet opened from a modal or drawer is later in
+ * the document, and above it.
  */
 export function ResponsiveOverlay({
   children,
@@ -58,7 +64,7 @@ export function ResponsiveOverlay({
     <>
       <CollectionCarrier>{children}</CollectionCarrier>
       <ModalOverlay
-        className="dc-sheet-overlay"
+        className="dc-overlay dc-sheet-overlay"
         isDismissable
         isOpen={popoverProps.isOpen}
         onOpenChange={popoverProps.onOpenChange}
