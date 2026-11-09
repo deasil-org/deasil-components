@@ -216,6 +216,43 @@ export const FIXTURES: Record<string, () => ReactElement> = {
   ),
   CodeField: () => <main.CodeField name="code" label="Code" autoSubmit />,
   Icon: () => <Icon icon={Search} label="Search" />,
+  TagGroup: () => (
+    <main.TagGroup label="Filters" onRemove={() => {}} selectionMode="multiple" defaultSelectedKeys={["a"]}>
+      <main.Tag id="a">Country</main.Tag>
+      <main.Tag id="b">Page</main.Tag>
+    </main.TagGroup>
+  ),
+  Tag: () => (
+    <main.TagGroup label="Filters" onRemove={() => {}}>
+      <main.Tag id="a">Country</main.Tag>
+    </main.TagGroup>
+  ),
+  Badge: () => (
+    <main.Badge variant="solid" tone="success">
+      Active
+    </main.Badge>
+  ),
+  Meter: () => (
+    <main.Meter
+      label="Events"
+      value={30}
+      marks={[
+        { at: 50, label: "50", current: true },
+        { at: 100, label: "100" },
+      ]}
+      scale="stepped"
+    />
+  ),
+  ProgressBar: () => <main.ProgressBar label="Importing" isIndeterminate />,
+  Skeleton: () => <main.Skeleton lines={4} />,
+  EmptyState: () => (
+    <main.EmptyState
+      icon={Search}
+      title="No results"
+      description="Try another search."
+      action={<main.Button>Clear</main.Button>}
+    />
+  ),
   FieldLabel: () => <FieldLabel necessity="required">Email</FieldLabel>,
   FieldDescription: () => <FieldDescription>Help text</FieldDescription>,
   FieldErrorText: () => (

@@ -1,0 +1,76 @@
+@layer dc.components {
+  .dc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dc-space-1);
+    padding-block: 1px;
+    padding-inline: var(--dc-space-2);
+    border: var(--dc-border-width) solid transparent;
+    border-radius: var(--dc-radius-pill);
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-xs);
+    line-height: var(--dc-text-xs-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  /* solid */
+  .dc-badge[data-variant="solid"][data-tone="accent"] {
+    background: var(--dc-color-accent);
+    color: var(--dc-color-on-accent);
+  }
+
+  .dc-badge[data-variant="solid"][data-tone="neutral"] {
+    background: var(--dc-color-neutral);
+    color: var(--dc-color-on-neutral);
+  }
+
+  .dc-badge[data-variant="solid"][data-tone="danger"] {
+    background: var(--dc-color-danger);
+    color: var(--dc-color-on-danger);
+  }
+
+  .dc-badge[data-variant="solid"][data-tone="success"] {
+    background: var(--dc-color-success);
+    color: var(--dc-color-on-success);
+  }
+
+  .dc-badge[data-variant="solid"][data-tone="warning"] {
+    background: var(--dc-color-warning);
+    color: var(--dc-color-on-warning);
+  }
+
+  /* soft */
+  .dc-badge[data-variant="soft"][data-tone="accent"] {
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+  }
+
+  .dc-badge[data-variant="soft"][data-tone="neutral"] {
+    background: var(--dc-color-neutral-soft);
+    color: var(--dc-color-on-neutral-soft);
+  }
+
+  .dc-badge[data-variant="soft"][data-tone="danger"] {
+    background: var(--dc-color-danger-soft);
+    color: var(--dc-color-on-danger-soft);
+  }
+
+  .dc-badge[data-variant="soft"][data-tone="success"] {
+    background: var(--dc-color-success-soft);
+    color: var(--dc-color-on-success-soft);
+  }
+
+  .dc-badge[data-variant="soft"][data-tone="warning"] {
+    background: var(--dc-color-warning-soft);
+    color: var(--dc-color-on-warning-soft);
+  }
+
+  /* Backgrounds are dropped in forced colours, so the badge is outlined. */
+  @media (forced-colors: active) {
+    .dc-badge {
+      border-color: CanvasText;
+    }
+  }
+}

@@ -1,0 +1,162 @@
+@layer dc.components {
+  .dc-tag-group {
+    display: grid;
+    gap: var(--dc-space-2);
+    min-inline-size: 0;
+  }
+
+  .dc-tag-group-label {
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    color: var(--dc-color-text);
+  }
+
+  .dc-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dc-space-2);
+    outline: none;
+  }
+
+  .dc-tag-list[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  .dc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dc-space-1);
+    max-inline-size: 100%;
+    min-block-size: calc(var(--dc-control-height-sm) - var(--dc-space-1));
+    padding-block: var(--dc-space-1);
+    padding-inline: var(--dc-space-3);
+    border: var(--dc-border-width) solid transparent;
+    border-radius: var(--dc-radius-pill);
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-weight: var(--dc-font-weight-medium);
+    outline: none;
+  }
+
+  .dc-tag[data-allows-removing] {
+    padding-inline-end: var(--dc-space-1);
+  }
+
+  .dc-tag[data-selection-mode] {
+    cursor: pointer;
+  }
+
+  .dc-tag[data-hovered] {
+    border-color: var(--dc-color-accent);
+  }
+
+  .dc-tag[data-selected] {
+    background: var(--dc-color-accent);
+    color: var(--dc-color-on-accent);
+  }
+
+  .dc-tag[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  .dc-tag[data-disabled] {
+    opacity: var(--dc-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  .dc-tag-text {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-tag-check {
+    flex: none;
+  }
+
+  .dc-tag-remove {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--dc-space-5);
+    block-size: var(--dc-space-5);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dc-radius-pill);
+    background: transparent;
+    color: inherit;
+    line-height: 0;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .dc-tag-remove[data-hovered],
+  .dc-tag-remove[data-pressed] {
+    background: var(--dc-color-accent);
+    color: var(--dc-color-on-accent);
+  }
+
+  .dc-tag[data-selected] .dc-tag-remove[data-hovered],
+  .dc-tag[data-selected] .dc-tag-remove[data-pressed] {
+    background: var(--dc-color-accent-hover);
+    color: var(--dc-color-on-accent);
+  }
+
+  .dc-tag-remove[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: 1px;
+  }
+
+  @media (pointer: coarse) {
+    .dc-tag {
+      min-block-size: var(--dc-touch-target);
+    }
+
+    .dc-tag-remove {
+      inline-size: var(--dc-touch-target);
+      block-size: var(--dc-touch-target);
+    }
+  }
+
+  /* ---------- forced colours ---------- */
+
+  /* Backgrounds are dropped, so a tag is bordered and a chosen one is
+     Highlight; the focus ring is CanvasText so it stays visible against it. */
+  @media (forced-colors: active) {
+    .dc-tag {
+      border-color: CanvasText;
+    }
+
+    .dc-tag[data-selected] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: HighlightText;
+    }
+
+    .dc-tag[data-focus-visible],
+    .dc-tag-list[data-focus-visible],
+    .dc-tag-remove[data-focus-visible] {
+      outline-color: CanvasText;
+    }
+
+    .dc-tag[data-selected] .dc-tag-remove[data-focus-visible] {
+      outline-color: HighlightText;
+    }
+
+    .dc-tag-remove[data-hovered],
+    .dc-tag-remove[data-pressed] {
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .dc-tag[data-disabled] {
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}

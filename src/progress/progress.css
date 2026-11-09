@@ -1,0 +1,196 @@
+@layer dc.components {
+  .dc-meter-wrap {
+    min-inline-size: 0;
+  }
+
+  .dc-progress {
+    display: grid;
+    gap: var(--dc-space-2);
+    min-inline-size: 0;
+    font-family: var(--dc-font-body);
+  }
+
+  .dc-progress-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--dc-space-3);
+  }
+
+  .dc-progress-label {
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-weight: var(--dc-font-weight-medium);
+    color: var(--dc-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .dc-progress-value {
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--dc-color-text);
+  }
+
+  /* The track is the neutral soft tone: every tone's fill keeps 3:1 against it
+     in every theme and mode, which progress.test.tsx computes. */
+  .dc-progress-track {
+    position: relative;
+    block-size: var(--dc-space-2);
+    overflow: hidden;
+    border-radius: var(--dc-radius-pill);
+    background: var(--dc-color-neutral-soft);
+  }
+
+  .dc-progress-fill {
+    block-size: 100%;
+    border-radius: var(--dc-radius-pill);
+    background: var(--dc-color-accent);
+    transition: width var(--dc-motion-normal) var(--dc-motion-easing);
+  }
+
+  .dc-progress[data-tone="accent"] .dc-progress-fill {
+    background: var(--dc-color-accent);
+  }
+
+  .dc-progress[data-tone="success"] .dc-progress-fill {
+    background: var(--dc-color-success);
+  }
+
+  .dc-progress[data-tone="warning"] .dc-progress-fill {
+    background: var(--dc-color-warning);
+  }
+
+  .dc-progress[data-tone="danger"] .dc-progress-fill {
+    background: var(--dc-color-danger);
+  }
+
+  /* Work of unknown length: a bar that slides along the track. */
+  .dc-progress[data-indeterminate] .dc-progress-fill {
+    inline-size: 40%;
+    animation: dc-progress-slide 1.4s ease-in-out infinite;
+  }
+
+  @keyframes dc-progress-slide {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+
+  :dir(rtl) .dc-progress[data-indeterminate] .dc-progress-fill {
+    animation-direction: reverse;
+  }
+
+  /* Marks hang under the bar at their place on the scale: a tick, the figure,
+     then what it is. */
+  .dc-meter-marks {
+    position: relative;
+    block-size: var(--dc-space-6);
+    margin: var(--dc-space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dc-meter-mark {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--mark-at);
+    display: grid;
+    justify-items: center;
+    padding-block-start: var(--dc-space-2);
+    font-size: var(--dc-text-xs);
+    line-height: var(--dc-text-xs-line-height);
+    color: var(--dc-color-text-muted);
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  .dc-meter-mark::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    inline-size: var(--dc-border-width);
+    block-size: var(--dc-space-2);
+    background: var(--dc-color-border-strong);
+  }
+
+  .dc-meter-mark[data-edge="end"] {
+    justify-items: end;
+    transform: translateX(-100%);
+  }
+
+  .dc-meter-mark[data-edge="end"]::before {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+
+  .dc-meter-mark[data-edge="start"] {
+    justify-items: start;
+    transform: none;
+  }
+
+  .dc-meter-mark[data-edge="start"]::before {
+    inset-inline-start: 0;
+  }
+
+  :dir(rtl) .dc-meter-mark {
+    transform: translateX(50%);
+  }
+
+  :dir(rtl) .dc-meter-mark[data-edge="end"] {
+    transform: translateX(100%);
+  }
+
+  :dir(rtl) .dc-meter-mark[data-edge="start"] {
+    transform: none;
+  }
+
+  .dc-meter-mark-label {
+    font-size: var(--dc-text-sm);
+    font-weight: var(--dc-font-weight-semibold);
+    color: var(--dc-color-text);
+  }
+
+  .dc-meter-mark[data-current] {
+    color: var(--dc-color-text);
+    font-weight: var(--dc-font-weight-semibold);
+  }
+
+  .dc-meter-mark[data-current] .dc-meter-mark-label {
+    font-weight: var(--dc-font-weight-bold);
+  }
+
+  /* A duration token of 0 does not stop an infinite loop, so stop it outright
+     and show the unknown length as a static, part-filled bar. */
+  @media (prefers-reduced-motion: reduce) {
+    .dc-progress[data-indeterminate] .dc-progress-fill {
+      animation: none;
+      transform: none;
+    }
+  }
+
+  /* ---------- forced colours ---------- */
+
+  /* Backgrounds are dropped, so the track is bordered and the fill is Highlight
+     with its own CanvasText edge. */
+  @media (forced-colors: active) {
+    .dc-progress-track {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+
+    .dc-progress-fill,
+    .dc-progress[data-tone] .dc-progress-fill {
+      background: Highlight;
+      border-inline-end: var(--dc-border-width) solid CanvasText;
+    }
+
+    .dc-meter-mark::before {
+      background: CanvasText;
+    }
+  }
+}

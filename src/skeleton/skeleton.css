@@ -1,0 +1,43 @@
+@layer dc.components {
+  .dc-skeleton {
+    padding-block: var(--dc-space-2);
+  }
+
+  .dc-skeleton-bar {
+    display: block;
+    block-size: var(--dc-space-3);
+    margin-block: var(--dc-space-2);
+    border: var(--dc-border-width) solid transparent;
+    border-radius: var(--dc-radius-control);
+    background: var(--dc-color-neutral-soft);
+    animation: dc-skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+
+  .dc-skeleton-bar[data-shape="title"] {
+    inline-size: 40%;
+  }
+
+  .dc-skeleton-bar[data-shape="line"] {
+    inline-size: 70%;
+  }
+
+  @keyframes dc-skeleton-shimmer {
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  /* A duration token of 0 does not stop an infinite loop, so stop it outright. */
+  @media (prefers-reduced-motion: reduce) {
+    .dc-skeleton-bar {
+      animation: none;
+    }
+  }
+
+  /* Backgrounds are dropped in forced colours, so the shapes are outlined. */
+  @media (forced-colors: active) {
+    .dc-skeleton-bar {
+      border-color: GrayText;
+    }
+  }
+}

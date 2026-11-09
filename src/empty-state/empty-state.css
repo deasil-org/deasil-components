@@ -1,0 +1,41 @@
+@layer dc.components {
+  .dc-empty {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--dc-space-2);
+    min-block-size: calc(var(--dc-space-8) * 3);
+    padding: var(--dc-space-6) var(--dc-space-4);
+    text-align: center;
+  }
+
+  .dc-empty-icon {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--dc-space-7);
+    block-size: var(--dc-space-7);
+    margin-block-end: var(--dc-space-2);
+    border-radius: var(--dc-radius-pill);
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+  }
+
+  .dc-empty-description {
+    max-inline-size: var(--dc-layout-measure);
+  }
+
+  .dc-empty-description > :where(p) {
+    margin: 0;
+  }
+
+  .dc-empty-action {
+    margin-block-start: var(--dc-space-3);
+  }
+
+  /* The circle's background is dropped in forced colours, so it is outlined. */
+  @media (forced-colors: active) {
+    .dc-empty-icon {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+  }
+}
