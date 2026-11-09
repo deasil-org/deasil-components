@@ -84,6 +84,14 @@ describe("Breadcrumbs", () => {
     expect(screen.getByRole("link", { name: "Marketing site" })).toHaveFocus();
   });
 
+  it("separates every item but the last, whether or not it has an href", () => {
+    const { container } = render(
+      <Breadcrumbs items={[{ label: "Projects", href: "/p" }, { label: "Account" }, { label: "Billing" }]} />,
+    );
+    const items = [...container.querySelectorAll(".dc-breadcrumb")];
+    expect(items.map((item) => item.querySelector(".dc-breadcrumb-separator") !== null)).toEqual([true, true, false]);
+  });
+
   it("passes axe", async () => {
     const { container } = render(<Breadcrumbs items={TRAIL} />);
     await expectNoAxeViolations(container);

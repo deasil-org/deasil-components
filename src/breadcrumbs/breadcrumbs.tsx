@@ -40,13 +40,11 @@ export function Breadcrumbs({ items, label, className }: BreadcrumbsProps) {
                 {item.label}
               </span>
             ) : (
-              <>
-                <Link className="dc-breadcrumb-link" href={item.href}>
-                  {item.label}
-                </Link>
-                <Icon icon={ChevronRight} size="sm" className="dc-breadcrumb-separator" />
-              </>
+              <Link className="dc-breadcrumb-link" href={item.href}>
+                {item.label}
+              </Link>
             )}
+            {index !== last && <Icon icon={ChevronRight} size="sm" className="dc-breadcrumb-separator" />}
           </Breadcrumb>
         ))}
       </AriaBreadcrumbs>
