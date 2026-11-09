@@ -11,7 +11,11 @@ const KEYS = Object.keys(STRINGS.en) as StringKey[];
 
 // Words that really are the same in the other language. Each needs a reason.
 const SAME_AS_ENGLISH: Record<Foreign, Partial<Record<StringKey, string>>> = {
-  fr: { menu: "Menu is the French word too", date: "Date is the French word too" },
+  fr: {
+    menu: "Menu is the French word too",
+    date: "Date is the French word too",
+    confirmation: "Confirmation is the French word too",
+  },
   es: {},
   pt: { menu: "Menu is the Portuguese word too" },
   de: { optional: "Optional is the German word too" },

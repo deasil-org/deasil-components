@@ -1,0 +1,53 @@
+/* Popover (rich content) and Tooltip. The popover surface itself is `.dc-popover`
+   in shared/responsive-overlay.css, shared with Select and Menu. */
+@layer dc.components {
+  .dc-popover-rich {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: min(360px, calc(100vw - 2 * var(--dc-space-4)));
+    padding: var(--dc-space-4);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+  }
+
+  .dc-tooltip {
+    box-sizing: border-box;
+    max-width: min(280px, calc(100vw - 2 * var(--dc-space-4)));
+    padding: var(--dc-space-1) var(--dc-space-2);
+    background: var(--dc-color-surface-overlay);
+    color: var(--dc-color-text);
+    border: var(--dc-border-width) solid var(--dc-color-border);
+    border-radius: var(--dc-radius-small);
+    box-shadow: var(--dc-shadow-overlay);
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    overflow-wrap: anywhere;
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dc-tooltip[data-entering] {
+      animation: dc-tooltip-in var(--dc-motion-fast) var(--dc-motion-easing);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dc-tooltip[data-entering] {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .dc-tooltip,
+    .dc-popover-rich {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+  }
+
+  @keyframes dc-tooltip-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

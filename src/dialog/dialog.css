@@ -1,0 +1,250 @@
+/*
+ * Modal, AlertDialog and Drawer. Every overlay's outermost element also has
+ * `dc-overlay`, which places it on the one shared layer (shared/overlay-layer.css);
+ * none sets a stacking value here.
+ */
+@layer dc.components {
+  .dc-dialog {
+    outline: none;
+  }
+
+  .dc-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--dc-space-3);
+    margin-block-end: var(--dc-space-3);
+  }
+
+  .dc-dialog-title {
+    margin: 0;
+    min-inline-size: 0;
+    font-family: var(--dc-font-heading);
+    font-size: var(--dc-text-xl);
+    line-height: var(--dc-text-xl-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .dc-dialog-close {
+    flex: none;
+    margin-block-start: calc(var(--dc-space-1) * -1);
+    margin-inline-end: calc(var(--dc-space-2) * -1);
+  }
+
+  .dc-dialog-message {
+    color: var(--dc-color-text);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+  }
+
+  .dc-dialog-confirm-field {
+    margin-block-start: var(--dc-space-4);
+  }
+
+  .dc-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--dc-space-2);
+    margin-block-start: var(--dc-space-5);
+  }
+
+  /* Modal */
+  .dc-modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--dc-space-4);
+    background: var(--dc-color-backdrop);
+  }
+
+  .dc-modal {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-width: 640px;
+    max-height: calc(100vh - 2 * var(--dc-space-4));
+    max-height: calc(100dvh - 2 * var(--dc-space-4));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--dc-space-5);
+    background: var(--dc-color-surface-overlay);
+    color: var(--dc-color-text);
+    border: var(--dc-border-width) solid var(--dc-color-border);
+    border-radius: var(--dc-radius-panel);
+    box-shadow: var(--dc-shadow-overlay);
+    outline: none;
+  }
+
+  .dc-modal[data-size="sm"] {
+    max-width: 480px;
+  }
+
+  .dc-modal[data-size="md"] {
+    max-width: 640px;
+  }
+
+  .dc-modal[data-size="lg"] {
+    max-width: 880px;
+  }
+
+  /* On a phone the modal fills the width, and the height the safe areas leave. */
+  @media (max-width: 600px) {
+    .dc-modal-overlay {
+      padding: 0;
+    }
+
+    .dc-modal,
+    .dc-modal[data-size] {
+      max-width: none;
+      max-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      padding-inline: calc(var(--dc-space-4) + env(safe-area-inset-left, 0px))
+        calc(var(--dc-space-4) + env(safe-area-inset-right, 0px));
+      border-radius: 0;
+    }
+  }
+
+  /* Drawer */
+  .dc-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    background: var(--dc-color-backdrop);
+  }
+
+  /* Flex's start and end follow the reading direction, so these flip in right-to-left. */
+  .dc-drawer-overlay[data-placement="start"] {
+    justify-content: flex-start;
+  }
+
+  .dc-drawer-overlay[data-placement="end"] {
+    justify-content: flex-end;
+  }
+
+  .dc-drawer-overlay[data-placement="bottom"] {
+    align-items: flex-end;
+  }
+
+  .dc-drawer {
+    box-sizing: border-box;
+    position: relative;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: calc(var(--dc-space-4) + env(safe-area-inset-top, 0px))
+      calc(var(--dc-space-4) + env(safe-area-inset-right, 0px))
+      calc(var(--dc-space-4) + env(safe-area-inset-bottom, 0px))
+      calc(var(--dc-space-4) + env(safe-area-inset-left, 0px));
+    background: var(--dc-color-surface-overlay);
+    color: var(--dc-color-text);
+    box-shadow: var(--dc-shadow-overlay);
+    outline: none;
+  }
+
+  .dc-drawer[data-placement="start"],
+  .dc-drawer[data-placement="end"] {
+    inline-size: min(360px, 88vw);
+    block-size: 100%;
+  }
+
+  .dc-drawer[data-placement="start"] {
+    border-inline-end: var(--dc-border-width) solid var(--dc-color-border);
+  }
+
+  .dc-drawer[data-placement="end"] {
+    border-inline-start: var(--dc-border-width) solid var(--dc-color-border);
+  }
+
+  .dc-drawer[data-placement="bottom"] {
+    inline-size: 100%;
+    max-block-size: 85vh;
+    max-block-size: 85dvh;
+    border-block-start: var(--dc-border-width) solid var(--dc-color-border);
+    border-start-start-radius: var(--dc-radius-panel);
+    border-start-end-radius: var(--dc-radius-panel);
+  }
+
+  /* Entry. Under reduced motion nothing moves, whatever the duration tokens say. */
+  @media (prefers-reduced-motion: reduce) {
+    .dc-modal-overlay[data-entering],
+    .dc-drawer-overlay[data-entering],
+    .dc-modal[data-entering],
+    .dc-drawer[data-entering] {
+      animation: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dc-modal-overlay[data-entering],
+    .dc-drawer-overlay[data-entering] {
+      animation: dc-overlay-in var(--dc-motion-normal) var(--dc-motion-easing);
+    }
+
+    .dc-modal[data-entering] {
+      animation: dc-modal-in var(--dc-motion-normal) var(--dc-motion-easing);
+    }
+
+    .dc-drawer[data-entering][data-placement="start"] {
+      animation: dc-drawer-in-start var(--dc-motion-normal) var(--dc-motion-easing);
+    }
+
+    .dc-drawer[data-entering][data-placement="end"] {
+      animation: dc-drawer-in-end var(--dc-motion-normal) var(--dc-motion-easing);
+    }
+
+    .dc-drawer[data-entering][data-placement="bottom"] {
+      animation: dc-drawer-in-bottom var(--dc-motion-normal) var(--dc-motion-easing);
+    }
+
+    /* The keyframes slide in from the left for start and the right for end;
+       right-to-left mirrors them. */
+    .dc-drawer[data-entering][data-placement="start"]:dir(rtl) {
+      animation-name: dc-drawer-in-end;
+    }
+
+    .dc-drawer[data-entering][data-placement="end"]:dir(rtl) {
+      animation-name: dc-drawer-in-start;
+    }
+  }
+
+  /* Shadows are dropped, so every panel keeps a visible edge. The backdrop may vanish. */
+  @media (forced-colors: active) {
+    .dc-modal,
+    .dc-drawer {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+  }
+
+  @keyframes dc-overlay-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes dc-modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--dc-space-2));
+    }
+  }
+
+  @keyframes dc-drawer-in-start {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes dc-drawer-in-end {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes dc-drawer-in-bottom {
+    from {
+      transform: translateY(100%);
+    }
+  }
+}

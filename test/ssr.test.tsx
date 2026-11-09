@@ -335,6 +335,39 @@ export const FIXTURES: Record<string, () => ReactElement> = {
     </TextField>
   ),
   CharacterCount: () => <CharacterCount value="hello" max={20} />,
+  Dialog: () => <main.Dialog title="Rename" showClose>Contents</main.Dialog>,
+  Modal: () => (
+    <main.Modal title="Edit profile" size="lg" trigger={<Button>Open</Button>} defaultOpen>
+      Contents
+    </main.Modal>
+  ),
+  AlertDialog: () => (
+    <main.AlertDialog
+      title="Delete site"
+      trigger={<Button>Open</Button>}
+      confirmLabel="Delete"
+      onConfirm={() => {}}
+      confirmText="my-site"
+      defaultOpen
+    >
+      This cannot be undone.
+    </main.AlertDialog>
+  ),
+  Drawer: () => (
+    <main.Drawer title="Filters" placement="start" trigger={<Button>Open</Button>} defaultOpen>
+      Contents
+    </main.Drawer>
+  ),
+  Popover: () => (
+    <main.Popover label="Share" trigger={<Button>Open</Button>} defaultOpen>
+      Contents
+    </main.Popover>
+  ),
+  Tooltip: () => (
+    <main.Tooltip content="Save the draft">
+      <Button>Save</Button>
+    </main.Tooltip>
+  ),
   ResponsiveOverlay: () => (
     <DialogTrigger>
       <Button>Open</Button>

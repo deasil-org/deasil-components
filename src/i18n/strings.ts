@@ -1,5 +1,9 @@
 const EN = {
   close: "Close",
+  cancel: "Cancel",
+  confirmation: "Confirmation",
+  // Callers must pass {text}, the exact text to type.
+  typeToConfirm: "Type {text} to confirm",
   back: "Back",
   menu: "Menu",
   next: "Next",
@@ -49,6 +53,9 @@ export type Language = "en" | "fr" | "es" | "pt" | "de";
 
 const FR: Record<StringKey, string> = {
   close: "Fermer",
+  cancel: "Annuler",
+  confirmation: "Confirmation",
+  typeToConfirm: "Saisissez {text} pour confirmer",
   back: "Retour",
   menu: "Menu",
   next: "Suivant",
@@ -89,6 +96,9 @@ const FR: Record<StringKey, string> = {
 
 const ES: Record<StringKey, string> = {
   close: "Cerrar",
+  cancel: "Cancelar",
+  confirmation: "Confirmación",
+  typeToConfirm: "Escribe {text} para confirmar",
   back: "Atrás",
   menu: "Menú",
   next: "Siguiente",
@@ -129,6 +139,9 @@ const ES: Record<StringKey, string> = {
 
 const PT: Record<StringKey, string> = {
   close: "Fechar",
+  cancel: "Cancelar",
+  confirmation: "Confirmação",
+  typeToConfirm: "Digite {text} para confirmar",
   back: "Voltar",
   menu: "Menu",
   next: "Próximo",
@@ -169,6 +182,9 @@ const PT: Record<StringKey, string> = {
 
 const DE: Record<StringKey, string> = {
   close: "Schließen",
+  cancel: "Abbrechen",
+  confirmation: "Bestätigung",
+  typeToConfirm: "Geben Sie {text} zur Bestätigung ein",
   back: "Zurück",
   menu: "Menü",
   next: "Weiter",
