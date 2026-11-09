@@ -106,6 +106,9 @@ describe.each(THEMES)("$theme.name theme", ({ theme, css }) => {
       const pairs: [ColourToken, ColourToken][] = [];
       for (const fg of ["border-strong", "focus", "chart-other", ...SERIES] as ColourToken[]) {
         pairs.push([fg, "surface"], [fg, "surface-raised"]);
+        if (fg === "border-strong" || fg === "focus") {
+          pairs.push([fg, "surface-sidebar"], [fg, "surface-overlay"]);
+        }
       }
       pairs.push(["warning", "surface"], ["code-control-border", "code-surface"]);
       for (const [fg, bg] of pairs) {
