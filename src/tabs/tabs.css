@@ -1,0 +1,151 @@
+/* Underlined tabs: a hairline under the row, and the selected tab in the text
+   colour with a 2px accent underline. Tabs and TabLinks share this, so the two
+   look the same and differ only in what they are. */
+@layer dc.components {
+  .dc-tabs,
+  .dc-tab-links {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .dc-tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dc-space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-end: var(--dc-border-width) solid var(--dc-color-border);
+    outline: none;
+  }
+
+  .dc-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dc-space-2);
+    min-block-size: var(--dc-control-height-md);
+    padding: 0 var(--dc-space-1);
+    border-block-end: var(--dc-focus-ring-width) solid transparent;
+    color: var(--dc-color-text-muted);
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+    font-weight: var(--dc-font-weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .dc-tab[data-hovered] {
+    color: var(--dc-color-text);
+  }
+
+  .dc-tab[data-pressed] {
+    color: var(--dc-color-text);
+    border-block-end-color: var(--dc-color-border-strong);
+  }
+
+  .dc-tab[data-selected],
+  .dc-tab[aria-current="page"] {
+    color: var(--dc-color-text);
+    font-weight: var(--dc-font-weight-semibold);
+  }
+
+  /* TabLinks has no shared indicator: the current link's own border is the underline. */
+  .dc-tab[aria-current="page"] {
+    border-block-end-color: var(--dc-color-accent);
+  }
+
+  /* Inset, because the list may scroll and would clip a ring drawn outside. */
+  .dc-tab[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: calc(-1 * var(--dc-focus-ring-width));
+    border-radius: var(--dc-radius-small);
+  }
+
+  .dc-tab[data-disabled] {
+    opacity: var(--dc-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  /* Glides from tab to tab. Its transition is what the shared element reads, so
+     reduced motion switches it off below, not only through the motion tokens. */
+  .dc-tab-indicator {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(-1 * var(--dc-focus-ring-width));
+    block-size: var(--dc-focus-ring-width);
+    background: var(--dc-color-accent);
+    pointer-events: none;
+    transition:
+      translate var(--dc-motion-normal) var(--dc-motion-easing),
+      width var(--dc-motion-normal) var(--dc-motion-easing);
+  }
+
+  .dc-tab-panel {
+    padding-block-start: var(--dc-space-5);
+    outline: none;
+  }
+
+  .dc-tab-panel[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+    border-radius: var(--dc-radius-control);
+  }
+
+  /* On a phone the tabs scroll sideways in one line, inside the list, rather than
+   wrapping into loose rows or widening the page. */
+  @media (max-width: 600px) {
+    .dc-tab-list {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .dc-tab-list > li {
+      flex: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .dc-tab {
+      min-block-size: var(--dc-touch-target);
+      min-inline-size: var(--dc-touch-target);
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dc-tab-indicator {
+      transition: none;
+    }
+  }
+
+  /* Forced colours drop backgrounds, so the underline becomes a border. */
+  @media (forced-colors: active) {
+    .dc-tab-indicator {
+      background: transparent;
+      border-block-end: var(--dc-focus-ring-width) solid Highlight;
+    }
+
+    .dc-tab[data-selected],
+    .dc-tab[aria-current="page"] {
+      color: Highlight;
+    }
+
+    .dc-tab[aria-current="page"] {
+      border-block-end-color: Highlight;
+    }
+
+    .dc-tab[data-focus-visible] {
+      outline-color: Highlight;
+    }
+
+    .dc-tab[data-disabled] {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

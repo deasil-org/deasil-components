@@ -1,0 +1,76 @@
+@layer dc.components {
+  .dc-breadcrumbs {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .dc-breadcrumbs-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dc-space-1) 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+  }
+
+  .dc-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .dc-breadcrumb-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--dc-color-text-muted);
+    text-decoration: none;
+    outline: none;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-breadcrumb-link[data-hovered] {
+    color: var(--dc-color-text);
+    text-decoration: underline;
+  }
+
+  .dc-breadcrumb-link[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+    border-radius: var(--dc-radius-small);
+  }
+
+  .dc-breadcrumb-separator {
+    flex: none;
+    margin-inline: var(--dc-space-2);
+    color: var(--dc-color-text-muted);
+  }
+
+  /* The chevron points along the reading direction. */
+  .dc-breadcrumb-separator:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  .dc-breadcrumb-current {
+    color: var(--dc-color-text);
+    font-weight: var(--dc-font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+
+  @media (pointer: coarse) {
+    .dc-breadcrumb-link {
+      min-block-size: var(--dc-touch-target);
+      min-inline-size: var(--dc-touch-target);
+      justify-content: center;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .dc-breadcrumb-link[data-focus-visible] {
+      outline-color: Highlight;
+    }
+  }
+}

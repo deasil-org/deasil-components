@@ -12,3 +12,9 @@ afterEach(cleanup);
 beforeAll(() => {
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
 });
+
+// jsdom has no Web Animations. React Aria's shared-element transition asks an
+// element for its running animations; none are ever running here.
+if (typeof Element !== "undefined" && !Element.prototype.getAnimations) {
+  Element.prototype.getAnimations = () => [];
+}

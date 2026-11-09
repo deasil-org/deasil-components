@@ -253,6 +253,72 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       action={<main.Button>Clear</main.Button>}
     />
   ),
+  Tabs: () => (
+    <main.Tabs defaultSelectedKey="pages">
+      <main.TabList aria-label="Reports">
+        <main.Tab id="overview">Overview</main.Tab>
+        <main.Tab id="pages">Pages</main.Tab>
+      </main.TabList>
+      <main.TabPanel id="overview">Overview</main.TabPanel>
+      <main.TabPanel id="pages">Pages</main.TabPanel>
+    </main.Tabs>
+  ),
+  TabList: () => (
+    <main.Tabs>
+      <main.TabList aria-label="Reports">
+        <main.Tab id="a">A</main.Tab>
+      </main.TabList>
+      <main.TabPanel id="a">A</main.TabPanel>
+    </main.Tabs>
+  ),
+  Tab: () => (
+    <main.Tabs>
+      <main.TabList aria-label="Reports">
+        <main.Tab id="a" isDisabled>
+          A
+        </main.Tab>
+        <main.Tab id="b">B</main.Tab>
+      </main.TabList>
+      <main.TabPanel id="b">B</main.TabPanel>
+    </main.Tabs>
+  ),
+  TabPanel: () => (
+    <main.Tabs>
+      <main.TabList aria-label="Reports">
+        <main.Tab id="a">A</main.Tab>
+      </main.TabList>
+      <main.TabPanel id="a">A</main.TabPanel>
+    </main.Tabs>
+  ),
+  TabLinks: () => (
+    <main.TabLinks
+      label="Pages"
+      items={[
+        { href: "/top", label: "Top pages", current: true },
+        { href: "/entry", label: "Entry pages", current: false },
+      ]}
+    />
+  ),
+  Breadcrumbs: () => (
+    <main.Breadcrumbs
+      items={[{ label: "Projects", href: "/projects" }, { label: "Site", href: "/site" }, { label: "Funnels" }]}
+    />
+  ),
+  Disclosure: () => (
+    <main.Disclosure title="What is stored?" defaultExpanded headingLevel={2}>
+      Nothing personal.
+    </main.Disclosure>
+  ),
+  DisclosureGroup: () => (
+    <main.DisclosureGroup allowsMultipleExpanded defaultExpandedKeys={["a"]}>
+      <main.Disclosure id="a" title="First">
+        One
+      </main.Disclosure>
+      <main.Disclosure id="b" title="Second">
+        Two
+      </main.Disclosure>
+    </main.DisclosureGroup>
+  ),
   FieldLabel: () => <FieldLabel necessity="required">Email</FieldLabel>,
   FieldDescription: () => <FieldDescription>Help text</FieldDescription>,
   FieldErrorText: () => (

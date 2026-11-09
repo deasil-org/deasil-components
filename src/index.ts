@@ -13,3 +13,6 @@ export * from "./badge/index.ts";
 export * from "./progress/index.ts";
 export * from "./skeleton/index.ts";
 export * from "./empty-state/index.ts";
+export * from "./tabs/index.ts";
+export * from "./breadcrumbs/index.ts";
+export * from "./disclosure/index.ts";
