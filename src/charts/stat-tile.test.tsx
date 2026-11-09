@@ -57,6 +57,15 @@ describe("StatTile", () => {
     expect(delta).toHaveTextContent("0%");
   });
 
+  it("shows no direction for a change that rounds to zero", () => {
+    const { container } = render(<StatTile label="Visitors" value={100} delta={0.004} lowerIsBetter />);
+    const delta = container.querySelector(".dc-stat-tile-delta")!;
+    expect(delta).toHaveAttribute("data-direction", "flat");
+    expect(delta).toHaveTextContent("0%");
+    expect(delta.querySelector(".dc-badge")).toHaveAttribute("data-tone", "neutral");
+    expect(delta.innerHTML).not.toMatch(/lucide-arrow/);
+  });
+
   it("draws the good direction in the success tone, either way round", () => {
     const { container } = render(
       <>

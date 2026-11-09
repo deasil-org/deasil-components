@@ -91,7 +91,9 @@ export function ChartFrame({
             {onRetry ? <Button variant="outlined" onPress={onRetry}>{t("tryAgain")}</Button> : null}
           </div>
         ) : showTable && table ? (
-          table
+          <div className="dc-chart-table" role="region" aria-label={`${title}, ${t("table")}`} tabIndex={0}>
+            {table}
+          </div>
         ) : (
           children
         )}

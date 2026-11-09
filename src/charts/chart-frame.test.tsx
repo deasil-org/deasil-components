@@ -95,6 +95,10 @@ describe("ChartFrame", () => {
     expect(toggle).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.queryByTestId("chart")).toBeNull();
+    // A wide table scrolls inside its box, so the box takes focus for the keyboard.
+    const box = screen.getByRole("region", { name: "Visitors, Table" });
+    expect(box).toHaveAttribute("tabindex", "0");
+    expect(box).toContainElement(screen.getByRole("table"));
   });
 
   it("has no toggle without a table, or when there is no chart to swap", () => {

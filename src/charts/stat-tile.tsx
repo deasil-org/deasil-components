@@ -36,7 +36,7 @@ export interface StatTileProps {
  */
 export function StatTile({ label, value, delta, deltaLabel, lowerIsBetter = false, compact = false, sparkline, className }: StatTileProps) {
   const { locale } = useLocale();
-  const direction = delta === undefined ? null : delta > 0 ? "up" : delta < 0 ? "down" : "flat";
+  const direction = delta === undefined ? null : Math.round(delta * 100) > 0 ? "up" : Math.round(delta * 100) < 0 ? "down" : "flat"; // by the shown precision
   const good = direction !== null && direction !== "flat" && (direction === "down") === lowerIsBetter;
 
   return (

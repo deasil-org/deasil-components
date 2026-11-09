@@ -37,6 +37,15 @@
     overflow-x: auto;
   }
 
+  .dc-chart-table {
+    overflow-x: auto;
+  }
+
+  .dc-chart-table:focus-visible {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
   .dc-chart-error {
     display: grid;
     justify-items: start;

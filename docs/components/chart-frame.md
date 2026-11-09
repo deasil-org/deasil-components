@@ -47,10 +47,10 @@ Each status replaces the chart outright, so there are never empty axes to squint
 - `partial`: the chart with a visible note that some data is still arriving.
 
 The toggle is a pressed button named "Show {title} as a table", so keyboard and screen-reader
-readers reach the numbers. In forced-colours mode the frame is outlined in `CanvasText`, and SVG
+readers reach the numbers; the table sits in a focusable, labelled box that scrolls sideways. In forced-colours mode the frame is outlined in `CanvasText`, and SVG
 paint stays as authored unless the browser forces it (`forced-color-adjust: auto`). A chart's own
 lines should carry the `dc-chart-line` class and its fills `dc-chart-fill`, which draw in
-`CanvasText` when colours are forced.
+`CanvasText` when colours are forced. In forced colours every series draws in `CanvasText`, so charts with several series must tell them apart by dash pattern, marker or direct label.
 
 ## Departures
 

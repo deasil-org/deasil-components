@@ -92,7 +92,7 @@ describe("shareText", () => {
     expect(shareText(0, 0, en.t, en.locale)).toBe("0");
   });
 
-  // Translations spec §1: a share reads as its reader's language writes it.
+  // A share is written the way the reader's language writes it.
   it("is written in the page's language", () => {
     expect(shareText(3, 4, fr.t, fr.locale)).toBe("3 sur 4");
     expect(shareText(3, 4, de.t, de.locale)).toBe("3 von 4");

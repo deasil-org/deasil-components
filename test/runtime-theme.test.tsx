@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react";
-import type { ReactElement } from "react";
+import { forwardRef, memo, type ReactElement } from "react";
 import { describe, expect, it } from "vitest";
 import { THEME_NAMES, applyTheme } from "../.storybook/themes.ts";
 import * as charts from "../src/charts/index.ts";
@@ -35,7 +35,7 @@ export const CHART_FIXTURES: Record<string, () => ReactElement> = {
 const LITERAL = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(/;
 const PAINT = ["fill", "stroke", "style", "stop-color", "color"];
 
-/** Every paint in the markup that is not a plain keyword, a var of a token, or a system colour. */
+/** Every paint in the markup that is a literal colour, or a var outside the library's --dc- tokens. */
 function paintProblems(root: Element): string[] {
   const problems: string[] = [];
   for (const element of [root, ...root.querySelectorAll("*")]) {
@@ -45,18 +45,28 @@ function paintProblems(root: Element): string[] {
       const where = `<${element.tagName.toLowerCase()} ${name}="${value}">`;
       if (LITERAL.test(value)) problems.push(where);
       for (const [, token] of value.matchAll(/var\(\s*(--[\w-]+)/g)) {
-        if (!token!.startsWith("--dc-color-")) problems.push(where);
+        if (!token!.startsWith("--dc-")) problems.push(where);
       }
     }
   }
   return problems;
 }
 
+/** Capitalised exports that are functions, or memo and forwardRef objects. */
+function exportedComponents(module: Record<string, unknown>): string[] {
+  return Object.entries(module)
+    .filter(([name, value]) => /^[A-Z]/.test(name) && (typeof value === "function" || (typeof value === "object" && value !== null && "$$typeof" in value)))
+    .map(([name]) => name);
+}
+
 describe("chart fixtures", () => {
+  it("counts memo and forwardRef components as charts, and leaves helpers out", () => {
+    const names = exportedComponents({ Plain: () => null, Memoed: memo(() => null), Forwarded: forwardRef(() => null), helper: () => null, LIMIT: 5 });
+    expect(names).toEqual(["Plain", "Memoed", "Forwarded"]);
+  });
+
   it("cover every chart exported from src/charts", () => {
-    const exported = Object.entries(charts)
-      .filter(([name, value]) => /^[A-Z]/.test(name) && typeof value === "function")
-      .map(([name]) => name);
+    const exported = exportedComponents(charts);
     const missing = exported.filter((name) => !(name in CHART_FIXTURES));
     expect(missing, `add a CHART_FIXTURES entry for: ${missing.join(", ")}`).toEqual([]);
     expect(Object.keys(CHART_FIXTURES).filter((name) => !exported.includes(name))).toEqual([]);
@@ -82,6 +92,17 @@ describe("charts at runtime", () => {
     for (const mode of ["dark", "light", "dark"]) document.documentElement.dataset.theme = mode;
     expect(container.innerHTML).toBe(before);
     delete document.documentElement.dataset.theme;
+  });
+
+  it("allows any --dc- token in a style, and rejects other vars and colour functions", () => {
+    const { container } = render(
+      <svg>
+        <text style={{ fontSize: "var(--dc-text-xs)", fill: "var(--dc-color-text)" }} />
+        <text style={{ fill: "var(--other)" }} />
+        <text style={{ fill: "hsl(1 2% 3%)" }} />
+      </svg>,
+    );
+    expect(paintProblems(container)).toHaveLength(2);
   });
 
   it("finds a literal colour when one is written", () => {
