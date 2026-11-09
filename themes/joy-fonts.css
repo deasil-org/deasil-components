@@ -1,0 +1,6 @@
+/* Inter for interface text, bundled from @fontsource so nothing is fetched
+   from a font host. Code uses the system monospace stack. */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
