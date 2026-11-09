@@ -18,12 +18,14 @@ import {
 } from "../src/tokens";
 import { theme as analyticstrend } from "../themes/analyticstrend";
 import { theme as joy } from "../themes/joy";
+import { theme as tailwind } from "../themes/tailwind";
 import { readThemeCss } from "./theme-css";
 
 // Each later theme adds itself here and must pass everything below.
 const THEMES: { theme: Theme; css: string }[] = [
   { theme: analyticstrend, css: "themes/analyticstrend.css" },
   { theme: joy, css: "themes/joy.css" },
+  { theme: tailwind, css: "themes/tailwind.css" },
 ];
 
 const TONES = ["accent", "neutral", "danger", "success", "warning"] as const;
