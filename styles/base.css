@@ -1,1 +1,61 @@
 @layer dc.reset, dc.base, dc.components;
+
+@layer dc.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+@layer dc.base {
+  body {
+    margin: 0;
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+    color: var(--dc-color-text);
+    background: var(--dc-color-surface);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--dc-font-heading);
+    text-wrap: balance;
+  }
+
+  .dc-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .dc-focus-ring[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root {
+    --dc-motion-fast: 0ms;
+    --dc-motion-normal: 0ms;
+  }
+}
+
+@media (pointer: coarse) {
+  :root:root {
+    --dc-control-height-sm: max(32px, var(--dc-touch-target));
+    --dc-control-height-md: max(40px, var(--dc-touch-target));
+  }
+}
