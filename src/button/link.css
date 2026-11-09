@@ -1,0 +1,32 @@
+@layer dc.components {
+  .dc-link {
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .dc-link[data-tone="accent"] {
+    color: var(--dc-color-accent);
+  }
+
+  .dc-link[data-tone="neutral"] {
+    color: var(--dc-color-text);
+  }
+
+  .dc-link[data-hovered] {
+    text-decoration-thickness: 2px;
+  }
+
+  .dc-link[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+    border-radius: var(--dc-radius-small);
+  }
+
+  .dc-link[data-disabled] {
+    opacity: var(--dc-opacity-disabled);
+    cursor: not-allowed;
+  }
+}

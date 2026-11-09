@@ -1,0 +1,325 @@
+@layer dc.components {
+  .dc-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--dc-space-2);
+    max-inline-size: 100%;
+    border: var(--dc-border-width) solid transparent;
+    border-radius: var(--dc-radius-control);
+    font-family: var(--dc-font-body);
+    font-weight: var(--dc-font-weight-semibold);
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--dc-motion-fast) var(--dc-motion-easing),
+      color var(--dc-motion-fast) var(--dc-motion-easing);
+  }
+
+  /* Heights come from the control-height tokens, which base.css grows to the
+     touch target under a coarse pointer. */
+  .dc-button[data-size="sm"] {
+    min-block-size: var(--dc-control-height-sm);
+    padding: var(--dc-space-1) var(--dc-space-3);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+  }
+
+  .dc-button[data-size="md"] {
+    min-block-size: var(--dc-control-height-md);
+    padding: var(--dc-space-2) var(--dc-space-4);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+  }
+
+  .dc-button[data-size="lg"] {
+    min-block-size: var(--dc-control-height-lg);
+    padding: var(--dc-space-2) var(--dc-space-5);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+  }
+
+  /* solid */
+  .dc-button[data-variant="solid"][data-tone="accent"] {
+    background: var(--dc-color-accent);
+    color: var(--dc-color-on-accent);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="solid"][data-tone="accent"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-accent-hover);
+    color: var(--dc-color-on-accent);
+  }
+
+  .dc-button[data-variant="solid"][data-tone="neutral"] {
+    background: var(--dc-color-neutral);
+    color: var(--dc-color-on-neutral);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="solid"][data-tone="neutral"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-neutral-hover);
+    color: var(--dc-color-on-neutral);
+  }
+
+  .dc-button[data-variant="solid"][data-tone="danger"] {
+    background: var(--dc-color-danger);
+    color: var(--dc-color-on-danger);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="solid"][data-tone="danger"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-danger-hover);
+    color: var(--dc-color-on-danger);
+  }
+
+  .dc-button[data-variant="solid"][data-tone="success"] {
+    background: var(--dc-color-success);
+    color: var(--dc-color-on-success);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="solid"][data-tone="success"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-success-hover);
+    color: var(--dc-color-on-success);
+  }
+
+  .dc-button[data-variant="solid"][data-tone="warning"] {
+    background: var(--dc-color-warning);
+    color: var(--dc-color-on-warning);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="solid"][data-tone="warning"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-warning-hover);
+    color: var(--dc-color-on-warning);
+  }
+
+  /* soft */
+  .dc-button[data-variant="soft"][data-tone="accent"] {
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="soft"][data-tone="accent"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+  }
+
+  .dc-button[data-variant="soft"][data-tone="neutral"] {
+    background: var(--dc-color-neutral-soft);
+    color: var(--dc-color-on-neutral-soft);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="soft"][data-tone="neutral"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-neutral-soft);
+    color: var(--dc-color-on-neutral-soft);
+  }
+
+  .dc-button[data-variant="soft"][data-tone="danger"] {
+    background: var(--dc-color-danger-soft);
+    color: var(--dc-color-on-danger-soft);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="soft"][data-tone="danger"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-danger-soft);
+    color: var(--dc-color-on-danger-soft);
+  }
+
+  .dc-button[data-variant="soft"][data-tone="success"] {
+    background: var(--dc-color-success-soft);
+    color: var(--dc-color-on-success-soft);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="soft"][data-tone="success"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-success-soft);
+    color: var(--dc-color-on-success-soft);
+  }
+
+  .dc-button[data-variant="soft"][data-tone="warning"] {
+    background: var(--dc-color-warning-soft);
+    color: var(--dc-color-on-warning-soft);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="soft"][data-tone="warning"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-warning-soft);
+    color: var(--dc-color-on-warning-soft);
+  }
+
+  /* outlined */
+  .dc-button[data-variant="outlined"][data-tone="accent"] {
+    background: var(--dc-color-surface);
+    color: var(--dc-color-accent);
+    border-color: var(--dc-color-accent);
+  }
+
+  .dc-button[data-variant="outlined"][data-tone="accent"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+  }
+
+  .dc-button[data-variant="outlined"][data-tone="neutral"] {
+    background: var(--dc-color-surface);
+    color: var(--dc-color-text);
+    border-color: var(--dc-color-border-strong);
+  }
+
+  .dc-button[data-variant="outlined"][data-tone="neutral"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-neutral-soft);
+    color: var(--dc-color-on-neutral-soft);
+  }
+
+  .dc-button[data-variant="outlined"][data-tone="danger"] {
+    background: var(--dc-color-surface);
+    color: var(--dc-color-danger);
+    border-color: var(--dc-color-danger);
+  }
+
+  .dc-button[data-variant="outlined"][data-tone="danger"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-danger-soft);
+    color: var(--dc-color-on-danger-soft);
+  }
+
+  .dc-button[data-variant="outlined"][data-tone="success"] {
+    background: var(--dc-color-surface);
+    color: var(--dc-color-success);
+    border-color: var(--dc-color-success);
+  }
+
+  .dc-button[data-variant="outlined"][data-tone="success"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-success-soft);
+    color: var(--dc-color-on-success-soft);
+  }
+
+  .dc-button[data-variant="outlined"][data-tone="warning"] {
+    background: var(--dc-color-surface);
+    color: var(--dc-color-warning);
+    border-color: var(--dc-color-warning);
+  }
+
+  .dc-button[data-variant="outlined"][data-tone="warning"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-warning-soft);
+    color: var(--dc-color-on-warning-soft);
+  }
+
+  /* plain */
+  .dc-button[data-variant="plain"][data-tone="accent"] {
+    background: transparent;
+    color: var(--dc-color-accent);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="plain"][data-tone="accent"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+  }
+
+  .dc-button[data-variant="plain"][data-tone="neutral"] {
+    background: transparent;
+    color: var(--dc-color-text);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="plain"][data-tone="neutral"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-neutral-soft);
+    color: var(--dc-color-on-neutral-soft);
+  }
+
+  .dc-button[data-variant="plain"][data-tone="danger"] {
+    background: transparent;
+    color: var(--dc-color-danger);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="plain"][data-tone="danger"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-danger-soft);
+    color: var(--dc-color-on-danger-soft);
+  }
+
+  .dc-button[data-variant="plain"][data-tone="success"] {
+    background: transparent;
+    color: var(--dc-color-success);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="plain"][data-tone="success"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-success-soft);
+    color: var(--dc-color-on-success-soft);
+  }
+
+  .dc-button[data-variant="plain"][data-tone="warning"] {
+    background: transparent;
+    color: var(--dc-color-warning);
+    border-color: transparent;
+  }
+
+  .dc-button[data-variant="plain"][data-tone="warning"]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-warning-soft);
+    color: var(--dc-color-on-warning-soft);
+  }
+
+  .dc-button[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  .dc-button[data-disabled] {
+    opacity: var(--dc-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  /* While pending the label keeps its place, so the button does not change
+     width, and stays in the accessibility tree; the spinner sits over it. */
+  .dc-button[data-pending] {
+    cursor: progress;
+  }
+
+  .dc-button[data-pending] .dc-button-label {
+    opacity: 0;
+  }
+
+  .dc-button-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--dc-space-2);
+  }
+
+  .dc-button-spinner {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .dc-button-spinner::before {
+    content: "";
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: dc-button-spin 800ms linear infinite;
+  }
+
+  @keyframes dc-button-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dc-button-spinner::before {
+      animation: none;
+    }
+  }
+}

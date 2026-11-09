@@ -33,6 +33,29 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       <p>Paragraph</p>
     </main.Prose>
   ),
+  Button: () => <main.Button isPending>Save</main.Button>,
+  LinkButton: () => (
+    <main.LinkButton href="/pricing" variant="soft" tone="success">
+      Pricing
+    </main.LinkButton>
+  ),
+  Link: () => <main.Link href="/docs">Docs</main.Link>,
+  ToggleButton: () => <main.ToggleButton defaultSelected>Bold</main.ToggleButton>,
+  ToggleButtonGroup: () => (
+    <main.ToggleButtonGroup aria-label="Billing" defaultSelectedKeys={["monthly"]}>
+      <main.ToggleButton id="monthly">Monthly</main.ToggleButton>
+      <main.ToggleButton id="yearly">Yearly</main.ToggleButton>
+    </main.ToggleButtonGroup>
+  ),
+  SegmentedLinks: () => (
+    <main.SegmentedLinks
+      label="Range"
+      items={[
+        { href: "/7d", label: "7 days", current: false },
+        { href: "/30d", label: "30 days", current: true },
+      ]}
+    />
+  ),
   Icon: () => <Icon icon={Search} label="Search" />,
   FieldLabel: () => <FieldLabel necessity="required">Email</FieldLabel>,
   FieldDescription: () => <FieldDescription>Help text</FieldDescription>,
