@@ -387,6 +387,32 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       ]}
     />
   ),
+  CopyButton: () => <main.CopyButton value="npm install" />,
+  CodePanel: () => (
+    <main.CodePanel
+      label="Install"
+      tabs={[
+        { id: "npm", label: "npm", language: "terminal", code: "npm install", caption: "Then restart." },
+        { id: "pnpm", label: "pnpm", code: "pnpm add" },
+      ]}
+    />
+  ),
+  Container: () => <main.Container>Content</main.Container>,
+  Section: () => (
+    <main.Section heading="Pricing" headingLevel={3} tone="raised">
+      Plans
+    </main.Section>
+  ),
+  LanguageSelect: () => (
+    <main.LanguageSelect
+      locales={[
+        { id: "en", name: "English" },
+        { id: "fr", name: "Français" },
+      ]}
+      value="fr"
+      onChange={() => {}}
+    />
+  ),
   ResponsiveOverlay: () => (
     <DialogTrigger>
       <Button>Open</Button>

@@ -1,0 +1,186 @@
+/* Code is dark in every theme and mode, the way a terminal is, so everything
+   inside the panel takes its colours from the code tokens and never the page's. */
+@layer dc.components {
+  .dc-code-panel {
+    display: grid;
+    gap: var(--dc-space-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .dc-code-surface {
+    min-inline-size: 0;
+    overflow: hidden;
+    border: var(--dc-border-width) solid var(--dc-color-code-control-surface);
+    border-radius: var(--dc-radius-panel);
+    background: var(--dc-color-code-surface);
+    color: var(--dc-color-code-text);
+  }
+
+  .dc-code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dc-space-3);
+    min-inline-size: 0;
+    min-block-size: var(--dc-touch-target);
+    padding: 0 var(--dc-space-2) 0 var(--dc-space-4);
+    border-block-end: var(--dc-border-width) solid var(--dc-color-code-control-surface);
+  }
+
+  .dc-code-title {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    color: var(--dc-color-code-text);
+  }
+
+  .dc-code-tools {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--dc-space-3);
+    margin-inline-start: auto;
+  }
+
+  .dc-code-language {
+    font-family: var(--dc-font-mono);
+    font-size: var(--dc-text-xs);
+    line-height: var(--dc-text-xs-line-height);
+    color: var(--dc-color-code-comment);
+  }
+
+  /* The tabs are the library's Tabs. They share the head with the copy button,
+     so the list gives up room first and scrolls sideways inside itself. */
+  .dc-code-head .dc-tab-list {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    flex-wrap: nowrap;
+    gap: var(--dc-space-4);
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-block-end: 0;
+    align-self: stretch;
+  }
+
+  .dc-code-head .dc-tab-list > li {
+    flex: none;
+  }
+
+  .dc-code-panel .dc-tab {
+    color: var(--dc-color-code-comment);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+  }
+
+  .dc-code-panel .dc-tab[data-hovered],
+  .dc-code-panel .dc-tab[data-selected] {
+    color: var(--dc-color-code-text);
+  }
+
+  .dc-code-panel .dc-tab[data-pressed] {
+    color: var(--dc-color-code-text);
+    border-block-end-color: transparent;
+  }
+
+  .dc-code-panel .dc-tab[data-focus-visible] {
+    outline-color: var(--dc-color-code-keyword);
+  }
+
+  .dc-code-panel .dc-tab-indicator {
+    background: var(--dc-color-code-keyword);
+  }
+
+  .dc-code-panel .dc-tab-panel {
+    padding: 0;
+  }
+
+  /* The copy button, drawn for the dark surface. */
+  .dc-code-panel .dc-copy-button[data-variant][data-tone] {
+    border-color: var(--dc-color-code-control-border);
+    background: var(--dc-color-code-control-surface);
+    color: var(--dc-color-code-text);
+  }
+
+  .dc-code-panel .dc-copy-button[data-variant][data-tone]:is([data-hovered], [data-pressed]) {
+    border-color: var(--dc-color-code-keyword);
+    background: var(--dc-color-code-control-surface);
+    color: var(--dc-color-code-text);
+  }
+
+  .dc-code-panel .dc-copy-button[data-focus-visible] {
+    outline-color: var(--dc-color-code-keyword);
+  }
+
+  .dc-code-panel .dc-copy .dc-copy-button[data-state="copied"][data-variant][data-tone] {
+    border-color: var(--dc-color-code-string);
+    background: var(--dc-color-code-control-surface);
+    color: var(--dc-color-code-string);
+  }
+
+  .dc-code-panel .dc-copy .dc-copy-button[data-state="failed"][data-variant][data-tone] {
+    border-color: var(--dc-color-code-keyword);
+    background: var(--dc-color-code-control-surface);
+    color: var(--dc-color-code-keyword);
+  }
+
+  /* The block scrolls sideways inside itself, so a long line never widens the
+     page, and its text stays selectable. */
+  .dc-code-panel .dc-code-pre {
+    margin: 0;
+    padding: var(--dc-space-4);
+    overflow-x: auto;
+    border-radius: 0;
+    background: transparent;
+    color: var(--dc-color-code-text);
+    font-family: var(--dc-font-mono);
+    font-size: var(--dc-text-sm);
+    line-height: 1.7;
+    user-select: text;
+  }
+
+  .dc-code-panel .dc-code-pre:focus-visible {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-code-keyword);
+    outline-offset: calc(-1 * var(--dc-focus-ring-width));
+  }
+
+  .dc-code-caption {
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    color: var(--dc-color-text-muted);
+  }
+
+  @media (forced-colors: active) {
+    .dc-code-surface {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+
+    .dc-code-head {
+      border-block-end-color: CanvasText;
+    }
+
+    .dc-code-pre:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .dc-code-panel .dc-tab-indicator {
+      background: transparent;
+      border-block-end: var(--dc-focus-ring-width) solid Highlight;
+    }
+
+    .dc-code-panel .dc-copy-button[data-variant][data-tone] {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+
+    .dc-code-panel .dc-copy .dc-copy-button[data-state="copied"][data-variant][data-tone] {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+
+    .dc-code-panel .dc-copy .dc-copy-button[data-state="failed"][data-variant][data-tone] {
+      border: calc(2 * var(--dc-border-width)) solid CanvasText;
+    }
+  }
+}

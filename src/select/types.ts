@@ -8,6 +8,8 @@ export interface SelectItem {
   label: string;
   description?: string;
   icon?: LucideIcon;
+  /** The language the label is written in, for screen readers: a BCP 47 tag such as `fr`. */
+  lang?: string;
 }
 
 /** What `Select` and `ComboBox` take besides React Aria's own props. */

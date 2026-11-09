@@ -18,3 +18,5 @@ export * from "./breadcrumbs/index.ts";
 export * from "./disclosure/index.ts";
 export * from "./dialog/index.ts";
 export * from "./date-range-picker/index.ts";
+export * from "./code-panel/index.ts";
+export * from "./section/index.ts";

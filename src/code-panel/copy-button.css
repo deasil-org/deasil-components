@@ -1,0 +1,35 @@
+@layer dc.components {
+  .dc-copy {
+    display: inline-flex;
+    max-inline-size: 100%;
+  }
+
+  /* The words change, so the button keeps its look and only the state shows:
+     the label says Copied or Could not copy, and the colours back it up. The
+     selectors are as specific as the button's own hover rules, so a state
+     holds while the pointer is over the button. */
+  .dc-copy .dc-copy-button[data-state="copied"][data-variant][data-tone] {
+    background: var(--dc-color-success-soft);
+    color: var(--dc-color-on-success-soft);
+    border-color: var(--dc-color-success);
+  }
+
+  .dc-copy .dc-copy-button[data-state="failed"][data-variant][data-tone] {
+    background: var(--dc-color-danger-soft);
+    color: var(--dc-color-on-danger-soft);
+    border-color: var(--dc-color-danger);
+  }
+
+  /* Forced colours drop the fills, so each state is a border in the text colour
+     and the failed one is drawn twice as thick to tell the two apart without
+     the words. */
+  @media (forced-colors: active) {
+    .dc-copy .dc-copy-button[data-state="copied"][data-variant][data-tone] {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+
+    .dc-copy .dc-copy-button[data-state="failed"][data-variant][data-tone] {
+      border: calc(2 * var(--dc-border-width)) solid CanvasText;
+    }
+  }
+}

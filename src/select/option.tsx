@@ -15,20 +15,22 @@ export interface SelectOptionProps extends Omit<ListBoxItemProps, "children" | "
   label: string;
   description?: string;
   icon?: SelectItem["icon"];
+  /** The language the label is written in. Set on the option and on its label. */
+  lang?: string;
 }
 
 /**
  * One choice in a `Select` or `ComboBox`, for lists written as children. The
  * chosen option carries a check, so it is never shown by colour alone.
  */
-export function SelectOption({ label, description, icon, ...props }: SelectOptionProps) {
+export function SelectOption({ label, description, icon, lang, ...props }: SelectOptionProps) {
   return (
-    <ListBoxItem {...props} textValue={label} className="dc-option">
+    <ListBoxItem {...props} lang={lang} textValue={label} className="dc-option">
       {({ isSelected }) => (
         <>
           {icon ? <Icon icon={icon} size="sm" className="dc-option-icon" /> : null}
           <span className="dc-option-text">
-            <Text slot="label" className="dc-option-label">
+            <Text slot="label" className="dc-option-label" lang={lang}>
               {label}
             </Text>
             {description ? (
@@ -56,5 +58,5 @@ export function SelectSection({ title, children }: { title: string; children: Re
 
 /** The option for an item given as data. */
 export function optionFor(item: SelectItem) {
-  return <SelectOption key={item.id} id={item.id} label={item.label} description={item.description} icon={item.icon} />;
+  return <SelectOption key={item.id} id={item.id} label={item.label} description={item.description} icon={item.icon} lang={item.lang} />;
 }
