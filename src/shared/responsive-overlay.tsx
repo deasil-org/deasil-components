@@ -57,7 +57,10 @@ export function ResponsiveOverlay({
   ...popoverProps
 }: ResponsiveOverlayProps) {
   const narrow = useIsNarrow();
-  const fieldState = useContext(SelectStateContext) ?? useContext(ComboBoxStateContext);
+  // Both hooks run on every render, so the hook order never depends on which field is above.
+  const selectState = useContext(SelectStateContext);
+  const comboBoxState = useContext(ComboBoxStateContext);
+  const fieldState = selectState ?? comboBoxState;
 
   if (!narrow) {
     const { className, ...rest } = popoverProps;
