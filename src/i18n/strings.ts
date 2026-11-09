@@ -11,11 +11,15 @@ const EN = {
   copied: "Copied",
   loading: "Loading",
   clearFilters: "Clear filters",
+  // Callers must pass {filter}.
   removeFilter: "Remove filter {filter}",
+  // Callers must pass {title}.
   showAsTable: "Show {title} as a table",
   table: "Table",
   noData: "No data",
+  // A bare bucket label for grouped small values, not a count plural.
   others: "Others",
+  // A proportion of the total, not the share action.
   share: "Share",
   date: "Date",
   required: "Required",
@@ -79,7 +83,7 @@ const ES: Record<StringKey, string> = {
 const PT: Record<StringKey, string> = {
   close: "Fechar",
   menu: "Menu",
-  next: "Próxima",
+  next: "Próximo",
   previous: "Anterior",
   nextPage: "Próxima página",
   previousPage: "Página anterior",

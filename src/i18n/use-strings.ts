@@ -12,10 +12,12 @@ function languageOf(locale: string): Language {
  * formatted for the locale; strings go in unchanged; a placeholder with no
  * value stays as written.
  */
-export function useStrings<K extends StringKey>(overrides?: Partial<Record<K, string>>) {
+export function useStrings(
+  overrides?: Partial<Record<StringKey, string>>,
+): (key: StringKey, values?: Record<string, string | number>) => string {
   const { locale } = useLocale();
   const table = STRINGS[languageOf(locale)];
-  return (key: K, values?: Record<string, string | number>): string => {
+  return (key, values) => {
     const template = overrides?.[key] ?? table[key];
     if (!values) return template;
     return template.replace(/\{(\w+)\}/g, (match, name: string) => {

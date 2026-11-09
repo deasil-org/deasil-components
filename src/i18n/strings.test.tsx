@@ -98,6 +98,22 @@ describe("useStrings", () => {
   });
 });
 
+function Mixed() {
+  const t = useStrings({ close: "x" });
+  return <span data-testid="mixed">{t("copy")}</span>;
+}
+
+describe("useStrings types", () => {
+  it("lets a component override one key and read another", () => {
+    render(
+      <I18nProvider locale="en">
+        <Mixed />
+      </I18nProvider>,
+    );
+    expect(screen.getByTestId("mixed")).toHaveTextContent("Copy");
+  });
+});
+
 describe("formatNumber", () => {
   it("formats for a locale", () => {
     expect(formatNumber(1234.5, "en-US")).toBe("1,234.5");
