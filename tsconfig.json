@@ -13,5 +13,5 @@
     "types": ["node", "vite/client"],
     "noEmit": true
   },
-  "include": ["src", "test", "themes", "*.ts"]
+  "include": ["src", "test", "themes", ".storybook", "*.ts"]
 }

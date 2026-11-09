@@ -1,0 +1,95 @@
+/* Storybook's own frame, drawn from the library's tokens. */
+body {
+  margin: 0;
+  background: var(--dc-color-surface);
+  color: var(--dc-color-text);
+  font-family: var(--dc-font-body);
+}
+
+.sb-side-by-side {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: var(--dc-space-4);
+}
+
+.sb-mode-pane {
+  min-width: 0;
+  padding: var(--dc-space-5);
+  border: var(--dc-border-width) solid var(--dc-color-border);
+  border-radius: var(--dc-radius-panel);
+  background: var(--dc-color-surface);
+  color: var(--dc-color-text);
+}
+
+.sb-mode-name {
+  margin: 0 0 var(--dc-space-4);
+  font-size: var(--dc-text-xs);
+  font-weight: var(--dc-font-weight-semibold);
+  letter-spacing: var(--dc-tracking-wide);
+  text-transform: uppercase;
+  color: var(--dc-color-text-muted);
+}
+
+.sb-stack {
+  display: grid;
+  gap: var(--dc-space-6);
+  max-width: 960px;
+}
+
+.sb-stack h2,
+.sb-stack h3 {
+  margin: 0;
+  font-family: var(--dc-font-heading);
+}
+
+.sb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: var(--dc-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sb-swatch {
+  display: grid;
+  gap: var(--dc-space-1);
+  min-width: 0;
+  font-size: var(--dc-text-sm);
+}
+
+.sb-swatch-chip {
+  height: var(--dc-space-7);
+  border: var(--dc-border-width) solid var(--dc-color-border-strong);
+  border-radius: var(--dc-radius-control);
+}
+
+.sb-swatch code,
+.sb-swatch span {
+  overflow-wrap: anywhere;
+}
+
+.sb-swatch span {
+  color: var(--dc-color-text-muted);
+}
+
+.sb-row {
+  display: grid;
+  grid-template-columns: minmax(0, 12ch) minmax(0, 1fr);
+  gap: var(--dc-space-3);
+  align-items: center;
+}
+
+.sb-bar {
+  background: var(--dc-color-accent);
+  height: var(--dc-space-3);
+  border-radius: var(--dc-radius-small);
+}
+
+.sb-sample {
+  display: grid;
+  place-items: center;
+  height: var(--dc-space-8);
+  border: var(--dc-border-width) solid var(--dc-color-border-strong);
+  background: var(--dc-color-surface-raised);
+}
