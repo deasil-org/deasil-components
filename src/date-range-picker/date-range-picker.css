@@ -1,0 +1,267 @@
+@layer dc.components {
+  /* The label, description, error and the box are the shared field anatomy
+     (shared/field.css). The two dates and the calendar button sit in the box. */
+  .dc-date-input {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: var(--dc-space-2) 0;
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .dc-date-separator {
+    flex: none;
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-date-segment {
+    padding: 0 1px;
+    border-radius: var(--dc-radius-small);
+    caret-color: transparent;
+    outline: none;
+  }
+
+  .dc-date-segment[data-placeholder],
+  .dc-date-segment[data-type="literal"] {
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-date-segment[data-focused] {
+    background: var(--dc-color-accent);
+    color: var(--dc-color-on-accent);
+  }
+
+  .dc-date-trigger {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .dc-date-trigger[data-disabled] {
+    cursor: not-allowed;
+  }
+
+  .dc-field[data-open] .dc-field-group {
+    border-color: var(--dc-color-accent);
+  }
+
+  /* The popup. */
+  .dc-date-dialog {
+    display: grid;
+    gap: var(--dc-space-3);
+    padding: var(--dc-space-2);
+    outline: none;
+  }
+
+  /* Phones keep the presets in one row that scrolls, so the month stays in view. */
+  .dc-date-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dc-space-2);
+  }
+
+  .dc-date-preset {
+    flex: none;
+  }
+
+  .dc-calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dc-space-2);
+    margin-block-end: var(--dc-space-2);
+  }
+
+  .dc-calendar-heading {
+    margin: 0;
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    text-align: center;
+  }
+
+  .dc-calendar-step {
+    flex: none;
+    min-inline-size: var(--dc-control-height-sm);
+  }
+
+  .dc-calendar-step[data-disabled] {
+    color: var(--dc-color-text-muted);
+    opacity: var(--dc-opacity-disabled);
+    cursor: default;
+  }
+
+  [dir="rtl"] .dc-calendar-step .dc-icon {
+    transform: scaleX(-1);
+  }
+
+  .dc-calendar-months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dc-space-4);
+  }
+
+  .dc-calendar-grid {
+    inline-size: 100%;
+    min-inline-size: 0;
+    flex: 1 1 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .dc-calendar-grid th,
+  .dc-calendar-grid td {
+    padding: 0;
+    border: 0;
+  }
+
+  .dc-calendar-grid td {
+    padding-block: 1px;
+  }
+
+  .dc-calendar-weekday {
+    padding-block-end: var(--dc-space-1);
+    color: var(--dc-color-text-muted);
+    font-size: var(--dc-text-xs);
+    line-height: var(--dc-text-xs-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    text-align: center;
+  }
+
+  .dc-calendar-cell {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--dc-control-height-sm);
+    box-sizing: border-box;
+    border: var(--dc-border-width) solid transparent;
+    border-radius: 0;
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-variant-numeric: tabular-nums;
+    color: var(--dc-color-text);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .dc-calendar-cell[data-outside-month] {
+    visibility: hidden;
+  }
+
+  .dc-calendar-cell[data-hovered]:not([data-selected], [data-disabled]) {
+    background: var(--dc-color-neutral-soft);
+    color: var(--dc-color-on-neutral-soft);
+    border-radius: var(--dc-radius-small);
+  }
+
+  /* The days between: a tinted band, square so it reads as one strip. */
+  .dc-calendar-cell[data-selected] {
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+  }
+
+  /* The ends: filled, bold and rounded, so they stand out from the band by shape and weight. */
+  .dc-calendar-cell[data-selection-start],
+  .dc-calendar-cell[data-selection-end] {
+    background: var(--dc-color-accent);
+    color: var(--dc-color-on-accent);
+    font-weight: var(--dc-font-weight-bold);
+    border-radius: var(--dc-radius-pill);
+  }
+
+  /* Today: a ring and a bold number, on top of whatever else it is. */
+  .dc-calendar-cell[data-today] {
+    border: var(--dc-border-width) solid var(--dc-color-text);
+    border-radius: var(--dc-radius-pill);
+    font-weight: var(--dc-font-weight-bold);
+  }
+
+  .dc-calendar-cell[data-disabled],
+  .dc-calendar-cell[data-unavailable] {
+    color: var(--dc-color-text-muted);
+    opacity: var(--dc-opacity-disabled);
+    background: transparent;
+    cursor: default;
+  }
+
+  .dc-calendar-cell[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: calc(var(--dc-focus-ring-width) * -1);
+    border-radius: var(--dc-radius-pill);
+  }
+
+  /* Cells go on a phone-width sheet at 320px, 7 across; the cell grows in
+     height and fills its column. */
+  @media (pointer: coarse) {
+    .dc-calendar-cell {
+      block-size: var(--dc-touch-target);
+      min-inline-size: var(--dc-control-height-sm);
+    }
+
+    .dc-calendar-step {
+      min-inline-size: var(--dc-touch-target);
+      min-block-size: var(--dc-touch-target);
+    }
+
+    .dc-date-preset {
+      min-block-size: var(--dc-touch-target);
+    }
+
+    .dc-date-trigger {
+      min-inline-size: var(--dc-touch-target);
+      min-block-size: var(--dc-touch-target);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dc-date-presets {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-block-end: var(--dc-space-1);
+    }
+  }
+
+  /* Backgrounds and shadows are dropped, so each state is drawn with system
+     colours: the ends and the focused segment in Highlight, the days between by
+     a border above and below, today by a CanvasText ring. */
+  @media (forced-colors: active) {
+    .dc-calendar-cell[data-selection-start],
+    .dc-calendar-cell[data-selection-end] {
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .dc-calendar-cell[data-selected]:not([data-selection-start], [data-selection-end]) {
+      background: Canvas;
+      color: CanvasText;
+      border-block-color: Highlight;
+    }
+
+    .dc-calendar-cell[data-today] {
+      border-color: CanvasText;
+    }
+
+    .dc-calendar-cell[data-disabled],
+    .dc-calendar-cell[data-unavailable],
+    .dc-calendar-step[data-disabled] {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    .dc-calendar-cell[data-focus-visible] {
+      outline: var(--dc-focus-ring-width) solid CanvasText;
+    }
+
+    .dc-date-segment[data-focused] {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

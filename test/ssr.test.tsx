@@ -1,3 +1,4 @@
+import { CalendarDate } from "@internationalized/date";
 import { act } from "@testing-library/react";
 import { Search } from "lucide-react";
 import type { ReactElement } from "react";
@@ -367,6 +368,24 @@ export const FIXTURES: Record<string, () => ReactElement> = {
     <main.Tooltip content="Save the draft">
       <Button>Save</Button>
     </main.Tooltip>
+  ),
+  // Fixed dates, never today(), so the server and the client draw the same text.
+  DateRangePicker: () => (
+    <main.DateRangePicker
+      label="Period"
+      description="Pick two days"
+      necessity="required"
+      defaultValue={{ start: new CalendarDate(2026, 3, 10), end: new CalendarDate(2026, 3, 14) }}
+      minValue={new CalendarDate(2026, 1, 1)}
+      maxValue={new CalendarDate(2026, 12, 31)}
+      presets={[
+        {
+          id: "march",
+          label: "March",
+          range: { start: new CalendarDate(2026, 3, 1), end: new CalendarDate(2026, 3, 31) },
+        },
+      ]}
+    />
   ),
   ResponsiveOverlay: () => (
     <DialogTrigger>

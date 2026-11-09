@@ -17,3 +17,4 @@ export * from "./tabs/index.ts";
 export * from "./breadcrumbs/index.ts";
 export * from "./disclosure/index.ts";
 export * from "./dialog/index.ts";
+export * from "./date-range-picker/index.ts";
