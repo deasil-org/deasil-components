@@ -68,8 +68,12 @@ current text and opens the sheet, and the combobox's input sits inside the sheet
 It is the same input, so typing filters the list below it, the arrow keys move through the options
 while focus stays in the input, Enter chooses, and Escape closes. Opening puts focus in that
 input; choosing an option fills the field and closes the sheet, and focus returns to the field. The
-input is not shown in the page at phone width, so a `name` with `allowsCustomValue` is posted from
-a hidden input that follows the text.
+input is not shown in the page at phone width, so a visually hidden stand-in input follows the text:
+it posts a `name` with `allowsCustomValue` and carries native `required` validation. Submitting an
+empty required field is blocked, the error is shown, the field is marked invalid and focus moves
+to it. The field in the page is a `combobox` named by the label and the current value, with
+`aria-required`, `aria-invalid` and the description and error linked, and pressing the label opens
+the sheet.
 
 ## Departures
 

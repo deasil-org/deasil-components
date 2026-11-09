@@ -44,6 +44,7 @@
   }
 
   .dc-select-button[data-disabled],
+  .dc-select-button:disabled,
   .dc-combobox-button[data-disabled] {
     cursor: not-allowed;
   }

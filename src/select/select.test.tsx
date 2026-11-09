@@ -426,7 +426,7 @@ describe("ComboBox", () => {
   });
 
   describe("at phone width", () => {
-    const trigger = () => screen.getByRole("button", { name: /Country/ });
+    const trigger = () => screen.getByRole("combobox", { name: /Country/ });
     const sheetInput = () => within(screen.getByRole("dialog")).getByRole("combobox");
     const open = async (props: Record<string, unknown> = {}) => {
       mockMedia(true);
@@ -499,6 +499,90 @@ describe("ComboBox", () => {
       mockMedia(true);
       render(combo({ defaultSelectedKey: "ca" }));
       expect(trigger()).toHaveTextContent("Canada");
+    });
+
+    describe("states", () => {
+      it("is named by the label and the current value", () => {
+        mockMedia(true);
+        render(combo({ defaultSelectedKey: "ca" }));
+        expect(screen.getByRole("combobox", { name: "Country Canada" })).toBeInTheDocument();
+      });
+
+      it("is marked required", () => {
+        mockMedia(true);
+        render(combo({ isRequired: true }));
+        expect(trigger()).toHaveAttribute("aria-required", "true");
+      });
+
+      it("is marked invalid, with the error linked", () => {
+        mockMedia(true);
+        render(combo({ isInvalid: true, errorMessage: "Pick one" }));
+        expect(trigger()).toHaveAttribute("aria-invalid", "true");
+        expect(trigger()).toHaveAccessibleDescription("Pick one");
+      });
+
+      it("links the description", () => {
+        mockMedia(true);
+        render(combo({ description: "Where you live" }));
+        expect(trigger()).toHaveAccessibleDescription("Where you live");
+      });
+
+      it("blocks a submit while a required field is empty, shows the error and marks the trigger", async () => {
+        mockMedia(true);
+        const user = userEvent.setup();
+        const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+        render(
+          <form onSubmit={onSubmit}>
+            {combo({ isRequired: true, errorMessage: "Choose a country" })}
+            <button type="submit">Send</button>
+          </form>,
+        );
+        await user.click(screen.getByRole("button", { name: "Send" }));
+        expect(onSubmit).not.toHaveBeenCalled();
+        expect(screen.getByText("Choose a country")).toBeInTheDocument();
+        expect(trigger()).toHaveAttribute("aria-invalid", "true");
+        expect(trigger()).toHaveFocus();
+      });
+
+      it("submits once a required field has a value", async () => {
+        mockMedia(true);
+        const user = userEvent.setup();
+        const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+        render(
+          <form onSubmit={onSubmit}>
+            {combo({ isRequired: true, defaultSelectedKey: "ca" })}
+            <button type="submit">Send</button>
+          </form>,
+        );
+        await user.click(screen.getByRole("button", { name: "Send" }));
+        expect(onSubmit).toHaveBeenCalled();
+      });
+
+      it("opens the sheet when the label is pressed", async () => {
+        mockMedia(true);
+        const user = userEvent.setup();
+        render(combo());
+        await user.click(screen.getByText("Country", { selector: ".dc-field-label" }));
+        expect(screen.getByRole("dialog", { name: "Country" })).toBeInTheDocument();
+      });
+
+      it("passes axe while required and invalid", async () => {
+        mockMedia(true);
+        const { container } = render(
+          combo({ isRequired: true, isInvalid: true, errorMessage: "No", description: "Hi" }),
+        );
+        await expectNoAxeViolations(container);
+      });
+    });
+
+    it("is no longer focused once the sheet has closed", async () => {
+      mockMedia(true);
+      const user = userEvent.setup();
+      render(combo());
+      await user.click(trigger());
+      await user.keyboard("{Escape}");
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(document.querySelector(".dc-combobox")).not.toHaveAttribute("data-focused");
     });
 
     it("does not open when read-only", async () => {

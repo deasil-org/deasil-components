@@ -1,12 +1,12 @@
 import { ChevronDown } from "lucide-react";
-import { type ReactNode, type RefObject, useContext, useEffect, useId, useRef } from "react";
+import { type ReactNode, type RefObject, useContext, useEffect, useId, useRef, useState } from "react";
 import {
   Button,
-  ButtonContext,
   ComboBox as AriaComboBox,
   type ComboBoxProps as AriaComboBoxProps,
   ComboBoxStateContext,
   Input,
+  InputContext,
   LabelContext,
   ListBox,
   PopoverContext,
@@ -49,14 +49,18 @@ export function ComboBox({
   className,
   ...props
 }: ComboBoxProps) {
+  // On a phone the input is in the sheet, so a required field is checked by a
+  // stand-in input beside the trigger; its message is kept here.
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   return (
     <AriaComboBox
       {...props}
+      isInvalid={phoneError !== null ? true : props.isInvalid}
       defaultItems={items}
       allowsEmptyCollection
       className={className ? `dc-field dc-combobox ${className}` : "dc-field dc-combobox"}
     >
-      {({ isInvalid, isReadOnly, isDisabled }) => (
+      {({ isInvalid, isReadOnly, isDisabled, isRequired }) => (
         <>
           <FieldLabel necessity={necessity}>{label}</FieldLabel>
           <FieldGroup
@@ -67,12 +71,14 @@ export function ComboBox({
               placeholder={placeholder}
               isReadOnly={isReadOnly}
               isDisabled={isDisabled}
+              isRequired={isRequired && props.validationBehavior !== "aria"}
+              onPhoneInvalid={setPhoneError}
               describedBy={{ description: Boolean(description), error: isInvalid }}
               hiddenName={props.allowsCustomValue || props.formValue === "text" ? props.name : undefined}
             />
           </FieldGroup>
           {description ? <FieldDescription>{description}</FieldDescription> : null}
-          <FieldErrorText>{errorMessage}</FieldErrorText>
+          <FieldErrorText>{errorMessage ?? phoneError}</FieldErrorText>
           <ResponsiveOverlay label={label}>
             <ComboBoxPopup placeholder={placeholder}>{items ? optionFor : children}</ComboBoxPopup>
           </ResponsiveOverlay>
@@ -87,19 +93,41 @@ export function ComboBox({
  * and its chevron button. On a phone the input moves into the sheet, and the
  * box holds a button that shows the current text and opens it.
  */
+// Present for the form but invisible and out of the way. Not display:none or
+// read-only, either of which would exempt it from validation.
+const HIDDEN = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  margin: -1,
+  padding: 0,
+  border: 0,
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  opacity: 0,
+  pointerEvents: "none",
+} as const;
+
+type PhoneProps = {
+  placeholder?: string;
+  isReadOnly: boolean;
+  isDisabled: boolean;
+  /** Native required validation is on: the stand-in input is required. */
+  isRequired: boolean;
+  onPhoneInvalid: (message: string | null) => void;
+  describedBy: { description: boolean; error: boolean };
+  hiddenName?: string;
+};
+
 function ComboBoxControl({
   placeholder,
   isReadOnly,
   isDisabled,
+  isRequired,
+  onPhoneInvalid,
   describedBy,
   hiddenName,
-}: {
-  placeholder?: string;
-  isReadOnly: boolean;
-  isDisabled: boolean;
-  describedBy: { description: boolean; error: boolean };
-  hiddenName?: string;
-}) {
+}: PhoneProps) {
   const narrow = useIsNarrow();
   const state = useContext(ComboBoxStateContext);
   if (narrow && state) {
@@ -108,6 +136,8 @@ function ComboBoxControl({
         placeholder={placeholder}
         isReadOnly={isReadOnly}
         isDisabled={isDisabled}
+        isRequired={isRequired}
+        onPhoneInvalid={onPhoneInvalid}
         describedBy={describedBy}
         hiddenName={hiddenName}
       />
@@ -131,47 +161,71 @@ function PhoneTrigger({
   placeholder,
   isReadOnly,
   isDisabled,
+  isRequired,
+  onPhoneInvalid,
   describedBy,
   hiddenName,
-}: {
-  placeholder?: string;
-  isReadOnly: boolean;
-  isDisabled: boolean;
-  describedBy: { description: boolean; error: boolean };
-  hiddenName?: string;
-}) {
+}: PhoneProps) {
   const state = useContext(ComboBoxStateContext)!;
   const id = useId();
   const labelId = (useSlottedContext(LabelContext) as { id?: string } | null)?.id;
   const descriptionId = (useSlottedContext(TextContext, "description") as { id?: string } | null)?.id;
   const errorId = (useSlottedContext(TextContext, "errorMessage") as { id?: string } | null)?.id;
+  const inputId = (useSlottedContext(InputContext) as { id?: string } | null)?.id;
+  const valueId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const text = state.inputValue;
+  // While the sheet is closed the trigger takes the input's id, so pressing the
+  // label reaches it; the input needs the id back while the sheet is open.
+  const buttonId = state.isOpen || !inputId ? id : inputId;
+  useEffect(() => {
+    if (text) onPhoneInvalid(null);
+  }, [text, onPhoneInvalid]);
   const describedByIds = [
     describedBy.description ? descriptionId : undefined,
     describedBy.error ? errorId : undefined,
   ].filter(Boolean);
   return (
     <>
-      <ButtonContext.Provider value={null}>
-        <Button
-          id={id}
-          className="dc-select-button"
-          aria-haspopup="dialog"
-          aria-expanded={state.isOpen}
-          aria-labelledby={labelId ? `${labelId} ${id}` : undefined}
-          aria-describedby={describedByIds.length ? describedByIds.join(" ") : undefined}
-          isDisabled={isDisabled}
-          onPress={() => {
-            if (!isReadOnly) state.open(null, "manual");
-          }}
-        >
-          <span className="dc-select-value" data-placeholder={text ? undefined : ""}>
-            {text || placeholder}
-          </span>
-          <Icon icon={ChevronDown} size="sm" className="dc-select-chevron" />
-        </Button>
-      </ButtonContext.Provider>
-      {hiddenName ? <input type="hidden" name={hiddenName} value={text} /> : null}
+      {/* A native button, not RAC Button, which drops aria-required and aria-invalid. Its role is combobox, the role that allows them. A plain click handler also answers a press on the label. */}
+      <button
+        ref={buttonRef}
+        type="button"
+        role="combobox"
+        id={buttonId}
+        className="dc-select-button"
+        disabled={isDisabled}
+        onClick={() => {
+          if (!isReadOnly) state.open(null, "manual");
+        }}
+        aria-haspopup="dialog"
+        aria-expanded={state.isOpen}
+        aria-required={isRequired || undefined}
+        aria-invalid={describedBy.error || undefined}
+        aria-labelledby={labelId ? `${labelId} ${valueId}` : undefined}
+        aria-describedby={describedByIds.length ? describedByIds.join(" ") : undefined}
+      >
+        <span id={valueId} className="dc-select-value" data-placeholder={text ? undefined : ""}>
+          {text || placeholder}
+        </span>
+        <Icon icon={ChevronDown} size="sm" className="dc-select-chevron" />
+      </button>
+      <input
+        className="dc-combobox-proxy"
+        style={HIDDEN}
+        tabIndex={-1}
+        aria-hidden="true"
+        name={hiddenName}
+        value={text}
+        onChange={() => {}}
+        required={isRequired}
+        disabled={isDisabled}
+        onInvalid={(event) => {
+          event.preventDefault();
+          onPhoneInvalid(event.currentTarget.validationMessage);
+          buttonRef.current?.focus();
+        }}
+      />
     </>
   );
 }
