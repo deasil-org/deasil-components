@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from "react";
+import { useFormLock } from "../shared/form-pending.ts";
 import { Switch as AriaSwitch, type SwitchProps as AriaSwitchProps } from "react-aria-components";
 import { CheckDescription } from "./check-row.tsx";
 import "./check.css";
@@ -15,11 +16,13 @@ export interface SwitchProps extends Omit<AriaSwitchProps, "children" | "classNa
  * shown by the thumb's position as well as the track's colour.
  */
 export function Switch({ children, description, ...props }: SwitchProps) {
+  const locked = useFormLock();
   const descriptionId = useId();
   return (
     <div className="dc-check">
       <AriaSwitch
         {...props}
+        isReadOnly={props.isReadOnly || locked}
         className="dc-switch"
         aria-describedby={description ? descriptionId : undefined}
       >

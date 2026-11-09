@@ -1,4 +1,5 @@
 import { Search, X } from "lucide-react";
+import { useFormLock } from "../shared/form-pending.ts";
 import {
   Button,
   Input,
@@ -41,12 +42,14 @@ export function SearchField({
   onChange,
   ...props
 }: SearchFieldProps) {
+  const locked = useFormLock();
   const t = useStrings();
   const [current, setCurrent] = useFieldValue(value, defaultValue ?? "", onChange);
   const { validated, handlers } = useValidated(props);
   return (
     <AriaSearchField
       {...props}
+      isReadOnly={props.isReadOnly || locked}
       {...handlers}
       value={value}
       defaultValue={defaultValue}

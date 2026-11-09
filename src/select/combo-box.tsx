@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { useFormLock } from "../shared/form-pending.ts";
 import { type ReactNode, type RefObject, useContext, useEffect, useId, useRef, useState } from "react";
 import {
   Button,
@@ -49,12 +50,14 @@ export function ComboBox({
   className,
   ...props
 }: ComboBoxProps) {
+  const locked = useFormLock();
   // On a phone the input is in the sheet, so a required field is checked by a
   // stand-in input beside the trigger; its message is kept here.
   const [phoneError, setPhoneError] = useState<string | null>(null);
   return (
     <AriaComboBox
       {...props}
+      isReadOnly={props.isReadOnly || locked}
       isInvalid={phoneError !== null ? true : props.isInvalid}
       defaultItems={items}
       allowsEmptyCollection

@@ -1,4 +1,5 @@
 import { Check, Minus } from "lucide-react";
+import { useFormLock } from "../shared/form-pending.ts";
 import type { ReactNode } from "react";
 import {
   CheckboxButton,
@@ -33,8 +34,12 @@ export interface CheckboxProps extends Omit<AriaCheckboxProps, "children" | "cla
  * React Aria's validation state, as a group's does.
  */
 export function Checkbox({ children, description, errorMessage, ...props }: CheckboxProps) {
+  const locked = useFormLock();
   return (
-    <CheckboxField {...(props as CheckboxFieldProps)} className="dc-check">
+    <CheckboxField
+      {...(props as CheckboxFieldProps)}
+      isReadOnly={props.isReadOnly || locked}
+      className="dc-check">
       <CheckboxButton className="dc-checkbox">
         {({ isSelected, isIndeterminate }) => (
           <>

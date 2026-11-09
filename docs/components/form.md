@@ -19,12 +19,8 @@ import { Form, TextField, FormActions, Button } from "deasil-components";
 
 ```
 form.dc-form                       data-label-placement, data-pending, aria-busy while pending
-  fieldset.dc-form-body            draws nothing; disabled while pending when lockWhilePending is set
-    ...fields, Fieldsets, FormMessage, FormActions
+  ...fields, Fieldsets, FormMessage, FormActions
 ```
-
-The inner `fieldset` is always there, so turning the lock on or off never remounts the fields or
-loses what was typed.
 
 ## Props
 
@@ -32,7 +28,7 @@ loses what was typed.
 |---|---|---|---|
 | `labelPlacement` | `"top" \| "side"` | `"top"` | `"side"` puts labels beside fields at 960px and up only. |
 | `isPending` | `boolean` | `false` | Marks the form busy. Submit buttons inside it become pending, and a second submit is ignored. |
-| `lockWhilePending` | `boolean` | `false` | Disables the fields while pending. Left off, the form stays editable. |
+| `lockWhilePending` | `boolean` | `false` | Locks the fields while pending. Left off, the form stays editable. See Pending. |
 | `validationBehavior` | `"native" \| "aria"` | `"native"` | See below. |
 | `validationErrors` | `Record<string, string \| string[]>` | | Server errors, shown on the field with the same `name`. They clear when the person changes the value. |
 
@@ -81,6 +77,13 @@ where focus goes to its trigger. A `FormMessage` at the top can list every error
 it came from the button or from Enter in a field. A Button that says `isPending` itself keeps its
 own value.
 
+**Locking.** With `lockWhilePending`, the form's fields become read-only while it is pending: they
+keep focus and a screen reader's place, and refuse edits. TextField, SearchField, NumberField,
+ComboBox, Checkbox, CheckboxGroup, RadioGroup and Switch lock this way. Select has no read-only
+state in React Aria, so it is disabled instead; if it had focus, focus moves to the form's pending
+submit button. A field's own `isReadOnly` or `isDisabled` still applies. Buttons are never locked,
+so Cancel or Stop can back out of a request that hangs; only the submit is pending.
+
 **Label placement.** Side labels use a two-column grid at `min-width: 960px`. Narrower than that,
 labels are above whatever the setting says. The breakpoint is fixed in the stylesheet, because CSS
 variables cannot be used in media queries.
@@ -91,4 +94,5 @@ variables cannot be used in media queries.
 - The default is React Aria's own `"native"` behaviour rather than `"aria"`: with `"aria"`,
   built-in constraints are never checked and custom rules show while typing, which breaks the
   "no error while typing a first value" rule.
-- `lockWhilePending` is new; the form stays editable unless it is set.
+- `lockWhilePending` is new; the form stays editable unless it is set. It locks fields through a
+  form-level context rather than a disabled `fieldset`, which would also disable Cancel.

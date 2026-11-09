@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from "react";
+import { useFormLock } from "../shared/form-pending.ts";
 import {
   Radio as AriaRadio,
   RadioGroup as AriaRadioGroup,
@@ -31,8 +32,9 @@ export function RadioGroup({
   children,
   ...props
 }: RadioGroupProps) {
+  const locked = useFormLock();
   return (
-    <AriaRadioGroup {...props} className="dc-radio-group">
+    <AriaRadioGroup {...props} isReadOnly={props.isReadOnly || locked} className="dc-radio-group">
       <FieldLabel necessity={necessity}>{label}</FieldLabel>
       {description ? <FieldDescription>{description}</FieldDescription> : null}
       <div className="dc-check-options">{children}</div>

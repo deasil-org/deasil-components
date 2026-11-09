@@ -7,7 +7,7 @@ import { I18nProvider } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoAxeViolations } from "../../test/axe.ts";
 import { Button } from "../button/index.ts";
-import { Checkbox, CheckboxGroup } from "../check/index.ts";
+import { Checkbox, CheckboxGroup, Switch } from "../check/index.ts";
 import { STRINGS } from "../i18n/index.ts";
 import { ComboBox, Select } from "../select/index.ts";
 import { TextField } from "../text-field/index.ts";
@@ -245,7 +245,17 @@ describe("Form: failed submit", () => {
 });
 
 describe("Form: pending", () => {
-  function Pending({ lock, onSubmit }: { lock?: boolean; onSubmit: () => void }) {
+  function Pending({
+    lock,
+    onSubmit,
+    onCancel,
+    withSelect,
+  }: {
+    lock?: boolean;
+    onSubmit: () => void;
+    onCancel?: () => void;
+    withSelect?: boolean;
+  }) {
     const [pending, setPending] = useState(false);
     return (
       <Form
@@ -258,8 +268,11 @@ describe("Form: pending", () => {
         }}
       >
         <TextField label="Name" name="name" defaultValue="Ada" />
+        {withSelect ? <Select label="Country" name="country" items={COUNTRIES} /> : null}
         <Button type="submit">Save</Button>
-        <Button type="button">Cancel</Button>
+        <Button type="button" onPress={onCancel}>
+          Cancel
+        </Button>
       </Form>
     );
   }
@@ -299,14 +312,75 @@ describe("Form: pending", () => {
     expect(name).toHaveValue("Adax");
   });
 
-  it("lockWhilePending disables the fields while pending, and only then", async () => {
+  it("while locked, typing into a TextField changes nothing and focus stays on it", async () => {
     const user = userEvent.setup();
     render(<Pending lock onSubmit={() => undefined} />);
     const name = screen.getByRole("textbox", { name: "Name" });
-    expect(name).toBeEnabled();
+    await user.click(name);
+    await user.keyboard("{Enter}");
+    expect(name).toHaveFocus();
+    await user.keyboard("x");
+    expect(name).toHaveValue("Ada");
+    expect(name).toHaveFocus();
+    expect(name).toHaveAttribute("aria-readonly", "true");
+    expect(name).not.toBeDisabled();
+  });
+
+  it("while locked, Cancel is pressable and the submit stays pending", async () => {
+    const user = userEvent.setup();
+    const onCancel = vi.fn();
+    render(<Pending lock onSubmit={() => undefined} onCancel={onCancel} />);
     await user.click(screen.getByRole("button", { name: "Save" }));
-    expect(name).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
+    const cancel = screen.getByRole("button", { name: "Cancel" });
+    expect(cancel).not.toBeDisabled();
+    expect(cancel).not.toHaveAttribute("aria-disabled");
+    await user.click(cancel);
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("button", { name: "Save" })).toHaveAttribute("data-pending");
+  });
+
+  it("a focused Select, once locked, does not drop focus to the body", async () => {
+    const user = userEvent.setup();
+    render(<Pending lock onSubmit={() => undefined} withSelect />);
+    const select = screen.getByRole("button", { name: /Country/ });
+    await user.click(screen.getByRole("textbox", { name: "Name" }));
+    await user.tab();
+    expect(select).toHaveFocus();
+    expect(select).toHaveFocus();
+    act(() => (screen.getByRole("button", { name: "Save" }) as HTMLButtonElement).form!.requestSubmit());
+    expect(select).toBeDisabled();
+    expect(document.body).not.toHaveFocus();
+    expect(screen.getByRole("button", { name: "Save" })).toHaveFocus();
+  });
+
+  it("a field's own isReadOnly stays on when the lock lifts", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <Form isPending lockWhilePending>
+        <TextField label="Id" isReadOnly defaultValue="a1" />
+      </Form>,
+    );
+    rerender(
+      <Form isPending={false} lockWhilePending>
+        <TextField label="Id" isReadOnly defaultValue="a1" />
+      </Form>,
+    );
+    await user.type(screen.getByRole("textbox", { name: "Id" }), "x");
+    expect(screen.getByRole("textbox", { name: "Id" })).toHaveValue("a1");
+  });
+
+  it("locks checkboxes, switches and radios as read-only too", async () => {
+    const user = userEvent.setup();
+    render(
+      <Form isPending lockWhilePending>
+        <Checkbox>Terms</Checkbox>
+        <Switch>Alerts</Switch>
+      </Form>,
+    );
+    await user.click(screen.getByRole("checkbox", { name: "Terms" }));
+    expect(screen.getByRole("checkbox", { name: "Terms" })).not.toBeChecked();
+    await user.click(screen.getByRole("switch", { name: "Alerts" }));
+    expect(screen.getByRole("switch", { name: "Alerts" })).not.toBeChecked();
   });
 
   it("keeps a field's value across pending", async () => {

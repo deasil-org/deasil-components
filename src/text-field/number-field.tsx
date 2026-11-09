@@ -1,4 +1,5 @@
 import { Minus, Plus } from "lucide-react";
+import { useFormLock } from "../shared/form-pending.ts";
 import {
   Button,
   Input,
@@ -41,11 +42,13 @@ export function NumberField({
   onChange,
   ...props
 }: NumberFieldProps) {
+  const locked = useFormLock();
   const [current, setCurrent] = useFieldValue(value, defaultValue, onChange);
   const { validated, handlers } = useValidated(props);
   return (
     <AriaNumberField
       {...props}
+      isReadOnly={props.isReadOnly || locked}
       {...handlers}
       value={value}
       defaultValue={defaultValue}

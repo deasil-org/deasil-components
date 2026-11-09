@@ -1,6 +1,6 @@
 import type { FormEvent, ReactNode, Ref } from "react";
 import { Form as AriaForm, type FormProps as AriaFormProps } from "react-aria-components";
-import { FormPendingContext } from "../shared/form-pending.ts";
+import { FormLockContext, FormPendingContext } from "../shared/form-pending.ts";
 import "./form.css";
 
 export interface FormProps extends Omit<AriaFormProps, "className" | "children"> {
@@ -14,7 +14,11 @@ export interface FormProps extends Omit<AriaFormProps, "className" | "children">
    * and a second submit is ignored.
    */
   isPending?: boolean;
-  /** Disables the form's fields while it is pending. Otherwise they stay editable. */
+  /**
+   * Locks the form's fields while it is pending: they become read-only, so they keep focus and
+   * their place for a screen reader. Select has no read-only state and is disabled instead.
+   * Buttons other than the submit stay pressable. Otherwise the fields stay editable.
+   */
   lockWhilePending?: boolean;
   className?: string;
   children?: ReactNode;
@@ -54,10 +58,9 @@ export function Form({
       data-pending={isPending ? "" : undefined}
       aria-busy={isPending ? "true" : undefined}
     >
-      {/* Always present, so the fields keep their state when the lock turns on. */}
-      <fieldset className="dc-form-body" disabled={isPending && lockWhilePending}>
-        <FormPendingContext.Provider value={isPending}>{children}</FormPendingContext.Provider>
-      </fieldset>
+      <FormPendingContext.Provider value={isPending}>
+        <FormLockContext.Provider value={isPending && lockWhilePending}>{children}</FormLockContext.Provider>
+      </FormPendingContext.Provider>
     </AriaForm>
   );
 }

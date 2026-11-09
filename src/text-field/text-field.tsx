@@ -4,6 +4,7 @@ import {
   TextField as AriaTextField,
   type TextFieldProps as AriaTextFieldProps,
 } from "react-aria-components";
+import { useFormLock } from "../shared/form-pending.ts";
 import { FieldFrame, useFieldValue, useValidated, type FieldFrameProps } from "./field-frame.tsx";
 
 export interface TextFieldProps
@@ -39,11 +40,13 @@ export function TextField({
   onChange,
   ...props
 }: TextFieldProps) {
+  const locked = useFormLock();
   const [current, setCurrent] = useFieldValue(value, defaultValue ?? "", onChange);
   const { validated, handlers } = useValidated(props);
   return (
     <AriaTextField
       {...props}
+      isReadOnly={props.isReadOnly || locked}
       {...handlers}
       value={value}
       defaultValue={defaultValue}

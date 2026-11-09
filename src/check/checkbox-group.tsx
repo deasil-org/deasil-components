@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useFormLock } from "../shared/form-pending.ts";
 import {
   CheckboxGroup as AriaCheckboxGroup,
   type CheckboxGroupProps as AriaCheckboxGroupProps,
@@ -25,8 +26,9 @@ export function CheckboxGroup({
   children,
   ...props
 }: CheckboxGroupProps) {
+  const locked = useFormLock();
   return (
-    <AriaCheckboxGroup {...props} className="dc-checkbox-group">
+    <AriaCheckboxGroup {...props} isReadOnly={props.isReadOnly || locked} className="dc-checkbox-group">
       <FieldLabel necessity={necessity}>{label}</FieldLabel>
       {description ? <FieldDescription>{description}</FieldDescription> : null}
       <div className="dc-check-options">{children}</div>

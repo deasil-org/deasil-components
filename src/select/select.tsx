@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { useLayoutEffect, useRef } from "react";
 import {
   Button,
   GroupContext,
@@ -7,6 +8,7 @@ import {
   type SelectProps as AriaSelectProps,
   SelectValue,
 } from "react-aria-components";
+import { useFormLock } from "../shared/form-pending.ts";
 import { useIsNarrow } from "../shared/use-is-narrow.ts";
 import { Spinner } from "../button/spinner.tsx";
 import { Icon } from "../icons/index.ts";
@@ -40,8 +42,35 @@ export function Select({
 }: SelectProps) {
   // On a phone, focus lands on an option, not the list, even after a tap.
   const narrow = useIsNarrow();
+  // React Aria's Select has no read-only state, so a locked form disables it.
+  // If it had focus, focus moves to the form's submit button, not to the page.
+  const locked = useFormLock();
+  const root = useRef<HTMLDivElement>(null);
+  const hadFocus = useRef(false);
+  const lockedNow = useRef(locked);
+  lockedNow.current = locked;
+  useLayoutEffect(() => {
+    if (!locked || !hadFocus.current) return;
+    hadFocus.current = false;
+    // A pending submit button is not type=submit while it is pending, so look for either.
+    const form = root.current?.closest("form");
+    (
+      form?.querySelector<HTMLElement>("button[data-pending]") ??
+      form?.querySelector<HTMLElement>("button[type=submit]")
+    )?.focus();
+  }, [locked]);
   return (
-    <AriaSelect {...props} className={className ? `dc-field dc-select ${className}` : "dc-field dc-select"}>
+    <AriaSelect
+      {...props}
+      ref={root}
+      isDisabled={props.isDisabled || locked}
+      onFocusChange={(isFocused) => {
+        // Disabling the trigger blurs it; that is not the person leaving.
+        if (isFocused || !lockedNow.current) hadFocus.current = isFocused;
+        props.onFocusChange?.(isFocused);
+      }}
+      className={className ? `dc-field dc-select ${className}` : "dc-field dc-select"}
+    >
       {({ isInvalid, isDisabled }) => (
         <>
           <FieldLabel necessity={necessity}>{label}</FieldLabel>
