@@ -47,14 +47,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root:root {
+  :root:root,
+  [data-theme][data-theme] {
     --dc-motion-fast: 0ms;
     --dc-motion-normal: 0ms;
   }
 }
 
 @media (pointer: coarse) {
-  :root:root {
+  :root:root,
+  [data-theme][data-theme] {
     --dc-control-height-sm: max(32px, var(--dc-touch-target));
     --dc-control-height-md: max(40px, var(--dc-touch-target));
   }
