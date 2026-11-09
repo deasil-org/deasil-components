@@ -413,6 +413,15 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       onChange={() => {}}
     />
   ),
+  ChartFrame: () => (
+    <charts.ChartFrame title="Visitors" status="ready" table={<table><tbody><tr><td>1</td></tr></tbody></table>}>
+      <svg viewBox="0 0 10 10" aria-hidden="true" />
+    </charts.ChartFrame>
+  ),
+  Sparkline: () => <charts.Sparkline points={[1, 3, 2]} aria-label="Rising" />,
+  StatTile: () => (
+    <charts.StatTile label="Visitors" value={1234} delta={0.1} deltaLabel="vs last week" sparkline={<charts.Sparkline points={[1, 2]} />} />
+  ),
   ResponsiveOverlay: () => (
     <DialogTrigger>
       <Button>Open</Button>

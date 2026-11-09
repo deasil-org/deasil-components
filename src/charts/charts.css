@@ -1,0 +1,138 @@
+@layer dc.components {
+  /* Charts are SVG. Their paint is authored as token references and stays as
+     authored unless the person forces colours; then the rules at the end draw
+     lines and fills in system colours so no series can vanish. */
+  .dc-chart-frame,
+  .dc-sparkline {
+    forced-color-adjust: auto;
+  }
+
+  .dc-chart-frame {
+    display: grid;
+    gap: var(--dc-space-3);
+    min-inline-size: 0;
+    padding: var(--dc-space-4);
+    border: var(--dc-border-width) solid var(--dc-color-border);
+    border-radius: var(--dc-radius-panel);
+    background: var(--dc-color-surface-raised);
+    color: var(--dc-color-text);
+    font-family: var(--dc-font-body);
+  }
+
+  .dc-chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dc-space-2) var(--dc-space-3);
+  }
+
+  .dc-chart-title {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-chart-body {
+    min-inline-size: 0;
+    overflow-x: auto;
+  }
+
+  .dc-chart-error {
+    display: grid;
+    justify-items: start;
+    gap: var(--dc-space-3);
+    padding-block: var(--dc-space-4);
+  }
+
+  .dc-chart-error > p {
+    margin: 0;
+    color: var(--dc-color-on-danger-soft);
+    background: var(--dc-color-danger-soft);
+    padding: var(--dc-space-2) var(--dc-space-3);
+    border-radius: var(--dc-radius-control);
+  }
+
+  .dc-chart-note {
+    margin: 0;
+  }
+
+  .dc-sparkline {
+    display: block;
+    flex: none;
+    max-inline-size: 100%;
+    overflow: visible;
+  }
+
+  .dc-sparkline-line {
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .dc-sparkline-dot {
+    stroke: none;
+  }
+
+  .dc-stat-tile {
+    display: grid;
+    gap: var(--dc-space-1);
+    min-inline-size: 0;
+    padding: var(--dc-space-4);
+    border: var(--dc-border-width) solid var(--dc-color-border);
+    border-radius: var(--dc-radius-panel);
+    background: var(--dc-color-surface-raised);
+    font-family: var(--dc-font-body);
+  }
+
+  .dc-stat-tile-label {
+    overflow-wrap: anywhere;
+  }
+
+  .dc-stat-tile-value {
+    margin: 0;
+    font-family: var(--dc-font-heading);
+    font-size: var(--dc-text-2xl);
+    line-height: var(--dc-text-2xl-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    color: var(--dc-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .dc-stat-tile-delta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dc-space-2);
+  }
+
+  .dc-stat-tile-sparkline {
+    margin-block-start: var(--dc-space-2);
+  }
+
+  @media (forced-colors: active) {
+    .dc-chart-frame,
+    .dc-stat-tile {
+      border-color: CanvasText;
+    }
+
+    .dc-chart-error > p {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+
+    .dc-chart-line,
+    .dc-sparkline-line {
+      stroke: CanvasText !important;
+    }
+
+    .dc-chart-fill,
+    .dc-sparkline-dot {
+      fill: CanvasText !important;
+    }
+
+    .dc-stat-tile-delta .dc-badge {
+      border-color: CanvasText;
+    }
+  }
+}
