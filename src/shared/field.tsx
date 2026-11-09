@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { FieldError, type FieldErrorProps, Group, Label, Text } from "react-aria-components";
 import { useStrings } from "../i18n/index.ts";
+import { useValidationMessage } from "./validation-message.ts";
 import "./field.css";
 
 /** The label above a field, with the word "Required" or "Optional" after it when asked. */
@@ -29,9 +30,24 @@ export function FieldDescription({ children }: { children: ReactNode }) {
   );
 }
 
-/** The field's error, shown only while it is invalid. Pass children to replace the browser's message. */
-export function FieldErrorText({ children }: { children?: FieldErrorProps["children"] }) {
-  return <FieldError className="dc-field-error">{children}</FieldError>;
+/**
+ * The field's error, shown only while it is invalid. Without children it says
+ * what to do in the active language (see validation-message.ts); pass children
+ * to replace that.
+ */
+export function FieldErrorText({
+  children,
+  className,
+}: {
+  children?: FieldErrorProps["children"];
+  className?: string;
+}) {
+  const defaultMessage = useValidationMessage();
+  return (
+    <FieldError className={className ? `dc-field-error ${className}` : "dc-field-error"}>
+      {children ?? defaultMessage}
+    </FieldError>
+  );
 }
 
 /** The box around a control, with optional adornments before and after it. */

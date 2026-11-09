@@ -4,12 +4,12 @@ import {
   CheckboxButton,
   CheckboxField,
   type CheckboxFieldProps,
-  FieldError,
   Text,
   type CheckboxProps as AriaCheckboxProps,
   type FieldErrorProps,
 } from "react-aria-components";
 import { Icon } from "../icons/index.ts";
+import { FieldErrorText } from "../shared/field.tsx";
 import "../shared/field.css";
 import "./check.css";
 
@@ -54,7 +54,7 @@ export function Checkbox({ children, description, errorMessage, ...props }: Chec
           {description}
         </Text>
       ) : null}
-      <FieldError className="dc-field-error dc-check-error">{errorMessage}</FieldError>
+      <FieldErrorText className="dc-check-error">{errorMessage}</FieldErrorText>
     </CheckboxField>
   );
 }

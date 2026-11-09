@@ -1,0 +1,137 @@
+@layer dc.components {
+  .dc-form {
+    display: grid;
+    gap: var(--dc-space-5);
+    min-width: 0;
+  }
+
+  /* The wrapper that can disable every field at once. It draws nothing. */
+  .dc-form-body {
+    display: grid;
+    gap: var(--dc-space-5);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .dc-form-body:disabled {
+    opacity: var(--dc-opacity-disabled);
+  }
+
+  .dc-fieldset {
+    display: grid;
+    gap: var(--dc-space-4);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .dc-fieldset-legend {
+    padding: 0;
+    margin-block-end: var(--dc-space-2);
+    font-family: var(--dc-font-heading);
+    font-size: var(--dc-text-lg);
+    line-height: var(--dc-text-lg-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    color: var(--dc-color-text);
+  }
+
+  .dc-fieldset-description {
+    margin: 0;
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dc-space-3);
+  }
+
+  .dc-form-actions[data-align="end"] {
+    justify-content: flex-end;
+  }
+
+  .dc-form-message {
+    padding: var(--dc-space-3) var(--dc-space-4);
+    border: var(--dc-border-width) solid;
+    border-radius: var(--dc-radius-control);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+  }
+
+  .dc-form-message[data-tone="danger"] {
+    border-color: var(--dc-color-danger);
+    background: var(--dc-color-danger-soft);
+    color: var(--dc-color-on-danger-soft);
+  }
+
+  .dc-form-message[data-tone="success"] {
+    border-color: var(--dc-color-success);
+    background: var(--dc-color-success-soft);
+    color: var(--dc-color-on-success-soft);
+  }
+
+  .dc-form-message-title {
+    margin: 0;
+    font-weight: var(--dc-font-weight-semibold);
+  }
+
+  .dc-form-message-list {
+    margin: var(--dc-space-2) 0 0;
+    padding-inline-start: var(--dc-space-5);
+  }
+
+  .dc-form-message-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    outline: none;
+  }
+
+  .dc-form-message-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .dc-form-message-link:focus-visible {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+    border-radius: var(--dc-radius-small);
+  }
+
+  /* On a phone the buttons stack, each the full width. */
+  @media (max-width: 600px) {
+    .dc-form-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .dc-form-actions > * {
+      inline-size: 100%;
+    }
+  }
+
+  /* Labels beside their fields, only on a wide screen. The label takes the
+     first column over every row; the rest of the field sits in the second. */
+  @media (min-width: 960px) {
+    .dc-form[data-label-placement="side"] .dc-field {
+      grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
+      column-gap: var(--dc-space-4);
+      align-items: start;
+    }
+
+    .dc-form[data-label-placement="side"] .dc-field > * {
+      grid-column: 2;
+    }
+
+    .dc-form[data-label-placement="side"] .dc-field > .dc-field-label {
+      grid-column: 1;
+      grid-row: 1 / span 4;
+      padding-block-start: var(--dc-space-2);
+    }
+  }
+}

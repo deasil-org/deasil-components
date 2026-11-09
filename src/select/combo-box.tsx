@@ -167,6 +167,7 @@ function PhoneTrigger({
   hiddenName,
 }: PhoneProps) {
   const state = useContext(ComboBoxStateContext)!;
+  const t = useStrings();
   const id = useId();
   const labelId = (useSlottedContext(LabelContext) as { id?: string } | null)?.id;
   const descriptionId = (useSlottedContext(TextContext, "description") as { id?: string } | null)?.id;
@@ -222,7 +223,11 @@ function PhoneTrigger({
         disabled={isDisabled}
         onInvalid={(event) => {
           event.preventDefault();
-          onPhoneInvalid(event.currentTarget.validationMessage);
+          onPhoneInvalid(
+            event.currentTarget.validity.valueMissing
+              ? t("validation.required")
+              : event.currentTarget.validationMessage,
+          );
           buttonRef.current?.focus();
         }}
       />

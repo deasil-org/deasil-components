@@ -27,6 +27,14 @@ const EN = {
   optional: "Optional",
   characterCount: "{count} of {max} characters",
   noMatches: "No matches",
+  // Sentences that say what to do. Callers must pass {min} or {max} where shown.
+  "validation.required": "Fill in this field",
+  "validation.email": "Enter an email address like name@example.com",
+  "validation.tooShort": "Use at least {min} characters",
+  "validation.tooLong": "Use no more than {max} characters",
+  "validation.pattern": "Match the format asked for",
+  "validation.rangeUnderflow": "Enter a value of {min} or more",
+  "validation.rangeOverflow": "Enter a value of {max} or less",
 } as const;
 
 export type StringKey = keyof typeof EN;
@@ -57,6 +65,13 @@ const FR: Record<StringKey, string> = {
   optional: "Facultatif",
   characterCount: "{count} caractères sur {max}",
   noMatches: "Aucun résultat",
+  "validation.required": "Renseignez ce champ",
+  "validation.email": "Saisissez une adresse e-mail du type nom@exemple.fr",
+  "validation.tooShort": "Utilisez au moins {min} caractères",
+  "validation.tooLong": "Utilisez {max} caractères au maximum",
+  "validation.pattern": "Respectez le format demandé",
+  "validation.rangeUnderflow": "Saisissez une valeur d’au moins {min}",
+  "validation.rangeOverflow": "Saisissez une valeur d’au plus {max}",
 };
 
 const ES: Record<StringKey, string> = {
@@ -84,6 +99,13 @@ const ES: Record<StringKey, string> = {
   optional: "Opcional",
   characterCount: "{count} de {max} caracteres",
   noMatches: "Sin coincidencias",
+  "validation.required": "Completa este campo",
+  "validation.email": "Introduce una dirección de correo como nombre@ejemplo.com",
+  "validation.tooShort": "Usa al menos {min} caracteres",
+  "validation.tooLong": "Usa como máximo {max} caracteres",
+  "validation.pattern": "Respeta el formato solicitado",
+  "validation.rangeUnderflow": "Introduce un valor de {min} o más",
+  "validation.rangeOverflow": "Introduce un valor de {max} o menos",
 };
 
 const PT: Record<StringKey, string> = {
@@ -111,6 +133,13 @@ const PT: Record<StringKey, string> = {
   optional: "Opcional",
   characterCount: "{count} de {max} caracteres",
   noMatches: "Nenhuma correspondência",
+  "validation.required": "Preencha este campo",
+  "validation.email": "Informe um endereço de e-mail como nome@exemplo.com",
+  "validation.tooShort": "Use pelo menos {min} caracteres",
+  "validation.tooLong": "Use no máximo {max} caracteres",
+  "validation.pattern": "Siga o formato solicitado",
+  "validation.rangeUnderflow": "Informe um valor de {min} ou mais",
+  "validation.rangeOverflow": "Informe um valor de {max} ou menos",
 };
 
 const DE: Record<StringKey, string> = {
@@ -138,6 +167,13 @@ const DE: Record<StringKey, string> = {
   optional: "Optional",
   characterCount: "{count} von {max} Zeichen",
   noMatches: "Keine Treffer",
+  "validation.required": "Füllen Sie dieses Feld aus",
+  "validation.email": "Geben Sie eine E-Mail-Adresse wie name@beispiel.de ein",
+  "validation.tooShort": "Verwenden Sie mindestens {min} Zeichen",
+  "validation.tooLong": "Verwenden Sie höchstens {max} Zeichen",
+  "validation.pattern": "Halten Sie das geforderte Format ein",
+  "validation.rangeUnderflow": "Geben Sie einen Wert ab {min} ein",
+  "validation.rangeOverflow": "Geben Sie einen Wert bis {max} ein",
 };
 
 export const STRINGS: Record<Language, Record<StringKey, string>> = {

@@ -1,0 +1,94 @@
+# Form
+
+A form that checks its fields with React Aria's validation, shows each error in the library's own
+words, and moves focus to the first invalid field when a submit fails. It wraps React Aria's
+`Form`, so every field in it (text, number, select, checkboxes and the rest) reports to it.
+
+```tsx
+import { Form, TextField, FormActions, Button } from "deasil-components";
+
+<Form onSubmit={save} isPending={saving} validationErrors={serverErrors}>
+  <TextField label="Email" name="email" type="email" isRequired />
+  <FormActions>
+    <Button type="submit">Create account</Button>
+  </FormActions>
+</Form>
+```
+
+## Anatomy
+
+```
+form.dc-form                       data-label-placement, data-pending, aria-busy while pending
+  fieldset.dc-form-body            draws nothing; disabled while pending when lockWhilePending is set
+    ...fields, Fieldsets, FormMessage, FormActions
+```
+
+The inner `fieldset` is always there, so turning the lock on or off never remounts the fields or
+loses what was typed.
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `labelPlacement` | `"top" \| "side"` | `"top"` | `"side"` puts labels beside fields at 960px and up only. |
+| `isPending` | `boolean` | `false` | Marks the form busy. Submit buttons inside it become pending, and a second submit is ignored. |
+| `lockWhilePending` | `boolean` | `false` | Disables the fields while pending. Left off, the form stays editable. |
+| `validationBehavior` | `"native" \| "aria"` | `"native"` | See below. |
+| `validationErrors` | `Record<string, string \| string[]>` | | Server errors, shown on the field with the same `name`. They clear when the person changes the value. |
+
+Every other prop keeps React Aria's name: `onSubmit`, `onReset`, `action`, `method` and so on.
+
+## Variants
+
+**When errors appear.** A field reports a problem when the person leaves it, and an untouched field
+reports on submit. Nothing is reported while the first value is still being typed, so "ab" in an
+email field is not an error until the person moves on.
+
+**Validation behaviour.** The default is `"native"`: React Aria checks the browser's constraints
+(`isRequired`, `type="email"`, `minLength`, `maxLength`, `pattern`) and your `validate` function,
+and commits the result on blur, on change or on submit. With `"aria"`, a `validate` function is run
+and shown on every keystroke, and the browser's built-in constraints are not checked at all, so
+`isRequired` and `type="email"` produce no error. Choose `"aria"` only when every rule is a
+`validate` function and showing it while typing is wanted.
+
+**Default messages.** A field with no `errorMessage` of its own shows a sentence in the active
+language that says what to do:
+
+| Problem | English |
+|---|---|
+| empty | Fill in this field |
+| not an email address | Enter an email address like name@example.com |
+| too short | Use at least {min} characters |
+| too long | Use no more than {max} characters |
+| wrong pattern | Match the format asked for |
+| below the minimum | Enter a value of {min} or more |
+| above the maximum | Enter a value of {max} or less |
+
+The words ship in English, French, Spanish, Brazilian Portuguese and German as the strings
+`validation.required`, `validation.email`, `validation.tooShort`, `validation.tooLong`,
+`validation.pattern`, `validation.rangeUnderflow` and `validation.rangeOverflow`. A field's
+`errorMessage` always wins over the default; a `validate` result or a server error is shown exactly
+as returned; and a problem with no sentence of its own keeps the browser's message. The limits in
+the sentences are read from the field's `minLength`, `maxLength`, `min` and `max`; when a limit
+cannot be read, the browser's message is shown instead.
+
+**Failed submit.** React Aria stops the submit, shows every error and focuses the first invalid
+field. This includes a required Select, a checkbox group, and the phone layout of the ComboBox,
+where focus goes to its trigger. A `FormMessage` at the top can list every error as a link.
+
+**Pending.** `isPending` sets `aria-busy` on the form and `data-pending`, turns every
+`type="submit"` Button inside it pending, and ignores a submit that arrives while pending, whether
+it came from the button or from Enter in a field. A Button that says `isPending` itself keeps its
+own value.
+
+**Label placement.** Side labels use a two-column grid at `min-width: 960px`. Narrower than that,
+labels are above whatever the setting says. The breakpoint is fixed in the stylesheet, because CSS
+variables cannot be used in media queries.
+
+## Departures
+
+- Errors are collected by the product, not by `Form`: `FormMessage` takes the list it is given.
+- The default is React Aria's own `"native"` behaviour rather than `"aria"`: with `"aria"`,
+  built-in constraints are never checked and custom rules show while typing, which breaks the
+  "no error while typing a first value" rule.
+- `lockWhilePending` is new; the form stays editable unless it is set.

@@ -87,3 +87,6 @@ Compared with the earlier version:
 The spinner sits over the kept label, so a pending button keeps its width and its name. The
 variant and tone props are separate, so any weight can carry any meaning, and sizes are named
 rather than numbered.
+
+**Inside a Form.** A `type="submit"` Button inside a [Form](form.md) with `isPending` is pending
+too, without being told. A Button that sets `isPending` itself keeps its own value.

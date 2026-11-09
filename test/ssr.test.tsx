@@ -128,6 +128,30 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       </main.SelectSection>
     </main.ComboBox>
   ),
+  Form: () => (
+    <main.Form labelPlacement="side" isPending lockWhilePending>
+      <main.TextField label="Email" name="email" type="email" isRequired />
+      <main.Button type="submit">Send</main.Button>
+    </main.Form>
+  ),
+  Fieldset: () => (
+    <main.Fieldset legend="Address" description="Where we send invoices">
+      <main.TextField label="Street" />
+    </main.Fieldset>
+  ),
+  FormActions: () => (
+    <main.FormActions align="end">
+      <main.Button>Save</main.Button>
+    </main.FormActions>
+  ),
+  FormMessage: () => (
+    <main.FormMessage
+      tone="danger"
+      title="Check these fields"
+      errors={[{ fieldId: "email", message: "Enter an email address" }]}
+    />
+  ),
+  CodeField: () => <main.CodeField name="code" label="Code" autoSubmit />,
   Icon: () => <Icon icon={Search} label="Search" />,
   FieldLabel: () => <FieldLabel necessity="required">Email</FieldLabel>,
   FieldDescription: () => <FieldDescription>Help text</FieldDescription>,

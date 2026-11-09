@@ -1,10 +1,11 @@
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import {
   Button as AriaButton,
   Link as AriaLink,
   type ButtonProps as AriaButtonProps,
   type LinkProps as AriaLinkProps,
 } from "react-aria-components";
+import { FormPendingContext } from "../shared/form-pending.ts";
 import { Spinner } from "./spinner.tsx";
 import "./button.css";
 
@@ -73,6 +74,9 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
+  // A submit button inside a pending form is pending too, unless it says otherwise.
+  const formPending = useContext(FormPendingContext);
+  isPending ??= props.type === "submit" ? formPending : false;
   return (
     <AriaButton {...props} isPending={isPending} {...look({ variant, tone, size, className })}>
       <Content isPending={isPending} loadingLabel={loadingLabel}>
