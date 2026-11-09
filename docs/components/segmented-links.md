@@ -35,7 +35,8 @@ nav.dc-segmented-links[data-size]     named by label
 
 ## Variants
 
-The current link is `on-accent-soft` on `accent-soft` in semibold; the others are text-muted on the
+The current link is `on-accent` on `accent` in semibold with a 2px inset ring, so it does not rest
+on colour alone; the others are text-muted on the
 surface. Tab moves between the links and Enter follows one, as for any link, because the pill is a
 navigation and not a radio group. Heights come from `--dc-control-height-<size>`, so a coarse
 pointer grows them to the touch target.

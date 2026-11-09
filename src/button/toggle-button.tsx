@@ -13,7 +13,7 @@ import "./toggle-button.css";
 export interface ToggleButtonProps extends Omit<AriaToggleButtonProps, "children" | "className"> {
   /** Defaults to `outlined`. Ignored inside a ToggleButtonGroup, which draws its own. */
   variant?: ButtonVariant;
-  /** Defaults to `neutral`. The chosen state is drawn in the soft colours of the tone. */
+  /** Defaults to `neutral`. The chosen state is drawn in the solid colours of the tone. */
   tone?: ButtonTone;
   /** Defaults to `md`. */
   size?: ButtonSize;

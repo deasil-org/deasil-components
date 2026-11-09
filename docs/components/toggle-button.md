@@ -48,12 +48,12 @@ The group is always single selection. `selectedKeys`, `defaultSelectedKeys`, `on
 ## Variants
 
 A standalone toggle is drawn as a `Button` of the same variant and tone (see button.md). When
-chosen it takes the soft colours of its tone, `on-<tone>-soft` on `<tone>-soft`. A chosen solid
-toggle is already the strongest, so it takes `on-<tone>` on `<tone>-hover` with a ring in the text
-colour.
+chosen it takes the solid colours of its tone whatever its variant, `on-<tone>` on `<tone>`, with a
+2px inset ring in `on-<tone>`, so the choice never rests on colour alone.
 
 In a group, options are text-muted on the surface, text on hover, and the chosen one is
-`on-accent-soft` on `accent-soft` in semibold, so the choice does not rest on colour alone. The
+`on-accent` on `accent` in semibold with the same inset ring, so the choice does not rest on
+colour alone. The
 arrow keys move between options. Heights come from `--dc-control-height-<size>`, so a coarse pointer
 grows them to the touch target.
 

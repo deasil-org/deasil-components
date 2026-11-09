@@ -59,8 +59,9 @@
   }
 
   .dc-segmented-item[aria-current="page"] {
-    background: var(--dc-color-accent-soft);
-    color: var(--dc-color-on-accent-soft);
+    background: var(--dc-color-accent);
+    color: var(--dc-color-on-accent);
+    box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-accent);
     font-weight: var(--dc-font-weight-semibold);
   }
 

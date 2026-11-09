@@ -6,7 +6,12 @@ import { Search } from "lucide-react";
 import { I18nProvider } from "react-aria-components";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoAxeViolations } from "../../test/axe.ts";
+import { contrastRatio } from "../colour.ts";
 import { Icon } from "../icons/index.ts";
+import { theme as analyticstrend } from "../../themes/analyticstrend.ts";
+import { theme as joy } from "../../themes/joy.ts";
+import { theme as tailwind } from "../../themes/tailwind.ts";
+import type { ColourToken } from "../tokens.ts";
 import { Button, LinkButton, type ButtonSize, type ButtonTone, type ButtonVariant } from "./button.tsx";
 import { Link } from "./link.tsx";
 import { SegmentedLinks } from "./segmented-links.tsx";
@@ -260,6 +265,15 @@ describe("Link", () => {
     expect(screen.getByRole("link")).toHaveAttribute("data-tone", tone);
   });
 
+  it("falls back to accent for a tone it does not draw", () => {
+    render(
+      <Link href="/docs" tone={"danger" as never}>
+        Docs
+      </Link>,
+    );
+    expect(screen.getByRole("link")).toHaveAttribute("data-tone", "accent");
+  });
+
   it("reads the accent and text tokens, which pass contrast on the surface", () => {
     const source = css("link.css");
     expect(declarations(source, '.dc-link[data-tone="accent"]')["color"]).toBe("var(--dc-color-accent)");
@@ -313,15 +327,58 @@ describe("ToggleButton", () => {
     }
   });
 
-  it("shows the chosen state with the soft pair of its tone", () => {
-    for (const tone of TONES) {
-      const rule = declarations(
-        css("toggle-button.css"),
-        `.dc-toggle-button[data-tone="${tone}"][data-selected]`,
+  describe("chosen state", () => {
+    const TOGGLE_CSS = css("toggle-button.css");
+    const THEMES = [analyticstrend, joy, tailwind];
+    const token = (value: string): ColourToken | "transparent" => {
+      const name = value.match(/^var(--dc-color-([a-z-]+))$/)?.[1];
+      return name ? (name as ColourToken) : "transparent";
+    };
+
+    it.each(PAIRS)("%s %s looks different chosen, in the tone's solid pair", (variant, tone) => {
+      const chosen = declarations(TOGGLE_CSS, `.dc-toggle-button[data-tone="${tone}"][data-selected]`);
+      const rest = declarations(BUTTON_CSS, `.dc-button[data-variant="${variant}"][data-tone="${tone}"]`);
+      expect(chosen["background"]).toBe(`var(--dc-color-${tone})`);
+      expect(chosen["color"]).toBe(`var(--dc-color-on-${tone})`);
+      expect(JSON.stringify([chosen["background"], chosen["color"], chosen["box-shadow"]])).not.toBe(
+        JSON.stringify([rest["background"], rest["color"], rest["box-shadow"]]),
       );
-      expect(rule["background"]).toBe(`var(--dc-color-${tone}-soft)`);
-      expect(rule["color"]).toBe(`var(--dc-color-on-${tone}-soft)`);
-    }
+    });
+
+    it.each(PAIRS)(
+      "%s %s differs from unchosen by 3:1, or carries a cue other than colour",
+      (variant, tone) => {
+        const chosen = declarations(TOGGLE_CSS, `.dc-toggle-button[data-tone="${tone}"][data-selected]`);
+        const rest = declarations(BUTTON_CSS, `.dc-button[data-variant="${variant}"][data-tone="${tone}"]`);
+        if (/inset/.test(chosen["box-shadow"] ?? "")) return;
+        for (const theme of THEMES) {
+          for (const mode of ["light", "dark"] as const) {
+            const colours = theme[mode];
+            const pick = (value: string) => {
+              const name = token(value);
+              return colours[name === "transparent" ? "surface" : name];
+            };
+            expect(
+              contrastRatio(pick(chosen["background"]!), pick(rest["background"]!)),
+              `${theme.name} ${mode}`,
+            ).toBeGreaterThanOrEqual(3);
+          }
+        }
+      },
+    );
+
+    it("gives the chosen option of a group and of SegmentedLinks the same treatment", () => {
+      const group = declarations(
+        TOGGLE_CSS,
+        ".dc-toggle-button[data-grouped][data-selected]",
+      );
+      const links = declarations(css("segmented-links.css"), '.dc-segmented-item[aria-current="page"]');
+      for (const rule of [group, links]) {
+        expect(rule["background"]).toBe("var(--dc-color-accent)");
+        expect(rule["color"]).toBe("var(--dc-color-on-accent)");
+        expect(rule["box-shadow"]).toMatch(/inset/);
+      }
+    });
   });
 });
 
@@ -404,11 +461,6 @@ describe("SegmentedLinks", () => {
     expect(screen.getByRole("link", { name: "30 days" })).toHaveFocus();
   });
 
-  it("reads the soft pair for the current link", () => {
-    const rule = declarations(css("segmented-links.css"), '.dc-segmented-item[aria-current="page"]');
-    expect(rule["background"]).toBe("var(--dc-color-accent-soft)");
-    expect(rule["color"]).toBe("var(--dc-color-on-accent-soft)");
-  });
 });
 
 describe("accessibility", () => {

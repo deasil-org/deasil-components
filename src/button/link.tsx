@@ -12,6 +12,10 @@ export interface LinkProps extends Omit<AriaLinkProps, "className"> {
 /** An inline text link. For a link drawn as a button, use LinkButton. */
 export function Link({ tone = "accent", className, ...props }: LinkProps) {
   return (
-    <AriaLink {...props} className={className ? `dc-link ${className}` : "dc-link"} data-tone={tone} />
+    <AriaLink
+      {...props}
+      className={className ? `dc-link ${className}` : "dc-link"}
+      data-tone={tone === "neutral" ? "neutral" : "accent"}
+    />
   );
 }

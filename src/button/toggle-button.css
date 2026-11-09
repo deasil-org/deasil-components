@@ -1,88 +1,64 @@
-/* A standalone toggle is drawn as a Button (button.css) and, once chosen, in
-   the soft colours of its tone; a solid one takes the hover colours of its tone
-   with a ring, since it is already the strongest. */
+/* A chosen toggle is drawn in the solid pair of its tone, whatever its variant,
+   with an inset ring in the text colour of that pair, so the choice does not
+   rest on colour alone. A standalone toggle is otherwise drawn as a Button
+   (button.css). */
 @layer dc.components {
   .dc-toggle-button[data-tone="accent"][data-selected] {
-    background: var(--dc-color-accent-soft);
-    color: var(--dc-color-on-accent-soft);
-  }
-
-  .dc-toggle-button[data-tone="accent"][data-selected]:is([data-hovered], [data-pressed]) {
-    background: var(--dc-color-accent-soft);
-    color: var(--dc-color-on-accent-soft);
-  }
-
-  .dc-toggle-button[data-tone="neutral"][data-selected] {
-    background: var(--dc-color-neutral-soft);
-    color: var(--dc-color-on-neutral-soft);
-  }
-
-  .dc-toggle-button[data-tone="neutral"][data-selected]:is([data-hovered], [data-pressed]) {
-    background: var(--dc-color-neutral-soft);
-    color: var(--dc-color-on-neutral-soft);
-  }
-
-  .dc-toggle-button[data-tone="danger"][data-selected] {
-    background: var(--dc-color-danger-soft);
-    color: var(--dc-color-on-danger-soft);
-  }
-
-  .dc-toggle-button[data-tone="danger"][data-selected]:is([data-hovered], [data-pressed]) {
-    background: var(--dc-color-danger-soft);
-    color: var(--dc-color-on-danger-soft);
-  }
-
-  .dc-toggle-button[data-tone="success"][data-selected] {
-    background: var(--dc-color-success-soft);
-    color: var(--dc-color-on-success-soft);
-  }
-
-  .dc-toggle-button[data-tone="success"][data-selected]:is([data-hovered], [data-pressed]) {
-    background: var(--dc-color-success-soft);
-    color: var(--dc-color-on-success-soft);
-  }
-
-  .dc-toggle-button[data-tone="warning"][data-selected] {
-    background: var(--dc-color-warning-soft);
-    color: var(--dc-color-on-warning-soft);
-  }
-
-  .dc-toggle-button[data-tone="warning"][data-selected]:is([data-hovered], [data-pressed]) {
-    background: var(--dc-color-warning-soft);
-    color: var(--dc-color-on-warning-soft);
-  }
-
-  .dc-toggle-button[data-variant="solid"][data-tone="accent"][data-selected],
-  .dc-toggle-button[data-variant="solid"][data-tone="accent"][data-selected]:is([data-hovered], [data-pressed]) {
-    background: var(--dc-color-accent-hover);
+    background: var(--dc-color-accent);
     color: var(--dc-color-on-accent);
     box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-accent);
   }
 
-  .dc-toggle-button[data-variant="solid"][data-tone="neutral"][data-selected],
-  .dc-toggle-button[data-variant="solid"][data-tone="neutral"][data-selected]:is([data-hovered], [data-pressed]) {
-    background: var(--dc-color-neutral-hover);
+  .dc-toggle-button[data-tone="accent"][data-selected]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-accent);
+    color: var(--dc-color-on-accent);
+    box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-accent);
+  }
+
+  .dc-toggle-button[data-tone="neutral"][data-selected] {
+    background: var(--dc-color-neutral);
     color: var(--dc-color-on-neutral);
     box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-neutral);
   }
 
-  .dc-toggle-button[data-variant="solid"][data-tone="danger"][data-selected],
-  .dc-toggle-button[data-variant="solid"][data-tone="danger"][data-selected]:is([data-hovered], [data-pressed]) {
-    background: var(--dc-color-danger-hover);
+  .dc-toggle-button[data-tone="neutral"][data-selected]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-neutral);
+    color: var(--dc-color-on-neutral);
+    box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-neutral);
+  }
+
+  .dc-toggle-button[data-tone="danger"][data-selected] {
+    background: var(--dc-color-danger);
     color: var(--dc-color-on-danger);
     box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-danger);
   }
 
-  .dc-toggle-button[data-variant="solid"][data-tone="success"][data-selected],
-  .dc-toggle-button[data-variant="solid"][data-tone="success"][data-selected]:is([data-hovered], [data-pressed]) {
-    background: var(--dc-color-success-hover);
+  .dc-toggle-button[data-tone="danger"][data-selected]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-danger);
+    color: var(--dc-color-on-danger);
+    box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-danger);
+  }
+
+  .dc-toggle-button[data-tone="success"][data-selected] {
+    background: var(--dc-color-success);
     color: var(--dc-color-on-success);
     box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-success);
   }
 
-  .dc-toggle-button[data-variant="solid"][data-tone="warning"][data-selected],
-  .dc-toggle-button[data-variant="solid"][data-tone="warning"][data-selected]:is([data-hovered], [data-pressed]) {
-    background: var(--dc-color-warning-hover);
+  .dc-toggle-button[data-tone="success"][data-selected]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-success);
+    color: var(--dc-color-on-success);
+    box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-success);
+  }
+
+  .dc-toggle-button[data-tone="warning"][data-selected] {
+    background: var(--dc-color-warning);
+    color: var(--dc-color-on-warning);
+    box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-warning);
+  }
+
+  .dc-toggle-button[data-tone="warning"][data-selected]:is([data-hovered], [data-pressed]) {
+    background: var(--dc-color-warning);
     color: var(--dc-color-on-warning);
     box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-warning);
   }
@@ -141,10 +117,17 @@
     color: var(--dc-color-text);
   }
 
-  .dc-toggle-button[data-grouped][data-selected],
+  .dc-toggle-button[data-grouped][data-selected] {
+    background: var(--dc-color-accent);
+    color: var(--dc-color-on-accent);
+    box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-accent);
+    font-weight: var(--dc-font-weight-semibold);
+  }
+
   .dc-toggle-button[data-grouped][data-selected]:is([data-hovered], [data-pressed]) {
-    background: var(--dc-color-accent-soft);
-    color: var(--dc-color-on-accent-soft);
+    background: var(--dc-color-accent);
+    color: var(--dc-color-on-accent);
+    box-shadow: inset 0 0 0 var(--dc-focus-ring-width) var(--dc-color-on-accent);
     font-weight: var(--dc-font-weight-semibold);
   }
 
