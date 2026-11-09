@@ -68,8 +68,5 @@ Compared with the earlier version (`Segmented`):
 - Standalone `ToggleButton` is new.
 - Sizes are `sm`, `md` and `lg`.
 
-Compared with other systems: React Spectrum's ToggleButtonGroup and Material's segmented and
-toggle button groups also express single choice as a group; Material's ToggleButtonGroup
-defaults to multiple selection and may be empty, while this one is always single and never empty,
-which suits a choice between options. Joy UI's ToggleButtonGroup takes `variant`, `color` and
-`size` on the group; here the group draws its own look and takes only `size`.
+The group is always single selection and never empty, which suits a choice between options. The
+group draws its own look and takes only `size`; a standalone toggle takes variant, tone and size.

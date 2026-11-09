@@ -84,8 +84,6 @@ Compared with the earlier version:
 - `isPending` and `loadingLabel` are new, as is the size-aware spinner.
 - The disabled opacity, radius, focus ring and type sizes are tokens.
 
-Compared with other systems: React Spectrum and Material also draw a spinner over a kept label,
-React Spectrum and Joy UI both use `isPending` or `loading` and block presses, and Joy UI and
-Radix Themes both pair a `variant` with a colour. Joy UI's vocabulary (solid, soft, outlined,
-plain; sm, md, lg) is the closest match to this one. Material's text and contained buttons map to
-`plain` and `solid`. Radix Themes numbers its sizes; this library names them.
+The spinner sits over the kept label, so a pending button keeps its width and its name. The
+variant and tone props are separate, so any weight can carry any meaning, and sizes are named
+rather than numbered.

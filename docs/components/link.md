@@ -40,6 +40,5 @@ The link takes the font of its surroundings.
 Compared with the earlier version: this component is new; links were plain anchors styled by the
 page. The underline is always drawn, where the earlier text links underlined on hover only.
 
-Compared with other systems: Joy UI and Material let a link take any colour and offer underline
-modes. This one limits the tone to two, because the other tones have no asserted contrast against
-the page background as text.
+The tone is limited to two, because the other tones have no asserted contrast against the page
+background as text.

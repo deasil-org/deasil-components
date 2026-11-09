@@ -96,7 +96,7 @@ describe.each(THEMES)("$theme.name theme", ({ theme, css }) => {
         pairs.push([`on-${tone}`, tone], [`on-${tone}`, `${tone}-hover`], [`on-${tone}-soft`, `${tone}-soft`]);
       }
       // Text written in a tone colour.
-      for (const tone of ["accent", "danger", "success"] as const) {
+      for (const tone of ["accent", "danger", "success", "warning"] as const) {
         pairs.push([tone, "surface"], [tone, "surface-raised"]);
       }
       for (const fg of CODE_FOREGROUNDS) pairs.push([fg, "code-surface"]);

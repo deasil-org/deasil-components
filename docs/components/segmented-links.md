@@ -51,6 +51,6 @@ are React Aria links, and the helper that scrolls the current link into view is 
 Items fill the pill to its border and are as tall as the control height, so they meet the touch
 target.
 
-Compared with other systems: Radix Themes' SegmentedControl and Material's segmented button are
-buttons that change local state. Links that change the URL are the right element when each option
-is a page or a shareable view, and `aria-current` is the standard way to say which one.
+Links that change the URL are the right element when each option is a page or a shareable view,
+and `aria-current` is the standard way to say which one. A button group that only changes local
+state is ToggleButtonGroup.
