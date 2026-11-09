@@ -27,6 +27,13 @@ describe("compactNumber", () => {
     expect(compactNumber(15000)).toBe("15k");
     expect(compactNumber(2_500_000)).toBe("2.5M");
   });
+
+  it("follows the locale when given one", () => {
+    for (const locale of ["de-DE", "fr-FR", "en"]) {
+      expect(compactNumber(1234, locale)).toBe(new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(1234));
+    }
+    expect(compactNumber(1234, "de-DE")).not.toBe(compactNumber(1234));
+  });
 });
 
 describe("positions", () => {

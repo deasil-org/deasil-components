@@ -5,6 +5,7 @@ import { Badge } from "../badge/index.ts";
 import { formatNumber } from "../i18n/index.ts";
 import { Icon } from "../icons/index.ts";
 import { Text } from "../typography/index.ts";
+import { compactNumber } from "./plot.ts";
 import "./charts.css";
 
 export interface StatTileProps {
@@ -12,6 +13,8 @@ export interface StatTileProps {
   label: string;
   /** A number is written for the active language; text is shown as it is. */
   value: number | string;
+  /** Writes a number short, as 1.2M, in the active language. */
+  compact?: boolean;
   /** The change against the period before, as a fraction: `0.12` is up 12%. */
   delta?: number;
   /** What the change is against, such as "vs previous 30 days". */
@@ -31,7 +34,7 @@ export interface StatTileProps {
  * drawn as an arrow, so it reads without colour; a fall is never red, because a
  * smaller number is not an error. The tone only marks the good direction.
  */
-export function StatTile({ label, value, delta, deltaLabel, lowerIsBetter = false, sparkline, className }: StatTileProps) {
+export function StatTile({ label, value, delta, deltaLabel, lowerIsBetter = false, compact = false, sparkline, className }: StatTileProps) {
   const { locale } = useLocale();
   const direction = delta === undefined ? null : delta > 0 ? "up" : delta < 0 ? "down" : "flat";
   const good = direction !== null && direction !== "flat" && (direction === "down") === lowerIsBetter;
@@ -41,7 +44,7 @@ export function StatTile({ label, value, delta, deltaLabel, lowerIsBetter = fals
       <Text as="div" size="sm" muted className="dc-stat-tile-label">
         {label}
       </Text>
-      <p className="dc-stat-tile-value">{typeof value === "number" ? formatNumber(value, locale) : value}</p>
+      <p className="dc-stat-tile-value">{typeof value === "number" ? (compact ? compactNumber(value, locale) : formatNumber(value, locale)) : value}</p>
       {direction !== null && delta !== undefined ? (
         <div className="dc-stat-tile-delta" data-direction={direction}>
           <Badge tone={good ? "success" : "neutral"}>

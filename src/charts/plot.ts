@@ -20,8 +20,12 @@ export function niceTicks(max: number): [0, number, number] {
   }
 }
 
-/** 950, 1k, 1.2k, 15k, 2.5M: a gridline label's width stays small. */
-export function compactNumber(value: number): string {
+/**
+ * 950, 1k, 1.2k, 15k, 2.5M: a gridline label's width stays small. With a locale
+ * it is written as that language writes it; without one, as in English.
+ */
+export function compactNumber(value: number, locale?: string): string {
+  if (locale) return new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(value);
   const trim = (n: number) => String(Math.round(n * 10) / 10);
   if (value >= 1_000_000) return `${trim(value / 1_000_000)}M`;
   if (value >= 1000) return `${trim(value / 1000)}k`;

@@ -32,6 +32,7 @@ import { Sparkline, StatTile } from "deasil-components/charts";
 |---|---|---|---|
 | `label` | `string` | | Required. |
 | `value` | `number \| string` | | A number is written for the active language; text is shown as it is. |
+| `compact` | `boolean` | `false` | Writes a number short, such as 1.2M, in the active language. |
 | `delta` | `number` | | The change as a fraction: `0.12` is up 12%. |
 | `deltaLabel` | `string` | | What the change is against. |
 | `lowerIsBetter` | `boolean` | `false` | Draws a fall as the good direction. |

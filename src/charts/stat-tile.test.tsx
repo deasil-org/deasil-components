@@ -18,6 +18,16 @@ describe("StatTile", () => {
     expect(screen.getByText("12.345")).toBeInTheDocument();
   });
 
+  it("writes a compact value in the active locale", () => {
+    const { container } = render(
+      <I18nProvider locale="fr-FR">
+        <StatTile label="Visiteurs" value={1234567} compact />
+      </I18nProvider>,
+    );
+    const expected = new Intl.NumberFormat("fr-FR", { notation: "compact", maximumFractionDigits: 1 }).format(1234567);
+    expect(container.querySelector(".dc-stat-tile-value")!.textContent).toBe(expected);
+  });
+
   it("shows a text value as it is", () => {
     render(<StatTile label="Bounce rate" value="42%" />);
     expect(screen.getByText("42%")).toBeInTheDocument();

@@ -1,5 +1,5 @@
 import { cleanup } from "@testing-library/react";
-import { afterEach, beforeAll, vi } from "vitest";
+import { afterEach, beforeEach, vi } from "vitest";
 import "@testing-library/jest-dom/vitest";
 
 // Testing Library only auto-cleans when vitest runs with globals enabled,
@@ -8,8 +8,9 @@ import "@testing-library/jest-dom/vitest";
 afterEach(cleanup);
 
 // axe probes canvas support for one image rule; jsdom has no canvas and says
-// so on every run. Answering "no canvas" keeps the output quiet.
-beforeAll(() => {
+// so on every run. Answering "no canvas" keeps the output quiet. Set before each
+// test, because a file that restores all mocks removes a spy made once.
+beforeEach(() => {
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
 });
 
