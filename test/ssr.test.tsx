@@ -128,6 +128,50 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       </main.SelectSection>
     </main.ComboBox>
   ),
+  Menu: () => (
+    <main.Menu label="Actions" trigger={<Button>Open</Button>} defaultOpen>
+      <main.MenuItem id="rename" label="Rename" shortcut="F2" />
+      <main.MenuSeparator />
+      <main.MenuItem id="delete" label="Delete" tone="danger" />
+    </main.Menu>
+  ),
+  MenuItem: () => (
+    <main.Menu label="Actions" trigger={<Button>Open</Button>}>
+      <main.MenuItem id="rename" label="Rename" description="Change the name" />
+    </main.Menu>
+  ),
+  MenuItems: () => (
+    <main.Menu label="Account" trigger={<Button>Open</Button>}>
+      <main.MenuItems items={[{ id: "profile", label: "Profile", href: "/profile" }]} />
+    </main.Menu>
+  ),
+  MenuSection: () => (
+    <main.Menu label="Actions" trigger={<Button>Open</Button>}>
+      <main.MenuSection title="Edit">
+        <main.MenuItem id="cut" label="Cut" />
+      </main.MenuSection>
+    </main.Menu>
+  ),
+  MenuSeparator: () => (
+    <main.Menu label="Actions" trigger={<Button>Open</Button>}>
+      <main.MenuItem id="a" label="A" />
+      <main.MenuSeparator />
+      <main.MenuItem id="b" label="B" />
+    </main.Menu>
+  ),
+  SubmenuTrigger: () => (
+    <main.Menu label="Actions" trigger={<Button>Open</Button>}>
+      <main.SubmenuTrigger id="share" label="Share">
+        <main.MenuItem id="email" label="Email" />
+      </main.SubmenuTrigger>
+    </main.Menu>
+  ),
+  ListBox: () => (
+    <main.ListBox label="Country" selectionMode="single" defaultSelectedKeys={["fr"]}>
+      <main.SelectOption id="ca" label="Canada" />
+      <main.SelectOption id="fr" label="France" />
+    </main.ListBox>
+  ),
   Form: () => (
     <main.Form labelPlacement="side" isPending lockWhilePending>
       <main.TextField label="Email" name="email" type="email" isRequired />

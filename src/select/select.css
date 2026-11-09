@@ -87,97 +87,6 @@
     transform: rotate(180deg);
   }
 
-  /* The list. In a popover the popover's own height limit applies and the
-     list scrolls; in a sheet the sheet scrolls. */
-  .dc-popover:has(> .dc-listbox) {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .dc-listbox {
-    min-height: 0;
-    overflow: auto;
-    outline: none;
-  }
-
-  .dc-option {
-    display: flex;
-    align-items: center;
-    gap: var(--dc-space-2);
-    min-height: var(--dc-control-height-md);
-    padding: var(--dc-space-1) var(--dc-space-3);
-    border-radius: var(--dc-radius-small);
-    color: var(--dc-color-text);
-    font-size: var(--dc-text-md);
-    line-height: var(--dc-text-md-line-height);
-    cursor: pointer;
-    outline: none;
-  }
-
-  .dc-option-text {
-    display: grid;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .dc-option-label {
-    overflow-wrap: anywhere;
-  }
-
-  .dc-option-description {
-    font-size: var(--dc-text-sm);
-    line-height: var(--dc-text-sm-line-height);
-    color: var(--dc-color-text-muted);
-  }
-
-  .dc-option-icon,
-  .dc-option-check {
-    flex: none;
-  }
-
-  .dc-option[data-selected] .dc-option-label {
-    font-weight: var(--dc-font-weight-semibold);
-  }
-
-  .dc-option[data-hovered],
-  .dc-option[data-focused] {
-    background: var(--dc-color-neutral-soft);
-    color: var(--dc-color-on-neutral-soft);
-  }
-
-  .dc-option[data-hovered] .dc-option-description,
-  .dc-option[data-focused] .dc-option-description {
-    color: inherit;
-  }
-
-  .dc-option[data-focus-visible] {
-    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
-    outline-offset: calc(-1 * var(--dc-focus-ring-width));
-  }
-
-  .dc-option[data-disabled] {
-    opacity: var(--dc-opacity-disabled);
-    cursor: not-allowed;
-  }
-
-  .dc-option-section + .dc-option-section {
-    margin-block-start: var(--dc-space-1);
-  }
-
-  .dc-option-section-title {
-    padding: var(--dc-space-2) var(--dc-space-3) var(--dc-space-1);
-    font-size: var(--dc-text-sm);
-    line-height: var(--dc-text-sm-line-height);
-    font-weight: var(--dc-font-weight-semibold);
-    color: var(--dc-color-text-muted);
-  }
-
-  .dc-listbox-empty {
-    padding: var(--dc-space-3);
-    font-size: var(--dc-text-md);
-    color: var(--dc-color-text-muted);
-  }
-
   /* The sheet's text input stays above the list while it scrolls. */
   .dc-sheet-input {
     position: sticky;
@@ -193,10 +102,6 @@
   }
 
   @media (pointer: coarse) {
-    .dc-option {
-      min-height: var(--dc-touch-target);
-    }
-
     .dc-combobox-button {
       min-inline-size: var(--dc-touch-target);
       min-block-size: var(--dc-touch-target);

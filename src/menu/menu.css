@@ -1,0 +1,82 @@
+@layer dc.components {
+  .dc-popover:has(> .dc-menu) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dc-menu {
+    min-height: 0;
+    overflow: auto;
+    outline: none;
+  }
+
+  .dc-menu-views {
+    outline: none;
+  }
+
+  .dc-menu-shortcut {
+    flex: none;
+    margin-inline-start: auto;
+    padding-inline-start: var(--dc-space-3);
+    font-family: var(--dc-font-body);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-menu-item[data-hovered] .dc-menu-shortcut,
+  .dc-menu-item[data-focused] .dc-menu-shortcut {
+    color: inherit;
+  }
+
+  .dc-menu-chevron {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-menu-chevron:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  .dc-menu-item[data-hovered] .dc-menu-chevron,
+  .dc-menu-item[data-focused] .dc-menu-chevron {
+    color: inherit;
+  }
+
+  /* Danger items use the danger tones; danger on the overlay surface passes 4.5:1. */
+  .dc-menu-item.dc-option[data-tone="danger"] {
+    color: var(--dc-color-danger);
+  }
+
+  .dc-menu-item.dc-option[data-tone="danger"][data-hovered],
+  .dc-menu-item.dc-option[data-tone="danger"][data-focused] {
+    background: var(--dc-color-danger-soft);
+    color: var(--dc-color-on-danger-soft);
+  }
+
+  .dc-menu-separator {
+    height: 0;
+    margin: var(--dc-space-1) var(--dc-space-2);
+    border: 0;
+    border-block-start: var(--dc-border-width) solid var(--dc-color-border);
+  }
+
+  @media (forced-colors: active) {
+    .dc-menu-item.dc-option[data-tone="danger"] {
+      color: CanvasText;
+    }
+
+    .dc-menu-item.dc-option[data-tone="danger"][data-hovered],
+    .dc-menu-item.dc-option[data-tone="danger"][data-focused] {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    .dc-menu-shortcut,
+    .dc-menu-chevron {
+      color: inherit;
+    }
+  }
+}

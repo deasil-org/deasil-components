@@ -1,5 +1,6 @@
 const EN = {
   close: "Close",
+  back: "Back",
   menu: "Menu",
   next: "Next",
   previous: "Previous",
@@ -42,6 +43,7 @@ export type Language = "en" | "fr" | "es" | "pt" | "de";
 
 const FR: Record<StringKey, string> = {
   close: "Fermer",
+  back: "Retour",
   menu: "Menu",
   next: "Suivant",
   previous: "Précédent",
@@ -76,6 +78,7 @@ const FR: Record<StringKey, string> = {
 
 const ES: Record<StringKey, string> = {
   close: "Cerrar",
+  back: "Atrás",
   menu: "Menú",
   next: "Siguiente",
   previous: "Anterior",
@@ -110,6 +113,7 @@ const ES: Record<StringKey, string> = {
 
 const PT: Record<StringKey, string> = {
   close: "Fechar",
+  back: "Voltar",
   menu: "Menu",
   next: "Próximo",
   previous: "Anterior",
@@ -144,6 +148,7 @@ const PT: Record<StringKey, string> = {
 
 const DE: Record<StringKey, string> = {
   close: "Schließen",
+  back: "Zurück",
   menu: "Menü",
   next: "Weiter",
   previous: "Zurück",

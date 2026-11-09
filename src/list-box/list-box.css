@@ -1,0 +1,15 @@
+@layer dc.components {
+  /* On the page the list draws the surface a popover would give it. */
+  .dc-listbox-standalone {
+    padding: var(--dc-space-1);
+    background: var(--dc-color-surface-overlay);
+    color: var(--dc-color-text);
+    border: var(--dc-border-width) solid var(--dc-color-border);
+    border-radius: var(--dc-radius-control);
+  }
+
+  .dc-listbox-standalone[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+}

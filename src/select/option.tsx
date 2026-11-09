@@ -9,6 +9,7 @@ import {
 } from "react-aria-components";
 import { Icon } from "../icons/index.ts";
 import type { SelectItem } from "./types.ts";
+import "./option.css";
 
 export interface SelectOptionProps extends Omit<ListBoxItemProps, "children" | "className" | "textValue"> {
   label: string;
