@@ -34,6 +34,8 @@
     "@fontsource/inter": "^5.3.0",
     "@fontsource/plus-jakarta-sans": "^5.3.0",
     "@internationalized/date": "^3.12.4",
+    "@visx/scale": "^4.0.0",
+    "@visx/shape": "^4.0.0",
     "lucide-react": "^1.70.0"
   },
   "devDependencies": {

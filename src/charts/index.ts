@@ -1,4 +1,6 @@
 export { ChartFrame, type ChartFrameProps, type FrameStatus } from "./chart-frame.tsx";
+export { LineChart, trendSummary, type LineChartProps, type TrendSummaryOptions } from "./line-chart.tsx";
+export { MultiLineChart, type MultiLine, type MultiLineChartProps, type MultiSeries } from "./multi-line-chart.tsx";
 export { Sparkline, type SparklineProps } from "./sparkline.tsx";
 export { StatTile, type StatTileProps } from "./stat-tile.tsx";
 export {

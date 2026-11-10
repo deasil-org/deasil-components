@@ -11,6 +11,12 @@ import { seriesColour } from "../src/charts/index.ts";
  * reference. Each chart exported from `src/charts` has an entry here, drawn with
  * content; the guard below fails when one is missing.
  */
+const LINES = ["A", "B", "C", "D", "E"].map((label, n) => ({
+  value: label,
+  label,
+  points: [1, 2, 3].map((value, i) => ({ label: `2026-09-0${i + 1}`, value: value + n })),
+}));
+
 export const CHART_FIXTURES: Record<string, () => ReactElement> = {
   ChartFrame: () => (
     <charts.ChartFrame title="Visitors" status="partial" table={<table><tbody><tr><td>1</td></tr></tbody></table>}>
@@ -20,6 +26,25 @@ export const CHART_FIXTURES: Record<string, () => ReactElement> = {
         <rect width="10" height="10" fill={seriesColour(1)} />
       </svg>
     </charts.ChartFrame>
+  ),
+  LineChart: () => (
+    <charts.LineChart
+      title="Visitors"
+      status="partial"
+      points={[
+        { label: "2026-09-01", value: 3 },
+        { label: "2026-09-02", value: null },
+        { label: "2026-09-03", value: 5 },
+        { label: "2026-09-04", value: 4, partial: true },
+      ]}
+    />
+  ),
+  MultiLineChart: () => (
+    <charts.MultiLineChart
+      title="Visitors by country"
+      series={{ bucket: "day", lines: LINES.slice(0, 5) }}
+      other={{ label: "Other", points: LINES[0]!.points }}
+    />
   ),
   Sparkline: () => (
     <>

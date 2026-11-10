@@ -47,6 +47,8 @@ export function bucketFor(days: number): Bucket {
  */
 export function bucketText(label: string, bucket: Bucket, strings: Strings, locale: string, partial = false): string {
   const day = new Date(bucket === "month" ? `${label}-01T00:00:00Z` : `${label}T00:00:00Z`);
+  // A label that is not a date is shown as it came, rather than failing the whole chart.
+  if (Number.isNaN(day.getTime())) return partial ? strings("partialLabel", { label }) : label;
   const as = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(day);
   const text =
     bucket === "month"

@@ -16,9 +16,9 @@ const SAME_AS_ENGLISH: Record<Foreign, Partial<Record<StringKey, string>>> = {
     date: "Date is the French word too",
     confirmation: "Confirmation is the French word too",
   },
-  es: {},
-  pt: { menu: "Menu is the Portuguese word too" },
-  de: { optional: "Optional is the German word too" },
+  es: { tooltipRows: "Only placeholders and a colon, written the same" },
+  pt: { menu: "Menu is the Portuguese word too", tooltipRows: "Only placeholders and a colon, written the same" },
+  de: { optional: "Optional is the German word too", tooltipRows: "Only placeholders and a colon, written the same" },
 };
 
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();

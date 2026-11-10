@@ -151,6 +151,13 @@ describe("bucketText", () => {
   });
 });
 
+describe("bucketText with a label that is not a date", () => {
+  it("shows the label as it came instead of throwing", () => {
+    expect(bucketText("soon", "day", en.t, en.locale)).toBe("soon");
+    expect(bucketText("soon", "month", en.t, en.locale, true)).toBe("soon (partial)");
+  });
+});
+
 describe("touchesPartial", () => {
   it("is true for a partial point and its neighbours, so the segment draws dashed", () => {
     const series = [{ label: "a", value: 1 }, { label: "b", value: 2 }, { label: "c", value: 3, partial: true as const }, { label: "d", value: 4 }];

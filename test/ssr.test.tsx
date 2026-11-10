@@ -418,6 +418,25 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       <svg viewBox="0 0 10 10" aria-hidden="true" />
     </charts.ChartFrame>
   ),
+  LineChart: () => (
+    <charts.LineChart
+      title="Visitors"
+      points={[3, 5, 4, 8, 6].map((value, i) => ({ label: `2026-09-0${i + 1}`, value }))}
+    />
+  ),
+  MultiLineChart: () => (
+    <charts.MultiLineChart
+      title="Visitors by country"
+      series={{
+        bucket: "day",
+        lines: ["Canada", "Brazil"].map((label, n) => ({
+          value: label,
+          label,
+          points: [3, 5, 4, 8, 6].map((value, i) => ({ label: `2026-09-0${i + 1}`, value: value + n })),
+        })),
+      }}
+    />
+  ),
   Sparkline: () => <charts.Sparkline points={[1, 3, 2]} aria-label="Rising" />,
   StatTile: () => (
     <charts.StatTile label="Visitors" value={1234} delta={0.1} deltaLabel="vs last week" sparkline={<charts.Sparkline points={[1, 2]} />} />
