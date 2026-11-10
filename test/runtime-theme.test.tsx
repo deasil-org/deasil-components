@@ -65,6 +65,34 @@ export const CHART_FIXTURES: Record<string, () => ReactElement> = {
       other={{ label: "Other", points: LINES[0]!.points }}
     />
   ),
+  RetentionChart: () => (
+    <charts.RetentionChart
+      title="Weekly cohorts"
+      cohorts={[
+        { week: "2026-08-03", offset: 0, count: 40 },
+        { week: "2026-08-03", offset: 1, count: 20 },
+        { week: "2026-08-10", offset: 0, count: 30 },
+        { week: "2026-08-10", offset: 1, count: 9 },
+      ]}
+    />
+  ),
+  Sankey: () => (
+    <charts.Sankey
+      title="Paths"
+      nodeHref={(column, step) => `#${column}-${step}`}
+      flow={{
+        total: 100,
+        columns: [
+          { index: 1, total: 100, steps: [{ step: "/", value: 100, chosen: true }], other: 0, ended: 20 },
+          { index: 2, total: 80, steps: [{ step: "/pricing", value: 70, chosen: false }], other: 10, ended: 0 },
+        ],
+        moves: [
+          { from: { column: 1, step: "/" }, to: { column: 2, step: "/pricing" }, value: 70 },
+          { from: { column: 1, step: "/" }, to: { column: 2, step: null }, value: 10 },
+        ],
+      }}
+    />
+  ),
   Sparkline: () => (
     <>
       <charts.Sparkline points={[1, 4, 2, 6]} />

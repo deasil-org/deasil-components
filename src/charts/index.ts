@@ -2,7 +2,30 @@ export { ChartFrame, type ChartFrameProps, type FrameStatus } from "./chart-fram
 export { BarList, type BarListProps, type BarRow } from "./bar-list.tsx";
 export { LineChart, trendSummary, type LineChartProps, type TrendSummaryOptions } from "./line-chart.tsx";
 export { MultiLineChart, type MultiLine, type MultiLineChartProps, type MultiSeries } from "./multi-line-chart.tsx";
+export {
+  RetentionChart,
+  cohortGrid,
+  retentionLines,
+  type Cohort,
+  type CohortCell,
+  type CohortGrid,
+  type RetentionChartProps,
+  type RetentionLine,
+} from "./retention-chart.tsx";
 export { ReportTable, type ExtraColumn, type ReportRow, type ReportTableProps } from "./report-table.tsx";
+export { Sankey, type SankeyProps } from "./sankey.tsx";
+export {
+  layoutFlow,
+  type Flow,
+  type FlowBand,
+  type FlowColumn,
+  type FlowDirection,
+  type FlowLabels,
+  type FlowMove,
+  type FlowNode,
+  type FlowStep,
+  type FlowView,
+} from "./sankey-layout.ts";
 export { Sparkline, type SparklineProps } from "./sparkline.tsx";
 export { StatTile, type StatTileProps } from "./stat-tile.tsx";
 export {

@@ -1,0 +1,78 @@
+@layer dc.components {
+  /* RetentionChart: a number under every week, since a cohort chart has a
+     dozen at most and the reader counts along them, then the axis's name; and a
+     table whose cells are shaded by share. The shade is a background and so a
+     second cue only: every cell prints its figure as text, and forced colours
+     draw an edge instead. */
+  .dc-retention-x-ticks {
+    position: relative;
+    grid-column: 2;
+    grid-row: 2;
+    block-size: 1.5em;
+    margin: var(--dc-space-1) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--dc-color-text-muted);
+    font-size: var(--dc-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dc-retention-x-ticks li {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+
+  .dc-retention-x-title {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+    color: var(--dc-color-text-muted);
+    font-size: var(--dc-text-xs);
+    text-align: center;
+  }
+
+  .dc-retention-table td {
+    white-space: nowrap;
+  }
+
+  .dc-retention-percent {
+    display: block;
+    color: var(--dc-color-text);
+  }
+
+  .dc-retention-count {
+    display: block;
+    color: var(--dc-color-text-muted);
+    font-size: var(--dc-text-xs);
+  }
+
+  /* Quarter steps from the accent, light enough for the figure to keep its contrast. */
+  .dc-retention-table td[data-step="1"] {
+    background: color-mix(in srgb, var(--dc-color-accent) 8%, transparent);
+  }
+
+  .dc-retention-table td[data-step="2"] {
+    background: color-mix(in srgb, var(--dc-color-accent) 16%, transparent);
+  }
+
+  .dc-retention-table td[data-step="3"] {
+    background: color-mix(in srgb, var(--dc-color-accent) 24%, transparent);
+  }
+
+  .dc-retention-table td[data-step="4"] {
+    background: color-mix(in srgb, var(--dc-color-accent) 32%, transparent);
+  }
+
+  @media (forced-colors: active) {
+    /* Backgrounds are dropped, so each figure is boxed and the step it belongs
+       to is carried by a heavier edge. */
+    .dc-retention-table td[data-step] {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+
+    .dc-retention-table td[data-step="3"],
+    .dc-retention-table td[data-step="4"] {
+      border-width: 2px;
+    }
+  }
+}

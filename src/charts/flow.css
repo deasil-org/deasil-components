@@ -1,0 +1,201 @@
+@layer dc.components {
+  /* Sankey: steps and bands in the accent, other hatched and drop-off in the
+     neutral; a chosen or pointed-at path stays solid while the rest fades. Text
+     keeps the text colours. Boxes and bands are fills and strokes, so in forced
+     colours they get system colours and an edge (the block at the end). */
+
+  /* The drawing keeps a readable width; on a narrow screen it scrolls sideways
+     in this box, which the keyboard can reach, instead of pushing the page. */
+  .dc-flow-scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    border-radius: var(--dc-radius-small);
+  }
+
+  .dc-flow-scroll:focus-visible {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  .dc-flow {
+    position: relative;
+    color: var(--dc-color-text);
+    font-family: var(--dc-font-body);
+  }
+
+  .dc-flow svg {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 640px;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .dc-flow-band {
+    fill: none;
+    stroke: var(--dc-color-accent);
+    stroke-opacity: 0.22;
+  }
+
+  .dc-flow-band[data-other] {
+    stroke: var(--dc-color-chart-other);
+  }
+
+  .dc-flow-band[data-lit] {
+    stroke-opacity: 0.55;
+  }
+
+  .dc-flow [data-faded] {
+    opacity: 0.25;
+  }
+
+  .dc-flow-step {
+    fill: var(--dc-color-accent);
+  }
+
+  .dc-flow-other {
+    fill: var(--dc-color-chart-other);
+  }
+
+  .dc-flow-drop {
+    fill: var(--dc-color-chart-other);
+    opacity: 0.6;
+  }
+
+  .dc-flow-hatch-ground {
+    fill: var(--dc-color-surface-raised);
+  }
+
+  .dc-flow-hatch-line {
+    stroke: var(--dc-color-chart-other);
+    stroke-width: 2;
+    /* Soft enough that a name and share written over it stay legible. */
+    stroke-opacity: 0.45;
+  }
+
+  /* A label card in bars, and a whole step in cards: the surface, edged. */
+  .dc-flow-label,
+  .dc-flow-card.dc-flow-step,
+  .dc-flow-card.dc-flow-drop {
+    fill: var(--dc-color-surface-raised);
+    stroke: var(--dc-color-border);
+  }
+
+  .dc-flow-card.dc-flow-drop {
+    opacity: 1;
+  }
+
+  .dc-flow-card.dc-flow-hatched,
+  .dc-flow-bar.dc-flow-hatched {
+    stroke: var(--dc-color-border);
+  }
+
+  .dc-flow-card[data-chosen],
+  .dc-flow-bar[data-chosen] {
+    stroke: var(--dc-color-accent);
+    stroke-width: 2;
+  }
+
+  .dc-flow-name {
+    fill: var(--dc-color-text);
+    font-size: var(--dc-text-xs);
+    font-weight: var(--dc-font-weight-semibold);
+    pointer-events: none;
+  }
+
+  /* A step that is a link is underlined at rest, quietly, so colour is never
+     the only cue. */
+  .dc-flow a .dc-flow-name {
+    text-decoration-line: underline;
+    text-decoration-color: var(--dc-color-border-strong);
+    text-underline-offset: 0.2em;
+  }
+
+  .dc-flow a:hover .dc-flow-name,
+  .dc-flow a:focus-visible .dc-flow-name {
+    text-decoration-color: currentColor;
+  }
+
+  .dc-flow-share {
+    fill: var(--dc-color-text-muted);
+    font-size: var(--dc-text-xs);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  .dc-flow a:focus {
+    outline: none;
+  }
+
+  /* The focus ring takes the whole step, label card included: a small step's
+     bar alone is too thin to show it. */
+  .dc-flow a:focus-visible .dc-flow-bar,
+  .dc-flow a:focus-visible .dc-flow-card,
+  .dc-flow a:focus-visible .dc-flow-label {
+    stroke: var(--dc-color-focus);
+    stroke-width: 3;
+  }
+
+  @media (forced-colors: active) {
+    .dc-flow-band {
+      stroke: CanvasText;
+      stroke-opacity: 0.35;
+    }
+
+    .dc-flow-band[data-lit] {
+      stroke-opacity: 1;
+    }
+
+    /* Opacity and fills are replaced, so every box is told from its ground by
+       an edge; the name written in it says which kind it is. */
+    .dc-flow-bar,
+    .dc-flow-card,
+    .dc-flow-edge,
+    .dc-flow-label {
+      stroke: CanvasText;
+      fill: Canvas;
+    }
+
+    .dc-flow-bar.dc-flow-step,
+    .dc-flow-edge.dc-flow-step {
+      fill: CanvasText;
+    }
+
+    .dc-flow-hatch-ground {
+      fill: Canvas;
+    }
+
+    .dc-flow-hatch-line {
+      stroke: CanvasText;
+      stroke-opacity: 1;
+    }
+
+    .dc-flow-name {
+      fill: CanvasText;
+    }
+
+    .dc-flow-share {
+      fill: CanvasText;
+    }
+
+    .dc-flow [data-faded] {
+      opacity: 0.5;
+    }
+
+    .dc-flow-bar[data-chosen],
+    .dc-flow-card[data-chosen] {
+      stroke: Highlight;
+      stroke-width: 3;
+    }
+
+    .dc-flow a:focus-visible .dc-flow-bar,
+    .dc-flow a:focus-visible .dc-flow-card,
+    .dc-flow a:focus-visible .dc-flow-label {
+      stroke: Highlight;
+    }
+
+    .dc-flow-scroll:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
