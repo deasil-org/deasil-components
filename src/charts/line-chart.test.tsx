@@ -29,10 +29,18 @@ function expectFinite(container: HTMLElement) {
 }
 
 describe("LineChart", () => {
+  it.each(["en", "fr", "es", "pt", "de"])("writes the single-point sentence whole, with the figure inside it, in %s", (locale) => {
+    const { container } = draw(<LineChart title="V" points={days([37])} formatValue={(n) => `<${n}>`} />, locale);
+    const text = container.querySelector("p.dc-chart-single")!.textContent!;
+    expect(text).toMatch(/^<37> \S/);
+    expect(text).not.toMatch(/[{}]/);
+    expect(text).toMatch(/Sep|sept|set|\./);
+  });
+
   it("shows the figure with its unit, not a one-dot line, for a single point", () => {
     const { container } = draw(<LineChart title="Visitors per day" points={days([37])} formatValue={visitors} />);
     expect(screen.getByText("37 visitors")).toBeInTheDocument();
-    expect(container.textContent).toContain("on Sep 1. A line needs a second point.");
+    expect(container.querySelector("p.dc-chart-single")!.textContent).toBe("37 visitors on Sep 1. A line needs a second point.");
     expect(container.querySelector("path.dc-chart-line")).toBeNull();
     expectFinite(container);
   });
@@ -362,6 +370,31 @@ describe("LineChart", () => {
       for (const n of ["2", "3", "4", "5", "other"]) expect(forced).toContain(`.dc-chart-series[data-series="${n}"]`);
       const dashes = [...forced.matchAll(/data-series="[^"]+"\] \{\s*stroke-dasharray: ([^;]+);/g)].map((match) => match[1]);
       expect(new Set(dashes).size).toBe(dashes.length);
+    });
+
+    it("uses butt caps so a dash keeps its length and its gap, on lines and swatches", () => {
+      expect(forced).toMatch(/\.dc-chart-series,[^{]*\.dc-chart-swatch-line[^{]*\{[^}]*stroke-linecap: butt/);
+    });
+
+    it("gives each series a pattern that repeats at least once within the 18px swatch", () => {
+      const dashes = [...forced.matchAll(/data-series="[^"]+"\] \{\s*stroke-dasharray: ([^;]+);/g)].map((match) =>
+        match[1]!.trim().split(/\s+/).map(Number),
+      );
+      expect(dashes).toHaveLength(5);
+      for (const pattern of dashes) {
+        const sum = pattern.reduce((a, b) => a + b, 0);
+        expect(pattern.length % 2 === 0 ? sum : 2 * sum).toBeLessThanOrEqual(18);
+        const gaps = pattern.filter((_, index) => index % 2 === 1);
+        expect(Math.min(...gaps)).toBeGreaterThanOrEqual(2);
+      }
+    });
+
+    it("lets a partial segment keep its series' dash, marked by its dot instead", () => {
+      const partial = forced.indexOf(".dc-chart-series.dc-chart-partial");
+      expect(partial).toBeGreaterThan(-1);
+      expect(forced.slice(partial, forced.indexOf("}", partial))).toContain("stroke-dasharray: none");
+      expect(partial).toBeLessThan(forced.indexOf('.dc-chart-series[data-series="2"]'));
+      expect(forced).toMatch(/\.dc-chart-point-partial \{[^}]*border-color: CanvasText/);
     });
 
     it("draws the dots, tooltip and crosshair with system colours", () => {

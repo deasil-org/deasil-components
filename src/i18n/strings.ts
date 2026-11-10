@@ -53,8 +53,8 @@ const EN = {
   trendFlat: "{title}: flat from {first} on {firstDay} to {last} on {lastDay}, {total} in total",
   // Callers must pass {title} and {totals}, a list of lines with their figures.
   linesTotal: "{title}: {totals} in total",
-  // A chart with one point. singleValue follows the figure, which the chart writes first; pass {day}.
-  singleValue: "on {day}. A line needs a second point.",
+  // A chart with one point, as one sentence. Callers must pass {value} and {day}.
+  singleValue: "{value} on {day}. A line needs a second point.",
   // Callers must pass {label}, {value} and {day}.
   singleLine: "{label}: {value} on {day}",
   chartLegend: "{title} legend",
@@ -124,7 +124,7 @@ const FR: Record<StringKey, string> = {
   trendFalling: "{title} : en baisse, de {first} le {firstDay} à {last} le {lastDay}, {total} au total",
   trendFlat: "{title} : stable, de {first} le {firstDay} à {last} le {lastDay}, {total} au total",
   linesTotal: "{title} : {totals} au total",
-  singleValue: "le {day}. Il faut un second point pour tracer une courbe.",
+  singleValue: "{value} le {day}. Il faut un second point pour tracer une courbe.",
   singleLine: "{label} : {value} le {day}",
   chartLegend: "Légende : {title}",
   tooltipRows: "{when} : {rows}",
@@ -188,7 +188,7 @@ const ES: Record<StringKey, string> = {
   trendFalling: "{title}: en descenso, de {first} el {firstDay} a {last} el {lastDay}, {total} en total",
   trendFlat: "{title}: estable, de {first} el {firstDay} a {last} el {lastDay}, {total} en total",
   linesTotal: "{title}: {totals} en total",
-  singleValue: "el {day}. Hace falta un segundo punto para trazar la línea.",
+  singleValue: "{value} el {day}. Hace falta un segundo punto para trazar la línea.",
   singleLine: "{label}: {value} el {day}",
   chartLegend: "Leyenda: {title}",
   tooltipRows: "{when}: {rows}",
@@ -252,7 +252,7 @@ const PT: Record<StringKey, string> = {
   trendFalling: "{title}: em queda, de {first} em {firstDay} para {last} em {lastDay}, {total} no total",
   trendFlat: "{title}: estável, de {first} em {firstDay} para {last} em {lastDay}, {total} no total",
   linesTotal: "{title}: {totals} no total",
-  singleValue: "em {day}. É preciso um segundo ponto para traçar a linha.",
+  singleValue: "{value} em {day}. É preciso um segundo ponto para traçar a linha.",
   singleLine: "{label}: {value} em {day}",
   chartLegend: "Legenda: {title}",
   tooltipRows: "{when}: {rows}",
@@ -316,7 +316,7 @@ const DE: Record<StringKey, string> = {
   trendFalling: "{title}: fallend, von {first} am {firstDay} auf {last} am {lastDay}, insgesamt {total}",
   trendFlat: "{title}: gleichbleibend, von {first} am {firstDay} auf {last} am {lastDay}, insgesamt {total}",
   linesTotal: "{title}: insgesamt {totals}",
-  singleValue: "am {day}. Für eine Linie fehlt ein zweiter Punkt.",
+  singleValue: "{value} am {day}. Für eine Linie fehlt ein zweiter Punkt.",
   singleLine: "{label}: {value} am {day}",
   chartLegend: "Legende: {title}",
   tooltipRows: "{when}: {rows}",

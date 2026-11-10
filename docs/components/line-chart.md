@@ -64,7 +64,11 @@ across it. A negative value is drawn on the baseline. All-equal values and all z
 line on a 0, 1, 2 scale. A label that is not a date is shown as written.
 
 A point marked `partial` (a week the range cuts, or today) is dashed into and drawn with a dashed
-dot, so a bucket that is still filling is not read as a fall.
+dot, so a bucket that is still filling is not read as a fall. In forced colours the segment keeps
+its series' dash and the hollow dot marks it.
+
+`Point.imported` is part of the shared `Point` type and is accepted, but this chart does not draw
+imported-data bands.
 
 ## Inspecting a point
 

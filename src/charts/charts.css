@@ -320,7 +320,6 @@
   }
 
   .dc-chart-single-value {
-    display: block;
     font-family: var(--dc-font-heading);
     font-size: var(--dc-text-3xl);
     font-weight: var(--dc-font-weight-bold);
@@ -457,29 +456,37 @@
     }
 
     /* Colours are forced, so each series is told apart by its dash, in the
-       lines and in the swatches that name them. */
+       lines and in the swatches that name them. Butt caps keep each dash and
+       gap at the length written; round caps would close the gaps. */
+    .dc-chart-series,
+    .dc-chart-swatch-line {
+      stroke-linecap: butt;
+    }
+
+    /* A partial segment keeps its series' dash; its hollow dot marks it. This
+       comes first so the series rules below win. */
+    .dc-chart-series.dc-chart-partial {
+      stroke-dasharray: none;
+    }
+
     .dc-chart-series[data-series="2"] {
-      stroke-dasharray: 12 4;
+      stroke-dasharray: 8 4;
     }
 
     .dc-chart-series[data-series="3"] {
-      stroke-dasharray: 2 4;
+      stroke-dasharray: 1 3;
     }
 
     .dc-chart-series[data-series="4"] {
-      stroke-dasharray: 10 4 2 4;
+      stroke-dasharray: 8 3 2 3;
     }
 
     .dc-chart-series[data-series="5"] {
-      stroke-dasharray: 1 5;
+      stroke-dasharray: 3 3;
     }
 
     .dc-chart-series[data-series="other"] {
-      stroke-dasharray: 5 2;
-    }
-
-    .dc-chart-series.dc-chart-partial {
-      stroke-dasharray: 4 4;
+      stroke-dasharray: 5 2 1 2 1 2;
     }
 
     .dc-chart-gridline {

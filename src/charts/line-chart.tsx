@@ -74,6 +74,9 @@ export interface LineChartProps extends Pick<ChartFrameProps, "empty" | "onRetry
  * gridlines from zero give it a scale. Hovering, tapping or the arrow keys
  * inspect a point.
  */
+/** Stands in for the figure while the sentence is built, so it can be styled on its own. */
+const FIGURE = "";
+
 export function LineChart({
   title,
   points: given,
@@ -130,11 +133,14 @@ export function LineChart({
 
   if (mode === "single") {
     const only = values[0]!;
+    const sentence = t("singleValue", { value: FIGURE, day: bucketText(only.label, bucket, t, locale, only.partial) });
     return (
       <ChartFrame {...frame} status={status} table={table}>
         <p className="dc-chart-single">
-          <span className="dc-chart-single-value">{write(only.value)}</span>
-          {t("singleValue", { day: bucketText(only.label, bucket, t, locale, only.partial) })}
+          {/* One sentence, so translators set the word order; the figure is cut out of it to be styled. */}
+          {sentence.split(FIGURE).flatMap((part, index) =>
+            index === 0 ? [part] : [<span key={index} className="dc-chart-single-value">{write(only.value)}</span>, part],
+          )}
         </p>
       </ChartFrame>
     );

@@ -58,6 +58,8 @@ ChartFrame
 - **Few, one or no points,** gaps, partial buckets and invalid values follow LineChart. One point
   lists each line's figure with its swatch; the crosshair stops only where a shown line has a
   figure.
+- **Imported data.** `Point.imported` is accepted, but this chart does not draw imported-data
+  bands.
 
 ## Inspecting a point
 
@@ -69,7 +71,7 @@ sentence. The table toggle stays the full alternative, with a column per line.
 ## Forced colours
 
 Under forced colours every line draws in `CanvasText`, so the five series and Other are told apart
-by dash pattern (solid, long dash, dots, dash-dot, fine dots, and a short dash), in the lines and in
+by dash pattern (solid, long dash, dots, dash-dot, short dash, and dash-dot-dot), in the lines and in
 the legend and tooltip swatches that name them.
 
 ## Departures
