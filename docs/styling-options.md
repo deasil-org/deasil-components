@@ -35,21 +35,26 @@ choice, and explains how a product keeps control of the result.
 
 ## Cascade layers
 
-`base.css` begins by declaring the order of three layers:
+`base.css` begins by declaring the order of five layers, weakest first:
 
 ```css
-@layer dc.reset, dc.base, dc.components;
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
 ```
+
+Every stylesheet in the library, the themes and each component's, starts with this same line, so the
+order never depends on which one loads first.
 
 | Layer | What is in it |
 |---|---|
 | `dc.reset` | `box-sizing: border-box`, and nothing else. |
 | `dc.base` | The page defaults: the body's font, size and colours, the heading font, `.dc-visually-hidden` and the focus-ring rule. |
+| `dc.theme` | A theme's tokens: its light, dark and system-preference blocks. |
 | `dc.components` | Every component's CSS. All of it. No `.dc-` rule is written outside this layer. |
+| `dc.adapt` | Two floors, set on `:root` and on any element with `data-theme`: reduced motion makes the motion tokens `0ms`, and a coarse pointer raises the small and medium control heights to the touch-target size. |
 
 CSS that is not in any layer always beats CSS that is, whatever the specificity or the order in the
-file. So **a product's ordinary, unlayered CSS overrides a component rule**, even when the component
-rule is more specific:
+file. So **a product's ordinary, unlayered CSS overrides a component rule and a token**, even when
+the library's rule is more specific:
 
 ```css
 /* The library's rule is .dc-button[data-variant][data-tone] { ... }: three selectors. */
@@ -58,28 +63,38 @@ rule is more specific:
 }
 ```
 
-The reduced-motion and touch-target settings in `base.css` are not layered: they set tokens (the
-motion durations and the control heights) on `:root` and on any element with `data-theme`, and their
-selector is deliberately stronger than a theme's, so they apply on top of any theme. To change those
-tokens for a region, set them on an element that carries `data-theme`, with a selector as strong
-as `[data-theme][data-theme]`.
+Tokens work the same way. A theme sits in `dc.theme`, so any unlayered rule overrides one of its
+tokens, with any selector and wherever the stylesheet loads:
+
+```css
+html {
+  --dc-color-accent: #0b6b4f; /* wins over the theme, even though it is loaded first */
+}
+```
+
+The two floors in `dc.adapt` come after `dc.theme`, so they apply on top of any theme: a theme
+cannot make motion run for someone who asked for none, or shrink a control below the touch target. They
+sit below a product's unlayered CSS, so a product that sets `--dc-control-height-md` or a motion token
+itself wins, and takes responsibility for the result: on a coarse pointer, a control shorter than
+44px fails the touch-target rule, and a motion token above `0ms` ignores the reduced-motion setting.
 
 A product therefore never needs `!important`, a doubled selector, or a particular import order to
 win against the library. Two things follow:
 
-- **Import `base.css` first.** It is what declares the layer order. A stylesheet that is loaded
-  earlier and has no layers still wins, but keep `base.css` first so the layers are ordered the way
-  the library expects.
+- **Import `base.css` first.** It is the clearest place for the layer order to be declared. Every
+  library stylesheet repeats the order statement, so a component that loads earlier cannot change it;
+  a stylesheet of your own that has no layers wins either way.
 - **Keep your own overrides unlayered**, or put them in a layer you declare after the library's
-  (`@layer dc.reset, dc.base, dc.components, product;`). A later layer beats an earlier one.
+  (`@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt, product;`). A later layer beats an earlier one.
 
 One caution: for `!important` declarations the order inverts, and a layered `!important` beats an
 unlayered one. The library uses `!important` in two forced-colours rules only, which keep a chart's lines and
 fills readable in High Contrast, and nowhere else.
 
 A browser test holds this in place: `test/mobile/layers.spec.ts` loads the real component CSS and
-checks that an unlayered product rule beats a component rule of higher specificity, and that every
-`.dc-` rule in the built CSS sits inside `dc.components`.
+checks that an unlayered product rule beats a component rule of higher specificity, that an `html`
+rule for a token wins over a theme loaded after it, that a `:root` rule for a control height wins
+over the touch floor, and that every `.dc-` rule in the built CSS sits inside `dc.components`.
 
 ## Styling a component
 

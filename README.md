@@ -36,7 +36,7 @@ import "deasil-components/themes/analyticstrend.css";
 import "deasil-components/themes/analyticstrend-fonts.css";
 ```
 
-- `base.css` declares the cascade layers (`dc.reset`, `dc.base`, `dc.components`) and the page defaults. Import it first.
+- `base.css` declares the cascade layers (`dc.reset`, `dc.base`, `dc.theme`, `dc.components`, `dc.adapt`) and the page defaults. Import it first.
 - A theme sets every token. The three that ship are `analyticstrend`, `joy` and `tailwind`; see [theming](docs/theming.md). The fonts file loads the theme's font faces from `@fontsource`, which the library depends on, so nothing is fetched from a font host. Skip it if your product loads its own fonts.
 - Component CSS is imported by the components themselves.
 

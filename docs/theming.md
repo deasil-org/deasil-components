@@ -24,9 +24,14 @@ Each theme is three files:
 
 1. **Copy one of the three.** Copy the `.css`, `.ts` and `-fonts.css` files under a new name. Start
    from the one closest to what you want.
-2. **Keep the CSS shape.** The stylesheet has three blocks, and the order matters:
+2. **Keep the CSS shape.** The stylesheet states the layer order, then holds three blocks inside
+   `@layer dc.theme`, and the order of the blocks matters. In a layer, a product's own unlayered
+   `:root` or `html` rule overrides the theme's tokens, whatever its selector and wherever it loads:
 
    ```css
+   @layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
+   @layer dc.theme {
    /* Light mode, and every token that is not a colour or a shadow. */
    :root,
    [data-theme] {
@@ -49,7 +54,10 @@ Each theme is three files:
        color-scheme: dark;
      }
    }
+   }
    ```
+
+   (Inside the layer, indent the three blocks by two spaces; the tests read them that way.)
 
    Light holds every token. The dark block, and the media block, hold every colour and the two
    shadows, and nothing else. The code-colour tokens have the same values in both modes. The first
@@ -100,4 +108,6 @@ included, with no re-render, because no component resolves a colour in JavaScrip
 
 `base.css` sets two things for every theme, so a theme need not repeat them: under
 `prefers-reduced-motion: reduce` the motion tokens become `0ms`, and under `(pointer: coarse)` the
-small and medium control heights grow to `--dc-touch-target`.
+small and medium control heights grow to `--dc-touch-target`. They sit in `dc.adapt`, after `dc.theme`,
+so they apply on top of any theme. A product's own unlayered rule for those tokens still wins, and the
+product then answers for touch targets and motion; see [styling options](styling-options.md#cascade-layers).

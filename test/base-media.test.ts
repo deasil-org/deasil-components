@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { theme as analyticstrend } from "../themes/analyticstrend";
 import { theme as joy } from "../themes/joy";
 import { theme as tailwind } from "../themes/tailwind";
+import { LAYER_ORDER } from "./theme-css";
 
 const BASE = readFileSync(join(import.meta.dirname, "..", "styles", "base.css"), "utf8");
 const THEMES = [analyticstrend, joy, tailwind];
@@ -18,10 +19,22 @@ function mediaRule(query: string): { selector: string; body: string } {
 }
 
 describe("base.css media rules", () => {
+  it("declares the layer order first", () => {
+    expect(BASE.replace(/\/\*[\s\S]*?\*\//g, "").trim().startsWith(LAYER_ORDER)).toBe(true);
+  });
+
   it.each(["(prefers-reduced-motion: reduce)", "(pointer: coarse)"])(
-    "%s also applies inside a nested themed region",
+    "%s sits in @layer dc.adapt, with ordinary selectors that also reach a nested themed region",
     (query) => {
-      expect(mediaRule(query).selector).toContain("[data-theme][data-theme]");
+      // The floors beat the themes by layer, not by a doubled selector, so a
+      // product's unlayered rule can still win.
+      const { selector } = mediaRule(query);
+      expect(selector).toMatch(/:root/);
+      expect(selector).toMatch(/\[data-theme\]/);
+      expect(selector).not.toMatch(/:root:root|\[data-theme\]\[data-theme\]/);
+      // The nearest `@layer` block opened before the media query is dc.adapt, and it is still open.
+      const before = BASE.slice(0, BASE.indexOf(`@media ${query}`));
+      expect(before.lastIndexOf("@layer dc.adapt {")).toBeGreaterThan(before.lastIndexOf("\n}\n"));
     },
   );
 

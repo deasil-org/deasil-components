@@ -1,4 +1,9 @@
-@layer dc.reset, dc.base, dc.components;
+/* The layer order, from weakest to strongest. A product's unlayered CSS
+   outranks every layer, whatever its specificity or import order. The themes
+   sit in dc.theme; the two floors below sit in dc.adapt, so they beat a theme
+   but not a product. Every stylesheet in this library repeats this line, so
+   the order never depends on which one loads first. */
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
 
 @layer dc.reset {
   *,
@@ -54,18 +59,24 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :root:root,
-  [data-theme][data-theme] {
-    --dc-motion-fast: 0ms;
-    --dc-motion-normal: 0ms;
+/* Floors for people who need them: no motion, and touch-sized controls. They
+   are in dc.adapt, after dc.theme, so a theme cannot undo them. A product's
+   own unlayered rule can, and then the product answers for the result:
+   control heights below 44px fail the touch-target rule on a coarse pointer. */
+@layer dc.adapt {
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-theme] {
+      --dc-motion-fast: 0ms;
+      --dc-motion-normal: 0ms;
+    }
   }
-}
 
-@media (pointer: coarse) {
-  :root:root,
-  [data-theme][data-theme] {
-    --dc-control-height-sm: max(32px, var(--dc-touch-target));
-    --dc-control-height-md: max(40px, var(--dc-touch-target));
+  @media (pointer: coarse) {
+    :root,
+    [data-theme] {
+      --dc-control-height-sm: max(32px, var(--dc-touch-target));
+      --dc-control-height-md: max(40px, var(--dc-touch-target));
+    }
   }
 }

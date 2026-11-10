@@ -29,9 +29,20 @@ function declarations(body: string): Record<string, string> {
   return result;
 }
 
-/** Reads a theme's three blocks, each found by its selector. */
+/** The layer order every stylesheet of the library starts with, weakest layer first. */
+export const LAYER_ORDER = "@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;";
+
+/** The theme's CSS with comments removed, and what is left once its `@layer dc.theme` block is taken out. */
+export function splitThemeLayer(css: string): { inside: string; outside: string } {
+  const bare = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const { body, end } = blockAfter(bare, "@layer dc.theme {");
+  const start = bare.indexOf("@layer dc.theme {");
+  return { inside: body, outside: (bare.slice(0, start) + bare.slice(end + 1)).trim() };
+}
+
+/** Reads a theme's three blocks, each found by its selector. The blocks sit in `@layer dc.theme`. */
 export function readThemeCss(path: string): ThemeCss {
-  const css = readFileSync(path, "utf8");
+  const css = splitThemeLayer(readFileSync(path, "utf8")).inside.replace(/^ {2}/gm, "");
   const light = blockAfter(css, ":root,\n[data-theme] {");
   const dark = blockAfter(css, '[data-theme="dark"] {', light.end);
   const media = blockAfter(css, "@media (prefers-color-scheme: dark)", dark.end);

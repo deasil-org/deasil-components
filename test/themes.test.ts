@@ -19,7 +19,8 @@ import {
 import { theme as analyticstrend } from "../themes/analyticstrend";
 import { theme as joy } from "../themes/joy";
 import { theme as tailwind } from "../themes/tailwind";
-import { readThemeCss } from "./theme-css";
+import { readFileSync } from "node:fs";
+import { LAYER_ORDER, readThemeCss, splitThemeLayer } from "./theme-css";
 
 // Each later theme adds itself here and must pass everything below.
 const THEMES: { theme: Theme; css: string }[] = [
@@ -38,6 +39,15 @@ const NON_MODE_OTHER = OTHER_TOKENS.filter((t) => !MODE_NAMES.includes(t));
 describe.each(THEMES)("$theme.name theme", ({ theme, css }) => {
   const parsed = readThemeCss(resolve(process.cwd(), css));
   const dcNames = (block: Record<string, string>) => Object.keys(block).filter((k) => k.startsWith("--dc-")).sort();
+
+  it("keeps every rule in @layer dc.theme, after the order statement", () => {
+    // Layered, a product's own `:root` or `html` rule wins whatever its
+    // specificity or import order; and the floors in base.css's dc.adapt win
+    // over the theme.
+    const { inside, outside } = splitThemeLayer(readFileSync(resolve(process.cwd(), css), "utf8"));
+    expect(outside).toBe(LAYER_ORDER);
+    expect(inside).toContain("--dc-color-surface:");
+  });
 
   it("sets every token", () => {
     // Light holds every token. Dark holds every colour and the two shadows,
