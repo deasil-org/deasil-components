@@ -9,8 +9,8 @@ type Strings = (key: StringKey, values?: Record<string, string | number>) => str
 
 // `partial` marks a week or month the range cuts, which would otherwise read
 // as a drop.
-// imported: the bucket holds days that came from elsewhere, named by the product.
-// importedShare: the share of the bucket's days that did, when only part did.
+// imported: the bucket holds days loaded from another source; the string names that source.
+// importedShare: the share of the bucket's days that were, when only part were.
 export type Point = { label: string; value: number | null; partial?: true; imported?: string; importedShare?: number };
 export type ChartMode = "empty" | "single" | "few" | "many";
 
@@ -117,14 +117,14 @@ export function yDomain(points: Point[]): [0, number] {
 }
 
 /**
- * The points as a chart should draw them for a project created on `created`
+ * The points as a chart should draw them when the data starts at `start`
  * (an ISO day, or a timestamp whose day counts): a bucket that ended before
- * then is a gap, not a zero — the API gives every bucket of the range, but no
- * visitors before a project existed is not a figure. A bucket the project
- * began in keeps its figure, and its partial mark.
+ * then is a gap, not a zero, because a source that gives every bucket of a
+ * range still has no figure for time before it began. A bucket the data
+ * starts in keeps its figure, and its partial mark.
  */
-export function clipToProject(points: Point[], bucket: Bucket, created: string): Point[] {
-  const first = created.slice(0, 10);
+export function clipBefore(points: Point[], bucket: Bucket, start: string): Point[] {
+  const first = start.slice(0, 10);
   const endOf = (label: string): string => {
     if (bucket === "month") {
       const [year, month] = label.split("-").map(Number);

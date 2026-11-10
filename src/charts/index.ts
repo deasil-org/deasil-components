@@ -46,7 +46,7 @@ export {
   bucketSeries,
   bucketText,
   chartMode,
-  clipToProject,
+  clipBefore,
   shareText,
   topWithOthers,
   touchesPartial,

@@ -40,7 +40,7 @@ seriesColour(1); // "var(--dc-color-chart-2)"
 | `Bucket`, `bucketFor(days)` | `"day"`, `"week"` or `"month"`: more than 365 days is months, more than 90 is weeks. |
 | `bucketSeries(days, bucket)` | Sums days into weeks (labelled by their Monday) or months; a bucket whose every day is missing stays missing. |
 | `bucketText(label, bucket, strings, locale, partial?)` | A bucket's label in words, in the language: "Sep 2", "Week of Aug 31, 2026", "Sep 2026". |
-| `clipToProject(points, bucket, created)` | Turns buckets that ended before the project existed into gaps. |
+| `clipBefore(points, bucket, start)` | Turns buckets that ended before `start` (an ISO day) into gaps, so time before the data began is not drawn as zero. |
 | `touchesPartial(points, index)` | Whether a point is partial or next to one, which a chart draws dashed. |
 | `yDomain(points)` | `[0, max]`, never an empty span. |
 | `SHARE_COUNTS_BELOW`, `shareText(count, total, strings, locale)` | Below 20 in total a share reads "3 of 4"; from 20 up, a percentage that never rounds into a claim the count contradicts. |

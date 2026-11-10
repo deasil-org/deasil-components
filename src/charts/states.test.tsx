@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bucketFor, bucketSeries, bucketText, chartMode, clipToProject, shareText, topWithOthers, touchesPartial, yDomain } from "./states.ts";
+import { bucketFor, bucketSeries, bucketText, chartMode, clipBefore, shareText, topWithOthers, touchesPartial, yDomain } from "./states.ts";
 import { renderHook } from "@testing-library/react";
 import { I18nProvider } from "react-aria-components";
 import type { ReactNode } from "react";
@@ -120,25 +120,25 @@ describe("yDomain", () => {
   });
 });
 
-describe("clipToProject", () => {
-  // The API gives every bucket of the range, zeros included. A bucket that
-  // ended before the project existed is not a zero, it is not data at all.
-  it("turns the days before the project into gaps, from the creation day whatever the hour", () => {
+describe("clipBefore", () => {
+  // A source gives every bucket of the range, zeros included. A bucket that
+  // ended before the data started is not a zero, it is not data at all.
+  it("turns the days before the start into gaps, from the start day whatever the hour", () => {
     const days = ["2026-08-31", "2026-09-01", "2026-09-02"].map((label) => ({ label, value: 0 }));
-    expect(clipToProject(days, "day", "2026-09-01T18:30:00.000Z").map((point) => point.value)).toEqual([null, 0, 0]);
+    expect(clipBefore(days, "day", "2026-09-01T18:30:00.000Z").map((point) => point.value)).toEqual([null, 0, 0]);
   });
 
-  it("keeps a week or month the project began in, and keeps it marked partial", () => {
+  it("keeps a week or month the data started in, and keeps it marked partial", () => {
     const weeks = [
       { label: "2026-08-24", value: 0 },
       { label: "2026-08-31", value: 3, partial: true as const },
     ];
-    expect(clipToProject(weeks, "week", "2026-09-01")).toEqual([
+    expect(clipBefore(weeks, "week", "2026-09-01")).toEqual([
       { label: "2026-08-24", value: null },
       { label: "2026-08-31", value: 3, partial: true },
     ]);
     const months = ["2026-07", "2026-08", "2026-09"].map((label) => ({ label, value: 1 }));
-    expect(clipToProject(months, "month", "2026-08-15").map((point) => point.value)).toEqual([null, 1, 1]);
+    expect(clipBefore(months, "month", "2026-08-15").map((point) => point.value)).toEqual([null, 1, 1]);
   });
 });
 
