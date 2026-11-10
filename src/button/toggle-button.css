@@ -140,4 +140,44 @@
     opacity: var(--dc-opacity-disabled);
     cursor: not-allowed;
   }
+
+  /* Forced colours drop the fill and the inset ring. The chosen toggle is the
+     system highlight pair, with a border in the text colour of the pair where
+     the ring was, so it stays distinct from the others and from a plain button. */
+  @media (forced-colors: active) {
+    .dc-toggle-button[data-tone][data-selected],
+    .dc-toggle-button[data-grouped][data-selected] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: HighlightText;
+      box-shadow: none;
+      forced-color-adjust: none;
+    }
+
+    .dc-toggle-button[data-tone][data-selected]:is([data-hovered], [data-pressed]),
+    .dc-toggle-button[data-grouped][data-selected]:is([data-hovered], [data-pressed]) {
+      background: Highlight;
+      color: HighlightText;
+      border-color: HighlightText;
+      box-shadow: none;
+    }
+
+    /* A grouped option has no border of its own; one that shows only when
+       chosen would resize it. */
+    .dc-toggle-button[data-grouped] {
+      border: var(--dc-border-width) solid transparent;
+    }
+
+    .dc-toggle-button[data-selected][data-disabled][data-tone],
+    .dc-toggle-button[data-grouped][data-selected][data-disabled] {
+      background: Canvas;
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    .dc-toggle-button[data-grouped][data-disabled] {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
 }

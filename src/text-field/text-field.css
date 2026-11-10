@@ -124,4 +124,33 @@
       min-block-size: var(--dc-touch-target);
     }
   }
+
+  @media (forced-colors: active) {
+    .dc-field-clear[data-hovered],
+    .dc-field-clear[data-pressed],
+    .dc-field-stepper[data-hovered],
+    .dc-field-stepper[data-pressed] {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    .dc-field-steppers {
+      border-inline-start-color: ButtonText;
+    }
+
+    .dc-field-stepper[data-disabled] {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    .dc-field-input:disabled,
+    .dc-field-input::placeholder {
+      color: GrayText;
+    }
+
+    .dc-field[data-readonly] .dc-field-group {
+      border-style: dotted;
+    }
+  }
 }

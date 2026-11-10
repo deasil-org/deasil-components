@@ -13,7 +13,8 @@ import { CopyButton } from "deasil-components";
 ```
 .dc-copy
   .dc-button.dc-copy-button      data-state="copied" | "failed" (absent while idle)
-  span.dc-visually-hidden        role=status, aria-live=polite: the announcement
+  span.dc-visually-hidden        role=status, aria-live=polite: announces "Copied"
+  span.dc-visually-hidden        role=alert: announces "Could not copy" at once
 ```
 
 ## Props
@@ -29,11 +30,14 @@ import { CopyButton } from "deasil-components";
 ## Variants
 
 The copy uses `navigator.clipboard.writeText` inside the press handler. On success the label becomes
-"Copied" for two seconds and a polite live region announces it. If the promise rejects, or the browser
+"Copied" for two seconds and a polite status region announces it. If the promise rejects, or the browser
 has no clipboard (an insecure page, a blocked permission), it claims nothing: the label becomes "Could
-not copy" for two seconds, the live region says so, and `onCopied` is not called. The text it would have
-copied is still on the page to select by hand. Pressing again restarts the two seconds, and the timer is
-cleared when the button unmounts.
+not copy" for about five seconds, an alert region says so at once, and `onCopied` is not called. The
+failure stays longer than the success because it is something to read and act on. Success and failure
+use two separate regions, each always in the page, rather than one region that changes its role, so a
+screen reader hears each change reliably. The text it would have copied is still on the page to select by
+hand. Pressing again restarts the timer, and it is cleared when the button unmounts. Enter and Space press
+it, as on any button.
 
 The copied state is drawn in the success tones and the failed state in the danger tones, so neither
 rests on colour alone: the label changes too. In forced colours each state is a `CanvasText` border,

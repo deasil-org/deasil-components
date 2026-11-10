@@ -120,4 +120,25 @@
       padding-block-start: var(--dc-space-2);
     }
   }
+
+  /* Forced colours drop the tone's fill and colour, so each tone is told apart
+     by its border: danger is drawn twice as thick as success. Both keep their
+     words. */
+  @media (forced-colors: active) {
+    .dc-form-message[data-tone="danger"] {
+      border: calc(2 * var(--dc-border-width)) solid CanvasText;
+    }
+
+    .dc-form-message[data-tone="success"] {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+
+    .dc-form-message-link {
+      color: LinkText;
+    }
+
+    .dc-form-message-link:focus-visible {
+      outline-color: Highlight;
+    }
+  }
 }

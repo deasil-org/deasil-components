@@ -107,4 +107,26 @@
       min-block-size: var(--dc-touch-target);
     }
   }
+
+  @media (forced-colors: active) {
+    .dc-field[data-open] .dc-field-group {
+      border-color: Highlight;
+    }
+
+    .dc-combobox-button[data-hovered],
+    .dc-combobox-button[data-pressed] {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    .dc-select-value[data-placeholder] {
+      color: GrayText;
+    }
+
+    .dc-sheet-input:focus-within {
+      border-color: Highlight;
+      outline-color: Highlight;
+    }
+  }
 }

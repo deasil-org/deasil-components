@@ -12,17 +12,17 @@ const WIDTH = 640;
 const EXTENT_PAD = 4;
 
 /** A shape on the map. Any GeoJSON feature fits. */
-export interface Feature {
+export interface GeoFeature {
   type: "Feature";
   id?: string | number;
   properties: Record<string, unknown> | null;
   geometry: { type: string } | null;
 }
 
-/** The regions to draw: a GeoJSON FeatureCollection. The library carries no geography of its own. */
-export interface FeatureCollection {
+/** The regions to draw: a GeoJSON FeatureCollection. A minimal type, named so it cannot be mistaken for the GeoJSON packages' own `FeatureCollection`. The library carries no geography of its own. */
+export interface GeoFeatureCollection {
   type: "FeatureCollection";
-  features: Feature[];
+  features: GeoFeature[];
 }
 
 /** How the shapes are projected onto the page. */
@@ -32,7 +32,7 @@ export interface ChoroplethProps extends Pick<ChartFrameProps, "empty" | "onRetr
   /** Names the map's region and heads it. */
   title: string;
   /** The regions to draw. */
-  geography: FeatureCollection;
+  geography: GeoFeatureCollection;
   /** Each region's value, by its id. Values that are not above zero are not shaded. */
   values: Record<string, number>;
   /** The property of a feature that holds its id, which `values` is keyed by. Falls back to the feature's own `id`. Defaults to `"id"`. */
@@ -57,7 +57,7 @@ export interface ChoroplethProps extends Pick<ChartFrameProps, "empty" | "onRetr
 
 type Region = { id: string; name: string };
 
-function regionOf(feature: Feature, idProperty: string, nameProperty: string): Region | null {
+function regionOf(feature: GeoFeature, idProperty: string, nameProperty: string): Region | null {
   const raw = feature.properties?.[idProperty] ?? feature.id;
   if (raw === undefined || raw === null || raw === "") return null;
   const id = String(raw);
@@ -65,12 +65,14 @@ function regionOf(feature: Feature, idProperty: string, nameProperty: string): R
   return { id, name: typeof name === "string" && name ? name : id };
 }
 
-function projectionFor(kind: MapProjection, collection: FeatureCollection): GeoProjection {
+function projectionFor(kind: MapProjection, collection: GeoFeatureCollection): GeoProjection {
   if (kind === "naturalEarth") return geoNaturalEarth1();
   if (kind === "albersUsa") return geoAlbersUsa();
   // The standard parallels sit a sixth of the way in from each end of the
   // country's latitudes.
   const [[west, south], [east, north]] = geoBounds(collection as never);
+  // Nothing to measure (no features, or none with a geometry): the bounds are not numbers.
+  if (![west, south, east, north].every(Number.isFinite)) return geoConicConformal();
   const span = north - south;
   // Turned to the country's own central meridian, so it is drawn upright; a
   // country crossing the antimeridian has its west edge east of its east.
@@ -117,7 +119,7 @@ export function Choropleth({
 
   const { shapes, paths, names, project } = useMemo(() => {
     const regions = geography.features.map((feature) => ({ feature, region: regionOf(feature, idProperty, nameProperty) }));
-    const shapes = regions.filter((each): each is { feature: Feature; region: Region } => each.region !== null);
+    const shapes = regions.filter((each): each is { feature: GeoFeature; region: Region } => each.region !== null);
     const extent: [[number, number], [number, number]] = [
       [EXTENT_PAD, EXTENT_PAD],
       [WIDTH - EXTENT_PAD, height - EXTENT_PAD],
@@ -158,7 +160,9 @@ export function Choropleth({
       ? t("mapSummaryOne", { title, top: top.label, value: write(top.value) })
       : t("mapSummary", { title, count: formatNumber(counted.length, locale), top: top.label, value: write(top.value) });
   const activeFeature = active ? shapes.findIndex(({ region }) => region.id === active) : -1;
-  const tooltipX = activeFeature >= 0 ? project.centroid(shapes[activeFeature]!.feature as never)[0] : 0;
+  // A shape with no geometry has no centre; the tooltip then sits mid-map rather than at NaN.
+  const centreX = activeFeature >= 0 ? project.centroid(shapes[activeFeature]!.feature as never)[0] : 0;
+  const tooltipX = Number.isFinite(centreX) ? centreX : WIDTH / 2;
 
   function step(to: "next" | "previous" | "first" | "last") {
     if (drawn.length === 0) return;
@@ -224,8 +228,11 @@ export function Choropleth({
             else if (event.key === "ArrowLeft" || event.key === "ArrowUp") step("previous");
             else if (event.key === "Home") step("first");
             else if (event.key === "End") step("last");
-            else if (event.key === "Escape") setActive(null);
-            else if (event.key === "Enter" && activeRow && onSelect) onSelect(activeRow.id);
+            else if (event.key === "Escape" && active !== null) {
+              // Clears the region, and no more: a second Escape reaches an enclosing dialog.
+              setActive(null);
+              event.stopPropagation();
+            } else if (event.key === "Enter" && activeRow && onSelect) onSelect(activeRow.id);
             else return;
             event.preventDefault();
           }}
@@ -240,9 +247,11 @@ export function Choropleth({
                 data-shape={region.id}
                 className={`dc-map-shape ${band ? `dc-map-band-${band.index}` : "dc-map-shape-none"}`}
                 data-region={row ? "" : undefined}
+                data-selectable={row && onSelect ? "" : undefined}
                 data-active={active === region.id || undefined}
                 onPointerEnter={row ? () => setActive(region.id) : undefined}
-                onPointerLeave={row ? () => setActive(null) : undefined}
+                // A finger lifts as soon as it has tapped, so the region stays until the next tap.
+                onPointerLeave={row ? (event) => event.pointerType !== "touch" && setActive(null) : undefined}
                 onClick={row && onSelect ? () => onSelect(region.id) : undefined}
               />
             );

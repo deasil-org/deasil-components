@@ -44,6 +44,14 @@
     outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
     outline-offset: var(--dc-focus-ring-offset);
   }
+
+  /* The ring is an outline, which forced colours keep; Highlight is the colour
+     the system uses for focus. */
+  @media (forced-colors: active) {
+    .dc-focus-ring[data-focus-visible] {
+      outline-color: Highlight;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

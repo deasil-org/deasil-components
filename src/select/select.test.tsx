@@ -614,4 +614,18 @@ describe("ComboBox", () => {
     await user.type(input(), "f");
     await expectNoAxeViolations(document.body);
   });
+
+  it("sets lang on the chosen item's text in the trigger when the item has one, and not otherwise", () => {
+    const { unmount } = render(
+      <Select
+        label="Language"
+        items={[{ id: "de", label: "Deutsch", lang: "de" }]}
+        defaultSelectedKey="de"
+      />,
+    );
+    expect(within(screen.getByRole("button")).getByText("Deutsch")).toHaveAttribute("lang", "de");
+    unmount();
+    render(<Select label="Country" items={ITEMS} defaultSelectedKey="ca" />);
+    expect(within(screen.getByRole("button")).getByText("Canada")).not.toHaveAttribute("lang");
+  });
 });

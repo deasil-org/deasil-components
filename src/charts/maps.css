@@ -51,7 +51,7 @@
     fill: var(--dc-color-map-5);
   }
 
-  .dc-map-shape[data-region] {
+  .dc-map-shape[data-selectable] {
     cursor: pointer;
   }
 
@@ -142,7 +142,9 @@
      the shapes and the active one; the legend's shades are lost, and the table
      carries every value. */
   @media (forced-colors: active) {
+    /* Canvas fills, so the outlines are what shows between the shapes. */
     .dc-map-shape {
+      fill: Canvas;
       stroke: CanvasText;
     }
 

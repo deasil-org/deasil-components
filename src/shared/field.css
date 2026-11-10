@@ -75,4 +75,29 @@
       min-height: var(--dc-touch-target);
     }
   }
+
+  /* Forced colours keep borders and outlines, not fills or colour. The box
+     keeps its border; hover, focus and open show as Highlight, and an invalid
+     box is dashed so it does not rest on colour alone (its message is text). */
+  @media (forced-colors: active) {
+    .dc-field-group[data-hovered] {
+      border-color: Highlight;
+    }
+
+    .dc-field-group[data-focus-within] {
+      border-color: Highlight;
+      outline-color: Highlight;
+    }
+
+    .dc-field-group[data-invalid] {
+      border-style: dashed;
+    }
+
+    .dc-field-group[data-disabled] {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+
+  }
 }

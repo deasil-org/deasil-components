@@ -6,6 +6,9 @@ import { describe, expect, it } from "vitest";
 // colour that dark mode, the contrast tests and the next theme cannot see.
 const ROOT = join(import.meta.dirname, "..");
 const LITERAL = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(/;
+// System-colour keywords are not literals: forced colours need them, and only there.
+const SYSTEM_COLOUR =
+  /\b(?:Canvas|CanvasText|ButtonFace|ButtonText|ButtonBorder|Field|FieldText|Highlight|HighlightText|GrayText|LinkText|VisitedText|ActiveText|Mark|MarkText|SelectedItem|SelectedItemText)\b/;
 const SOURCE_COLOUR =
   /(?:fill|stroke|stopColor|color|background(?:Color)?)\s*[=:]\s*["'{]\s*["']?(?:#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?)\()/;
 
@@ -37,6 +40,33 @@ describe("colours", () => {
       (path) => !/\.(test|stories)\.tsx?$/.test(path),
     );
     expect(offending(sources, SOURCE_COLOUR)).toEqual([]);
+  });
+
+  it("allows system-colour keywords inside a forced-colours block and nowhere else in the stylesheets", () => {
+    const outside = [...files(join(ROOT, "src"), /\.css$/), ...files(join(ROOT, "styles"), /\.css$/)].flatMap((path) => {
+      const css = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ""));
+      let kept = "";
+      let from = 0;
+      for (;;) {
+        const at = css.indexOf("@media (forced-colors: active)", from);
+        if (at === -1) break;
+        kept += css.slice(from, at);
+        let depth = 1;
+        let i = css.indexOf("{", at) + 1;
+        for (; i < css.length && depth > 0; i++) depth += css[i] === "{" ? 1 : css[i] === "}" ? -1 : 0;
+        from = i;
+      }
+      kept += css.slice(from);
+      return kept
+        .split("\n")
+        .map((line, n) => [line, n + 1] as const)
+        .filter(([line]) => SYSTEM_COLOUR.test(line) && !/^\s*(\/\/|\/?\*)/.test(line))
+        .map(([, n]) => `${relative(ROOT, path)}:${n}`);
+    });
+    expect(outside).toEqual([]);
+    // The literal check lets the keywords through, so it needs no widening.
+    expect(LITERAL.test("color: Highlight; border: 1px solid CanvasText; background: Canvas;")).toBe(false);
+    expect(SYSTEM_COLOUR.test("color: GrayText;")).toBe(true);
   });
 
   it("finds a literal colour when one is written", () => {

@@ -300,4 +300,22 @@
     display: grid;
     place-items: center;
   }
+
+  /* Forced colours drop the fills, so every button keeps its border; hover and
+     press show as a Highlight border, and a disabled one is GrayText. */
+  @media (forced-colors: active) {
+    .dc-button[data-variant][data-tone] {
+      border-color: ButtonText;
+    }
+
+    .dc-button[data-variant][data-tone]:is([data-hovered], [data-pressed]) {
+      border-color: Highlight;
+    }
+
+    .dc-button[data-disabled][data-variant][data-tone] {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+  }
 }

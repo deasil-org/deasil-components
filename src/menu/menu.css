@@ -74,6 +74,20 @@
       forced-color-adjust: none;
     }
 
+    .dc-menu-item.dc-option[data-tone="danger"][data-selected] {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    /* The danger rules above are three classes and an attribute, which would
+       beat the disabled rule of the shared option; this one is as strong and
+       comes last, so a disabled danger item is grey like any other. */
+    .dc-menu-item.dc-option[data-tone="danger"][data-disabled] {
+      background: Canvas;
+      color: GrayText;
+    }
+
     .dc-menu-shortcut,
     .dc-menu-chevron {
       color: inherit;

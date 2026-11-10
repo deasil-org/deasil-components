@@ -29,4 +29,15 @@
     opacity: var(--dc-opacity-disabled);
     cursor: not-allowed;
   }
+
+  @media (forced-colors: active) {
+    .dc-link[data-tone] {
+      color: LinkText;
+    }
+
+    .dc-link[data-tone][data-disabled] {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
 }

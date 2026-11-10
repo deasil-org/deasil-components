@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { I18nProvider } from "react-aria-components";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoAxeViolations } from "../../test/axe.ts";
@@ -15,6 +16,7 @@ beforeEach(() => vi.useFakeTimers({ shouldAdvanceTime: false }));
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 // Fake timers stop user-event waiting between steps, so the press is a click event,
@@ -57,10 +59,46 @@ describe("CopyButton", () => {
     expect(onCopied).not.toHaveBeenCalled();
     expect(screen.getByRole("button")).toHaveTextContent("Could not copy");
     expect(screen.getByRole("button")).toHaveAttribute("data-state", "failed");
-    expect(screen.getByRole("status")).toHaveTextContent("Could not copy");
     expect(screen.queryByText("Copied")).toBeNull();
+  });
+
+  it("keeps the failure for about 5 seconds and announces it at once, as an alert", async () => {
+    render(<CopyButton value="x" />);
+    expect(screen.getByRole("alert")).toBeEmptyDOMElement();
+    await press(() => Promise.reject(new Error("denied")));
+    expect(screen.getByRole("alert")).toHaveTextContent("Could not copy");
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
     act(() => vi.advanceTimersByTime(2100));
+    expect(screen.getByRole("button")).toHaveTextContent("Could not copy");
+    act(() => vi.advanceTimersByTime(2800));
+    expect(screen.getByRole("button")).toHaveTextContent("Could not copy");
+    act(() => vi.advanceTimersByTime(200));
     expect(screen.getByRole("button")).toHaveTextContent("Copy");
+    expect(screen.getByRole("alert")).toBeEmptyDOMElement();
+  });
+
+  it("keeps the success announcement polite, and out of the alert", async () => {
+    render(<CopyButton value="x" />);
+    await press(() => Promise.resolve());
+    expect(screen.getByRole("alert")).toBeEmptyDOMElement();
+    expect(screen.getByRole("status")).toHaveTextContent("Copied");
+  });
+
+  it.each([["{Enter}"], [" "]])("copies when %j is pressed on the focused button", async (key) => {
+    const writeText = vi.fn(() => Promise.resolve());
+    // Testing Library waits for a turn of the clock after each user-event step, and
+    // only moves a fake clock on when it finds Jest; this gives it the same hook.
+    vi.stubGlobal("jest", { advanceTimersByTime: vi.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    // user-event installs a clipboard of its own, so ours goes in after it.
+    setClipboard(writeText);
+    render(<CopyButton value="npm install" />);
+    await user.tab();
+    expect(screen.getByRole("button")).toHaveFocus();
+    await user.keyboard(key);
+    expect(writeText).toHaveBeenCalledWith("npm install");
+    expect(await screen.findByRole("button", { name: "Copied" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Copied");
   });
 
   it("shows the error state when there is no clipboard", async () => {

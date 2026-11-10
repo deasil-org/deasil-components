@@ -69,4 +69,18 @@
     outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
     outline-offset: calc(-1 * var(--dc-focus-ring-width));
   }
+
+  @media (forced-colors: active) {
+    .dc-segmented-item {
+      border: var(--dc-border-width) solid transparent;
+    }
+
+    .dc-segmented-item[aria-current="page"] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: HighlightText;
+      box-shadow: none;
+      forced-color-adjust: none;
+    }
+  }
 }

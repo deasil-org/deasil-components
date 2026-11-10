@@ -1,15 +1,17 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
-import { I18nProvider } from "react-aria-components";
+import { Button, I18nProvider } from "react-aria-components";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoAxeViolations } from "../../test/axe.ts";
-import { Choropleth } from "./choropleth.tsx";
+import { Modal } from "../dialog/index.ts";
+import { Choropleth, type GeoFeatureCollection } from "./choropleth.tsx";
 import { squares } from "./choropleth-fixture.ts";
 
 const CSS = readFileSync(join(import.meta.dirname, "maps.css"), "utf8");
+const INDEX = readFileSync(join(import.meta.dirname, "index.ts"), "utf8");
 const DOC = readFileSync(join(import.meta.dirname, "../../docs/components/choropleth.md"), "utf8");
 
 const draw = (ui: ReactElement, locale = "en") => render(<I18nProvider locale={locale}>{ui}</I18nProvider>);
@@ -186,6 +188,11 @@ describe("maps.css", () => {
     expect(forced).toMatch(/\.dc-map-swatch[^{]*\{[^}]*border-color: CanvasText/);
   });
 
+  it("fills every shape with Canvas when colours are forced, so the CanvasText outlines between shapes show", () => {
+    const forced = CSS.slice(CSS.lastIndexOf("@media (forced-colors: active)"));
+    expect(forced).toMatch(/\.dc-map-shape \{[^}]*fill: Canvas/);
+  });
+
   it("paints with tokens only, the active outline with the outline token", () => {
     expect(CSS).toMatch(/\.dc-map-band-1 \{[^}]*fill: var\(--dc-color-map-1\)/);
     expect(CSS).toMatch(/\.dc-map-band-5 \{[^}]*fill: var\(--dc-color-map-5\)/);
@@ -202,5 +209,160 @@ describe("maps.css", () => {
     expect(DOC).toMatch(/table is the (touch and keyboard )?path/);
     expect(DOC).toMatch(/## Forced colours[\s\S]*table/);
     expect(DOC).toMatch(/## Departures/);
+  });
+});
+
+describe("Choropleth on touch, by keyboard and with geography that cannot be measured", () => {
+  describe("a tap on a touch screen", () => {
+    it("keeps the region active when the finger lifts, until the next tap on another region", () => {
+      map();
+      fireEvent.pointerEnter(shape("AA"), { pointerType: "touch" });
+      expect(shape("AA")).toHaveAttribute("data-active");
+      fireEvent.pointerLeave(shape("AA"), { pointerType: "touch" });
+      expect(shape("AA")).toHaveAttribute("data-active");
+      expect(document.querySelector(".dc-chart-tooltip[data-open]")).not.toBeNull();
+      fireEvent.pointerEnter(shape("BB"), { pointerType: "touch" });
+      fireEvent.pointerLeave(shape("BB"), { pointerType: "touch" });
+      expect(shape("BB")).toHaveAttribute("data-active");
+      expect(shape("AA")).not.toHaveAttribute("data-active");
+    });
+
+    it("still clears when a mouse or pen leaves the shape", () => {
+      map();
+      for (const pointerType of ["mouse", "pen"]) {
+        fireEvent.pointerEnter(shape("AA"), { pointerType });
+        expect(shape("AA")).toHaveAttribute("data-active");
+        fireEvent.pointerLeave(shape("AA"), { pointerType });
+        expect(shape("AA")).not.toHaveAttribute("data-active");
+      }
+    });
+
+    it("clears when focus leaves the map, and the docs say how a tap ends", () => {
+      map();
+      fireEvent.pointerEnter(shape("AA"), { pointerType: "touch" });
+      fireEvent.blur(screen.getByRole("img"));
+      expect(shape("AA")).not.toHaveAttribute("data-active");
+      expect(DOC).toMatch(/stays active until the next tap/);
+    });
+  });
+
+  describe("the pointer cursor", () => {
+    it("is shown only on shapes that can be selected", () => {
+      const { unmount } = map();
+      expect(document.querySelectorAll("path[data-selectable]")).toHaveLength(0);
+      unmount();
+      map({ onSelect: () => {} });
+      expect(shape("AA")).toHaveAttribute("data-selectable");
+      expect(shape("BB")).toHaveAttribute("data-selectable");
+      expect(shape("CC")).not.toHaveAttribute("data-selectable");
+    });
+
+    it("is drawn from that attribute, not from having a value", () => {
+      expect(CSS).toMatch(/\.dc-map-shape\[data-selectable\] \{[^}]*cursor: pointer/);
+      expect(CSS).not.toMatch(/\.dc-map-shape\[data-region\] \{[^}]*cursor/);
+    });
+  });
+
+  describe("Enter and Escape", () => {
+    // fireEvent returns false when the default was prevented.
+    const prevented = (key: string) => !fireEvent.keyDown(document.querySelector(".dc-map-svg")!, { key });
+
+    it("takes Enter, and prevents its default, only when it selects", () => {
+      const onSelect = vi.fn();
+      map({ onSelect });
+      expect(prevented("Enter")).toBe(false);
+      expect(onSelect).not.toHaveBeenCalled();
+      fireEvent.pointerEnter(shape("AA"), { pointerType: "mouse" });
+      expect(prevented("Enter")).toBe(true);
+      expect(onSelect).toHaveBeenCalledWith("AA");
+    });
+
+    it("leaves Enter alone when there is no onSelect", () => {
+      map();
+      fireEvent.pointerEnter(shape("AA"), { pointerType: "mouse" });
+      expect(prevented("Enter")).toBe(false);
+    });
+
+    it("takes Escape only when there is an active region to clear", () => {
+      map();
+      expect(prevented("Escape")).toBe(false);
+      fireEvent.pointerEnter(shape("AA"), { pointerType: "mouse" });
+      expect(prevented("Escape")).toBe(true);
+      expect(document.querySelector("path[data-active]")).toBeNull();
+      expect(prevented("Escape")).toBe(false);
+    });
+
+    it("clears the region on the first Escape, then lets Escape close an enclosing dialog", async () => {
+      draw(
+        <Modal title="Where" trigger={<Button>Open</Button>}>
+          <Choropleth title="Sales by region" geography={squares()} values={{ AA: 100, BB: 10 }} />
+        </Modal>,
+      );
+      await userEvent.click(screen.getByRole("button", { name: "Open" }));
+      const svg = await screen.findByRole("img", { name: /Sales by region/ });
+      fireEvent.pointerEnter(shape("AA"), { pointerType: "mouse" });
+      fireEvent.keyDown(svg, { key: "Escape" });
+      expect(document.querySelector("path[data-active]")).toBeNull();
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+      fireEvent.keyDown(svg, { key: "Escape" });
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    });
+  });
+
+  describe("geography that cannot be measured", () => {
+    const clean = (root: ParentNode) => {
+      for (const element of root.querySelectorAll("*")) {
+        for (const attribute of element.attributes) expect(attribute.value).not.toMatch(/NaN|Infinity/);
+      }
+    };
+    const empty: GeoFeatureCollection = { type: "FeatureCollection", features: [] };
+
+    it.each(["naturalEarth", "albersUsa", "conformalConic"] as const)(
+      "draws an empty collection with no NaN or Infinity in any attribute (%s)",
+      (projection) => {
+        const { container } = map({ geography: empty, values: {}, projection });
+        clean(container);
+        expect(container.querySelectorAll(".dc-map-shape")).toHaveLength(0);
+      },
+    );
+
+    it.each(["naturalEarth", "albersUsa", "conformalConic"] as const)(
+      "survives values for an empty collection (%s)",
+      (projection) => {
+        const { container } = map({ geography: empty, values: { AA: 4 }, projection });
+        clean(container);
+        expect(screen.getByRole("img")).toBeInTheDocument();
+      },
+    );
+
+    it("keeps the tooltip on the map when a region has no geometry to find the centre of", () => {
+      const geography = squares();
+      geography.features[0] = { ...geography.features[0]!, geometry: null };
+      const { container } = map({ geography, values: { AA: 100, BB: 10 } });
+      fireEvent.pointerEnter(shape("AA"), { pointerType: "mouse" });
+      clean(container);
+      const left = Number.parseFloat(container.querySelector<HTMLElement>(".dc-chart-tooltip")!.style.left);
+      expect(Number.isFinite(left)).toBe(true);
+    });
+
+    it("keeps the tooltip on the map when a region has an empty geometry", () => {
+      const geography = squares();
+      geography.features[0] = {
+        ...geography.features[0]!,
+        geometry: { type: "GeometryCollection", geometries: [] } as never,
+      };
+      const { container } = map({ geography, values: { AA: 100 } });
+      fireEvent.pointerEnter(shape("AA"), { pointerType: "mouse" });
+      clean(container);
+    });
+  });
+
+  describe("the exported types", () => {
+    it("are named GeoFeature and GeoFeatureCollection, in the index and the docs", () => {
+      expect(INDEX).toMatch(/type GeoFeature,\s*type GeoFeatureCollection/);
+      expect(INDEX).not.toMatch(/type Feature\b|type FeatureCollection\b/);
+      expect(DOC).toMatch(/`GeoFeatureCollection`/);
+      expect(DOC).not.toMatch(/`Feature`|`FeatureCollection`/);
+    });
   });
 });

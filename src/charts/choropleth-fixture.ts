@@ -1,7 +1,7 @@
-import type { FeatureCollection } from "./choropleth.tsx";
+import type { GeoFeatureCollection } from "./choropleth.tsx";
 
 /** Three small squares side by side, for stories and tests: no real geography ships with the library. */
-export function squares(y = 0): FeatureCollection {
+export function squares(y = 0): GeoFeatureCollection {
   const square = (id: string, name: string, x: number) => ({
     type: "Feature" as const,
     properties: { id, name },

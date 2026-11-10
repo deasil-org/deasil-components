@@ -34,13 +34,13 @@ ChartFrame
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `title` | `string` | | Required. |
-| `geography` | `FeatureCollection` | | Required. Any GeoJSON FeatureCollection. The library defines a minimal `FeatureCollection` type, so no GeoJSON types package is needed. |
+| `geography` | `GeoFeatureCollection` | | Required. Any GeoJSON FeatureCollection. The library defines minimal `GeoFeatureCollection` and `GeoFeature` types, exported from `deasil-components/charts`, so no GeoJSON types package is needed. |
 | `values` | `Record<string, number>` | | Required. Keyed by region id. A value that is zero, negative or not finite is not shaded. |
 | `idProperty` | `string` | `"id"` | The feature property that holds the id; falls back to the feature's own `id`. |
 | `nameProperty` | `string` | `"name"` | The feature property that holds the name; falls back to the id. Names always come from your geography. |
 | `projection` | `"naturalEarth"`, `"albersUsa"` or `"conformalConic"` | `"naturalEarth"` | The world; the United States with Alaska and Hawaii as insets; or one country, turned to its own central meridian. |
 | `href` | `(id) => string` | | Makes each region's name in the table a link. |
-| `onSelect` | `(id) => void` | | Called on a click on a shaded shape, and on Enter for the active region. |
+| `onSelect` | `(id) => void` | | Called on a click or tap on a shaded shape, and on Enter for the active region. Without it the shapes are not clickable: the pointer cursor and the Enter key are for it alone. |
 | `formatValue` | `(value: number) => string` | the number for the locale | Writes a value with its unit. |
 | `status` | `FrameStatus` | `"ready"` | See ChartFrame. |
 | `empty`, `onRetry`, `message`, `headingLevel`, `className` | | | Passed to ChartFrame. |
@@ -53,7 +53,9 @@ ChartFrame
   `--dc-color-map-none`.
 - **Keyboard.** The map is one stop. The arrow keys, Home and End move between the shaded regions,
   highest first, Escape clears, and Enter calls `onSelect`. The active region is outlined with
-  `--dc-color-map-outline` and named in a status line.
+  `--dc-color-map-outline` and named in a status line. A key is taken only when it acts: Escape when
+  a region is active (so a second Escape reaches an enclosing dialog, which closes as usual), Enter
+  when a region is active and `onSelect` is given.
 - **Table.** Behind the Table switch: region, value and share for every value, including regions too
   small to draw or absent from the geography. With `href`, each name is a link.
 
@@ -65,7 +67,9 @@ scrolls sideways.
 ## Touch
 
 Small shapes cannot be 44px. On a coarse pointer the table is the path to every region: each link
-there is at least `--dc-touch-target` tall and wide. The map itself answers a tap with the tooltip.
+there is at least `--dc-touch-target` tall and wide. The map itself answers a tap with the tooltip. A tapped region stays active until the next tap on
+another shaded region, or until focus leaves the map; lifting the finger does not clear it, as
+moving a mouse off a shape does.
 
 ## Forced colours
 

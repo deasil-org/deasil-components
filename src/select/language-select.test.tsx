@@ -45,6 +45,16 @@ describe("LanguageSelect", () => {
     expect(options[1]).toHaveAttribute("aria-selected", "true");
   });
 
+  it("sets lang on the language shown in the trigger, and changes it with the choice", async () => {
+    const user = userEvent.setup();
+    render(<Controlled />);
+    const trigger = screen.getByRole("button", { name: /Language/ });
+    expect(within(trigger).getByText("Français")).toHaveAttribute("lang", "fr");
+    await user.click(trigger);
+    await user.click(screen.getByRole("option", { name: "Deutsch" }));
+    expect(within(screen.getByRole("button", { name: /Language|Sprache/ })).getByText("Deutsch")).toHaveAttribute("lang", "de");
+  });
+
   it("calls onChange with the chosen id, by pointer and by keyboard", async () => {
     const onChange = vi.fn();
     const user = userEvent.setup();

@@ -12,4 +12,14 @@
     outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
     outline-offset: var(--dc-focus-ring-offset);
   }
+
+  @media (forced-colors: active) {
+    .dc-listbox-standalone {
+      border-color: CanvasText;
+    }
+
+    .dc-listbox-standalone[data-focus-visible] {
+      outline-color: Highlight;
+    }
+  }
 }

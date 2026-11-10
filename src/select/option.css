@@ -98,15 +98,27 @@
 
   @media (forced-colors: active) {
     .dc-option[data-hovered],
-    .dc-option[data-focused] {
+    .dc-option[data-focused],
+    .dc-option[data-selected] {
       background: Highlight;
       color: HighlightText;
       forced-color-adjust: none;
     }
 
+    .dc-option[data-selected] .dc-option-description {
+      color: inherit;
+    }
+
     .dc-option[data-disabled] {
       color: GrayText;
       opacity: 1;
+    }
+
+    /* A chosen option that is disabled keeps its check mark but not the pair,
+       which would read as available. */
+    .dc-option[data-selected][data-disabled] {
+      background: Canvas;
+      color: GrayText;
     }
   }
 }

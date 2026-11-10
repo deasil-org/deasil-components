@@ -51,7 +51,7 @@ Phones:        .dc-sheet-overlay > .dc-sheet > .dc-sheet-dialog > .dc-listbox
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `label` | `string` | | Required. Names the field, the listbox and, on a phone, the sheet. |
-| `items` | `{ id: string; label: string; description?: string; icon?: LucideIcon }[]` | | The options as data. |
+| `items` | `{ id: string; label: string; description?: string; icon?: LucideIcon; lang?: string }[]` | | The options as data. `lang` is the language the label is written in: a BCP 47 tag such as `fr`. |
 | `children` | `SelectOption` and `SelectSection` | | The options, for lists with sections. Use `items` or `children`. |
 | `description` | `ReactNode` | | Help text, linked as the trigger's description. |
 | `errorMessage` | `ReactNode \| (validation) => string` | | Shown only while invalid. |
@@ -63,8 +63,13 @@ Phones:        .dc-sheet-overlay > .dc-sheet > .dc-sheet-dialog > .dc-listbox
 
 Every other prop keeps React Aria's name: `selectedKey`, `defaultSelectedKey`,
 `onSelectionChange`, `isDisabled`, `isRequired`, `isInvalid`, `validate`, `name`, `autoFocus` and
-so on. `SelectOption` takes `id`, `label`, `description`, `icon` and `isDisabled`. `SelectSection`
+so on. `SelectOption` takes `id`, `label`, `description`, `icon`, `lang` and `isDisabled`. `SelectSection`
 takes a `title`.
+
+`lang` is set on the option and on its label, so a screen reader says a name such as "Deutsch" in
+the right language even on a page in another. The chosen option is shown in the trigger by the same
+markup, so the trigger's displayed value carries `lang` too. `LanguageSelect` sets it from each
+locale's `id`. An option without `lang` sets none and takes the page's language.
 
 ## Variants
 

@@ -217,4 +217,104 @@
       min-block-size: var(--dc-touch-target);
     }
   }
+
+  /* Forced colours drop fills and colour. The box and the ring keep their
+     borders; chosen ones are the Highlight pair (the mark is currentColor, so
+     it follows), invalid ones are dashed, and disabled ones GrayText. */
+  @media (forced-colors: active) {
+    .dc-checkbox .dc-checkbox-box,
+    .dc-radio .dc-radio-dot {
+      border-color: ButtonText;
+    }
+
+    .dc-checkbox[data-hovered] .dc-checkbox-box,
+    .dc-radio[data-hovered] .dc-radio-dot {
+      border-color: Highlight;
+    }
+
+    .dc-checkbox[data-selected] .dc-checkbox-box,
+    .dc-checkbox[data-indeterminate] .dc-checkbox-box,
+    .dc-checkbox[data-selected][data-hovered] .dc-checkbox-box,
+    .dc-checkbox[data-selected][data-pressed] .dc-checkbox-box {
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+      forced-color-adjust: none;
+    }
+
+    .dc-radio[data-selected] .dc-radio-dot {
+      border-color: Highlight;
+      background: Canvas;
+      forced-color-adjust: none;
+    }
+
+    .dc-checkbox[data-invalid] .dc-checkbox-box,
+    .dc-radio[data-invalid] .dc-radio-dot {
+      border-style: dashed;
+    }
+
+    .dc-checkbox[data-disabled],
+    .dc-radio[data-disabled],
+    .dc-switch[data-disabled] {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    .dc-checkbox[data-disabled] .dc-checkbox-box,
+    .dc-radio[data-disabled] .dc-radio-dot {
+      border-color: GrayText;
+    }
+
+    .dc-checkbox[data-disabled][data-selected] .dc-checkbox-box,
+    .dc-checkbox[data-disabled][data-indeterminate] .dc-checkbox-box {
+      background: GrayText;
+      color: Canvas;
+    }
+
+    .dc-switch .dc-switch-track {
+      border: var(--dc-border-width) solid ButtonText;
+    }
+
+    .dc-switch:not([data-selected]) .dc-switch-track,
+    .dc-switch[data-hovered]:not([data-selected]) .dc-switch-track {
+      background: Canvas;
+      border-color: ButtonText;
+    }
+
+    .dc-switch-thumb {
+      forced-color-adjust: none;
+    }
+
+    .dc-switch:not([data-selected]) .dc-switch-thumb {
+      background: ButtonText;
+    }
+
+    .dc-switch[data-selected] .dc-switch-track,
+    .dc-switch[data-selected][data-hovered] .dc-switch-track,
+    .dc-switch[data-selected][data-pressed] .dc-switch-track {
+      background: Highlight;
+      border-color: Highlight;
+      forced-color-adjust: none;
+    }
+
+    .dc-switch[data-selected] .dc-switch-thumb {
+      background: HighlightText;
+    }
+
+    .dc-switch[data-disabled] .dc-switch-track {
+      border-color: GrayText;
+    }
+
+    .dc-switch[data-disabled]:not([data-selected]) .dc-switch-thumb {
+      background: GrayText;
+    }
+
+    .dc-switch[data-disabled][data-selected] .dc-switch-track {
+      background: GrayText;
+    }
+
+    .dc-switch[data-disabled][data-selected] .dc-switch-thumb {
+      background: Canvas;
+    }
+  }
 }
