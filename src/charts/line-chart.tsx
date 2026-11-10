@@ -68,15 +68,16 @@ export interface LineChartProps extends Pick<ChartFrameProps, "empty" | "onRetry
   status?: ChartFrameProps["status"];
 }
 
+/** Stands in for the figure while the sentence is built, so it can be styled on its own. */
+// A private-use character, so no translation or date can contain it.
+const FIGURE = "";
+
 /**
  * One series over time: the figure alone for a single point, a dot on every
  * point when there are few, and a line that breaks at a gap. Three round
  * gridlines from zero give it a scale. Hovering, tapping or the arrow keys
  * inspect a point.
  */
-/** Stands in for the figure while the sentence is built, so it can be styled on its own. */
-const FIGURE = "";
-
 export function LineChart({
   title,
   points: given,
