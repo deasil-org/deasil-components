@@ -131,7 +131,7 @@ describe.each(THEMES)("$theme.name theme", ({ theme, css }) => {
     });
 
     describe("chart palette tells series apart", () => {
-      // AT's thresholds. Adjacent slots only: series are assigned in order and
+      // AnalyticsTrend's thresholds. Adjacent slots only: series are assigned in order and
       // never skip one.
       const band = mode === "light" ? [0.43, 0.77] : [0.48, 0.67];
       const palette = SERIES.map((t) => c[t]);

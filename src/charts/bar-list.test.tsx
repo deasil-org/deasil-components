@@ -12,11 +12,11 @@ const CSS = readFileSync(join(import.meta.dirname, "lists.css"), "utf8");
 const draw = (ui: ReactElement, locale = "en") => render(<I18nProvider locale={locale}>{ui}</I18nProvider>);
 
 const ROWS: BarRow[] = [
-  { label: "Google", value: 2104 },
+  { label: "Search", value: 2104 },
   { label: "Direct", value: 1311 },
-  { label: "Pinterest", value: 604 },
+  { label: "Social", value: 604 },
   { label: "Blog", value: 377 },
-  { label: "Bing", value: 241 },
+  { label: "Newsletter", value: 241 },
   { label: "Other site one", value: 6 },
   { label: "Other site two", value: 4 },
 ];
@@ -31,7 +31,7 @@ describe("BarList", () => {
     const { container } = draw(<BarList {...base} rows={ROWS} total={TOTAL} />);
     const rows = bodyRows(container);
     expect(rows).toHaveLength(6);
-    expect(cells(rows[0]!)).toEqual(["Google", "2,104", "45%"]);
+    expect(cells(rows[0]!)).toEqual(["Search", "2,104", "45%"]);
     expect(cells(rows[5]!)).toEqual(["Others", "10", "<1%"]);
   });
 
@@ -41,7 +41,7 @@ describe("BarList", () => {
   });
 
   it("reads shares as counts when the total is small", () => {
-    const { container } = draw(<BarList {...base} rows={[{ label: "Google", value: 3 }, { label: "Direct", value: 1 }]} total={4} />);
+    const { container } = draw(<BarList {...base} rows={[{ label: "Search", value: 3 }, { label: "Direct", value: 1 }]} total={4} />);
     expect(cells(bodyRows(container)[0]!)[2]).toBe("3 of 4");
   });
 
@@ -62,8 +62,8 @@ describe("BarList", () => {
   });
 
   it("makes a row's label a link when it has an href", () => {
-    draw(<BarList {...base} rows={[{ label: "Google", value: 5, href: "/g" }]} total={5} />);
-    expect(screen.getByRole("link", { name: "Google" })).toHaveAttribute("href", "/g");
+    draw(<BarList {...base} rows={[{ label: "Search", value: 5, href: "/g" }]} total={5} />);
+    expect(screen.getByRole("link", { name: "Search" })).toHaveAttribute("href", "/g");
   });
 
   it("puts a link to the whole report after the list", () => {
@@ -75,7 +75,7 @@ describe("BarList", () => {
     const { container } = draw(<BarList {...base} rows={ROWS.slice(0, 2)} total={TOTAL} />);
     await userEvent.click(screen.getByRole("button", { name: "Show Top sources as a table" }));
     expect(container.querySelector(".dc-bar-list-bar")).toBeNull();
-    expect(within(screen.getByRole("region", { name: "Top sources, Table" })).getByText("Google")).toBeInTheDocument();
+    expect(within(screen.getByRole("region", { name: "Top sources, Table" })).getByText("Search")).toBeInTheDocument();
   });
 
   it("shows the empty state instead of an empty list, unless bare", () => {

@@ -89,7 +89,7 @@ export const Submenus: Story = {
         <MenuItem id="email" label="Email" />
         <MenuItem id="link" label="Copy link" />
         <SubmenuTrigger id="more" label="More">
-          <MenuItem id="slack" label="Chat" />
+          <MenuItem id="chat" label="Chat" />
         </SubmenuTrigger>
       </SubmenuTrigger>
       <SubmenuTrigger id="export" label="Export" icon={Download}>

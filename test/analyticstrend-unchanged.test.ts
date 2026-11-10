@@ -37,7 +37,7 @@ const LIGHT: Partial<Record<keyof ThemeMode, string>> = {
   "chart-3": "#9a204e",
   "chart-4": "#9680d2",
   "chart-5": "#376617",
-  // AT's chart-other follows border-strong, and map-outline follows text.
+  // AnalyticsTrend's chart-other follows border-strong, and map-outline follows text.
   "chart-other": "#918bac",
   "map-1": "#ddd5ff",
   "map-2": "#b4a2ff",

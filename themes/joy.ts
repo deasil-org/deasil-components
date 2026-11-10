@@ -3,7 +3,7 @@ import type { Theme } from "../src/tokens";
 // Modelled on Joy UI's default theme (MIT). Independent of, and not
 // affiliated with, Joy UI.
 //
-// Values read from @mui/joy 5.0.0-beta.52 (the latest 5.x), extendTheme()
+// Values read from Joy UI 5.0.0-beta.52 (the latest 5.x), extendTheme()
 // and its colors: primary is blue, neutral is grey, danger is red, success is
 // green and warning is yellow. Joy's step names are used in the comments
 // (blue-500 is Joy's primary 500). themes/joy.css writes these same values,

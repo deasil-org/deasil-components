@@ -11,11 +11,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const sources: BarRow[] = [
-  { label: "Google", value: 2104 },
+  { label: "Search", value: 2104 },
   { label: "Direct", value: 1311 },
-  { label: "Pinterest", value: 604 },
+  { label: "Social", value: 604 },
   { label: "thatblog.example", value: 377 },
-  { label: "Bing", value: 241 },
+  { label: "Newsletter", value: 241 },
   ...Array.from({ length: 41 }, (_, i) => ({ label: `site-${i + 1}.example`, value: 6 + (i % 7) })),
 ];
 const total = sources.reduce((sum, row) => sum + row.value, 0);
@@ -23,7 +23,7 @@ const base = { title: "Top sources", labelHeading: "Source", valueHeading: "Visi
 
 export const Long: Story = { args: { ...base, rows: sources, total, seeAll: { href: "#all", label: "See all sources" } } };
 export const Short: Story = {
-  args: { ...base, rows: [{ label: "Google", value: 3 }, { label: "Direct", value: 1 }], total: 4 },
+  args: { ...base, rows: [{ label: "Search", value: 3 }, { label: "Direct", value: 1 }], total: 4 },
 };
 export const WithLinks: Story = {
   args: { ...base, rows: sources.slice(0, 5).map((row) => ({ ...row, href: "#" + row.label })), total },

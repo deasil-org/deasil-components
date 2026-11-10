@@ -421,7 +421,7 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       labelHeading="Source"
       valueHeading="Visitors"
       total={100}
-      rows={[{ label: "Google", value: 60 }, { label: "Direct", value: 30 }]}
+      rows={[{ label: "Search", value: 60 }, { label: "Direct", value: 30 }]}
     />
   ),
   ReportTable: () => (

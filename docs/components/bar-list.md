@@ -12,7 +12,7 @@ import { BarList } from "deasil-components/charts";
   valueHeading="Visitors"
   total={4647}
   rows={[
-    { label: "Google", value: 2104 },
+    { label: "Search", value: 2104 },
     { label: "Direct", value: 1311, href: "/direct" },
   ]}
 />
