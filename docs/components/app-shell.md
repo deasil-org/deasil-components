@@ -26,13 +26,13 @@ import { AppShell, PageHeader } from "deasil-components/views";
 ```
 .dc-shell
   a.dc-shell-skip                    first focusable element; targets the main landmark
-  .dc-shell-sidebar                  wide: sticky beside the content
-    .dc-shell-logo
+  .dc-shell-sidebar                  wide: sticky beside the content; hidden when narrow
+    header.dc-shell-logo
     nav.dc-shell-nav                 aria-label from navLabel
       ul.dc-shell-list > li > a.dc-shell-link   aria-current="page" on the current one
         ul.dc-shell-list[data-nested]           children
     .dc-shell-footer                 sidebarFooter
-  header.dc-shell-topbar             narrow: replaces the sidebar
+  header.dc-shell-topbar             narrow: shown instead of the sidebar
     .dc-shell-logo
     button.dc-shell-menu             opens the Drawer (placement start)
   .dc-shell-body
@@ -64,13 +64,22 @@ fixed in CSS because variables cannot be used in media queries.
 
 Choosing a link in the drawer closes it. Sticky layers sit at `z-index: 10`, far below the overlay
 layer. Under `(pointer: coarse)` links and the menu button are at least `--dc-touch-target`. In
-forced-colours mode the current item uses `Highlight` and `HighlightText` instead of a background.
+forced-colours mode the current item uses `Highlight` and `HighlightText` instead of a background, and a hovered link has a `CanvasText` outline.
 
-## Server rendering
+## Server rendering and landmarks
 
-On the server and while hydrating the screen counts as wide, so the sidebar is what is rendered; the
-phone bar and drawer replace it once mounted. Until then, CSS at 600px and narrower stacks the sidebar
-above the content rather than beside it.
+Both layouts are always rendered and CSS shows one: at 600px and narrower the sidebar is
+`display: none` and the phone bar is shown, above it the reverse. A server-rendered phone therefore
+shows the bar, not a stacked sidebar, before any script runs. A hidden layout is out of the
+accessibility tree, so only one navigation and one banner exist at a time. The drawer's content is
+drawn only while it is open. `useIsNarrow` only closes the drawer when the screen goes wide, so it
+never reopens by itself.
+
+`logo` is rendered twice, once in each layout, with one copy always hidden, so it must not carry an
+`id`. The logo area is a `<header>` (a banner landmark) in both layouts. `navLabel` is required
+because the navigation's name is product wording, which the library cannot supply. The `header` slot
+is a plain `div`, so a caller may pass a `<header>` of their own without creating a second banner by
+accident. On a phone the `header` sticks just below the bar, using `--dc-shell-topbar-size`.
 
 ## Departures
 

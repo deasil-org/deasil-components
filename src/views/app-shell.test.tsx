@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BarChart3, Settings } from "lucide-react";
 import { I18nProvider } from "react-aria-components";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoAxeViolations } from "../../test/axe.ts";
 import { AppShell, type AppShellNavItem } from "./app-shell.tsx";
@@ -73,8 +74,7 @@ describe("AppShell, wide", () => {
     expect(main).toHaveTextContent("Banner slot");
     expect(screen.getByText("Header slot")).toBeInTheDocument();
     expect(screen.getByText("Footer slot")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Acme" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Menu" })).toBeNull();
+    expect(screen.getAllByRole("link", { name: "Acme" })).toHaveLength(2);
   });
 
   it("has one navigation landmark, named by the caller", () => {
@@ -132,12 +132,11 @@ describe("AppShell, wide", () => {
 });
 
 describe("AppShell, narrow", () => {
-  it("replaces the sidebar with a menu button that opens the navigation in a drawer from the start", async () => {
+  it("has a menu button that opens the navigation in a drawer from the start", async () => {
     mockMedia(true);
     const user = userEvent.setup();
     render(shell());
-    expect(screen.queryByRole("navigation")).toBeNull();
-    expect(screen.getByText("Acme")).toBeInTheDocument();
+    expect(screen.getAllByText("Acme")).toHaveLength(2);
     await user.click(screen.getByRole("button", { name: "Menu" }));
     const dialog = screen.getByRole("dialog", { name: "Menu" });
     expect(dialog.closest(".dc-drawer")).toHaveAttribute("data-placement", "start");
@@ -191,7 +190,69 @@ describe("AppShell, narrow", () => {
   });
 });
 
+describe("AppShell, drawing both layouts and letting CSS choose", () => {
+  it("serves the phone bar and the sidebar together, so the first paint needs no script", () => {
+    const html = renderToString(shell());
+    expect(html).toContain("dc-shell-topbar");
+    expect(html).toContain("dc-shell-sidebar");
+    expect(html).toContain("dc-shell-menu");
+    // The drawer's navigation is not drawn until it opens: one navigation in the page.
+    expect(html.match(/<nav /g)).toHaveLength(1);
+  });
+
+  it("hides the sidebar at 600px and narrower, and the phone bar above it", () => {
+    expect(media("(max-width: 600px)")).toMatch(/\.dc-shell-sidebar\s*\{[^}]*display:\s*none/);
+    expect(media("(max-width: 600px)")).toMatch(/\.dc-shell-topbar\s*\{[^}]*display:\s*flex/);
+    expect(rule(".dc-shell-topbar")).toMatch(/display:\s*none/);
+  });
+
+  it("does not reopen the drawer when the screen goes wide and narrow again", async () => {
+    let narrow = true;
+    const listeners: (() => void)[] = [];
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn((query: string) => ({
+        get matches() {
+          return narrow;
+        },
+        media: query,
+        addEventListener: (_: string, fn: () => void) => listeners.push(fn),
+        removeEventListener: vi.fn(),
+      })),
+    );
+    const user = userEvent.setup();
+    render(shell());
+    await user.click(screen.getByRole("button", { name: "Menu" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    narrow = false;
+    act(() => listeners.forEach((fn) => fn()));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    narrow = true;
+    act(() => listeners.forEach((fn) => fn()));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("draws the header slot beside the phone bar", () => {
+    mockMedia(true);
+    render(shell());
+    expect(screen.getByText("Header slot")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Menu" })).toBeInTheDocument();
+  });
+});
+
 describe("AppShell's CSS", () => {
+  it("keeps the header slot below the phone bar when both stick", () => {
+    expect(rule(".dc-shell")).toMatch(/--dc-shell-topbar-size:/);
+    expect(rule(".dc-shell-topbar")).toMatch(/block-size:\s*var\(--dc-shell-topbar-size\)/);
+    expect(media("(max-width: 600px)")).toMatch(/\.dc-shell-header\s*\{[^}]*inset-block-start:\s*var\(--dc-shell-topbar-size\)/);
+  });
+
+  it("gives a hovered link a cue in forced colours, and no redundant border colours", () => {
+    const forced = media("(forced-colors: active)");
+    expect(forced).toMatch(/\[data-hovered\][^{]*\{[^}]*(outline|border)[^}]*(CanvasText|Highlight)/);
+    expect(forced).not.toMatch(/border-color/);
+  });
+
   it("sticks the sidebar and header far below the overlay layer", () => {
     for (const selector of [".dc-shell-sidebar", ".dc-shell-header"]) {
       const body = rule(selector);
@@ -202,7 +263,7 @@ describe("AppShell's CSS", () => {
     expect(CSS).not.toMatch(/z-index:\s*\d{4,}/);
   });
 
-  it("is one column at 600px and narrower, which is all the page has before the drawer mounts", () => {
+  it("is one column at 600px and narrower", () => {
     expect(media("(max-width: 600px)")).toMatch(/\.dc-shell\s*\{[^}]*display:\s*block/);
   });
 

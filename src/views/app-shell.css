@@ -5,6 +5,8 @@
  */
 @layer dc.components {
   .dc-shell {
+    /* The phone bar's height, which a sticky header slot sits below. */
+    --dc-shell-topbar-size: calc(var(--dc-touch-target) + 2 * var(--dc-space-2) + var(--dc-border-width));
     display: grid;
     grid-template-columns: var(--dc-layout-sidebar) minmax(0, 1fr);
     min-block-size: 100vh;
@@ -158,10 +160,12 @@
 
   /* The phone bar and its drawer */
   .dc-shell-topbar {
+    display: none;
     position: sticky;
     inset-block-start: 0;
     z-index: 10;
-    display: flex;
+    box-sizing: border-box;
+    block-size: var(--dc-shell-topbar-size);
     align-items: center;
     justify-content: space-between;
     gap: var(--dc-space-3);
@@ -181,23 +185,22 @@
     min-block-size: 100%;
   }
 
-  /*
-   * One column on a phone. Before the page has mounted the sidebar is still
-   * what is drawn, so it stacks above the content instead of beside it.
-   */
+  /* One column on a phone: the bar replaces the sidebar. This is CSS so the server's markup is already right. */
   @media (max-width: 600px) {
     .dc-shell {
       display: block;
     }
 
     .dc-shell-sidebar {
-      position: static;
-      block-size: auto;
-      border-inline-end: 0;
-      border-block-end: var(--dc-border-width) solid var(--dc-color-border);
+      display: none;
+    }
+
+    .dc-shell-topbar {
+      display: flex;
     }
 
     .dc-shell-header {
+      inset-block-start: var(--dc-shell-topbar-size);
       padding-inline: var(--dc-space-4);
     }
 
@@ -229,9 +232,9 @@
       color: HighlightText;
     }
 
-    .dc-shell-sidebar,
-    .dc-shell-topbar {
-      border-color: CanvasText;
+    .dc-shell-link[data-hovered]:not([aria-current="page"]) {
+      outline: var(--dc-border-width) solid CanvasText;
+      outline-offset: calc(var(--dc-border-width) * -1);
     }
   }
 }
