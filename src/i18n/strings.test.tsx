@@ -14,6 +14,7 @@ const SAME_AS_ENGLISH: Record<Foreign, Partial<Record<StringKey, string>>> = {
   fr: {
     menu: "Menu is the French word too",
     date: "Date is the French word too",
+    actions: "Actions is the French word too",
     confirmation: "Confirmation is the French word too",
   },
   es: { tooltipRows: "Only placeholders and a colon, written the same" },

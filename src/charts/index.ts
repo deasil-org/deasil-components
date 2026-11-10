@@ -1,6 +1,8 @@
 export { ChartFrame, type ChartFrameProps, type FrameStatus } from "./chart-frame.tsx";
+export { BarList, type BarListProps, type BarRow } from "./bar-list.tsx";
 export { LineChart, trendSummary, type LineChartProps, type TrendSummaryOptions } from "./line-chart.tsx";
 export { MultiLineChart, type MultiLine, type MultiLineChartProps, type MultiSeries } from "./multi-line-chart.tsx";
+export { ReportTable, type ExtraColumn, type ReportRow, type ReportTableProps } from "./report-table.tsx";
 export { Sparkline, type SparklineProps } from "./sparkline.tsx";
 export { StatTile, type StatTileProps } from "./stat-tile.tsx";
 export {

@@ -418,6 +418,26 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       <svg viewBox="0 0 10 10" aria-hidden="true" />
     </charts.ChartFrame>
   ),
+  BarList: () => (
+    <charts.BarList
+      title="Sources"
+      labelHeading="Source"
+      valueHeading="Visitors"
+      total={100}
+      rows={[{ label: "Google", value: 60 }, { label: "Direct", value: 30 }]}
+    />
+  ),
+  ReportTable: () => (
+    <charts.ReportTable
+      caption="Countries"
+      nameHeading="Country"
+      valueHeading="Visitors"
+      denominator={100}
+      previousTitle="previous 30 days"
+      narrowLayout="cards"
+      rows={[{ value: "ca", label: "Canada", count: 60, previous: 40 }]}
+    />
+  ),
   LineChart: () => (
     <charts.LineChart
       title="Visitors"
