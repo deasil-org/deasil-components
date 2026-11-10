@@ -370,6 +370,21 @@ describe("Drawer", () => {
     expect(panel()).toHaveAttribute("data-placement", "bottom");
   });
 
+  it.each(["start", "end"] as const)("uses narrowPlacement %s on a phone", async (narrowPlacement) => {
+    mockMedia(true);
+    const user = userEvent.setup();
+    render(drawer({ placement: "end", narrowPlacement }));
+    await user.click(open());
+    expect(panel()).toHaveAttribute("data-placement", narrowPlacement);
+  });
+
+  it("ignores narrowPlacement on a wide screen", async () => {
+    const user = userEvent.setup();
+    render(drawer({ placement: "end", narrowPlacement: "start" }));
+    await user.click(open());
+    expect(panel()).toHaveAttribute("data-placement", "end");
+  });
+
   it("has a close button, closes on Escape and returns focus", async () => {
     const user = userEvent.setup();
     render(drawer());

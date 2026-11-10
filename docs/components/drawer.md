@@ -29,14 +29,17 @@ import { Drawer } from "deasil-components";
 | `title` | `string` | | Required. |
 | `hideTitle` | `boolean` | `false` | |
 | `placement` | `"start" \| "end" \| "bottom"` | `"end"` | |
+| `narrowPlacement` | `"start" \| "end" \| "bottom"` | `"bottom"` | The placement at 600px and narrower. |
 | `trigger`, `isOpen`, `defaultOpen`, `onOpenChange`, `isDismissable` | | | As for `Modal`. |
 | `children` | node or `({ close }) => node` | | Required. |
 
 ## Variants
 
 `placement` is exposed as `data-placement`. `start` and `end` are logical sides, so they flip in
-right-to-left languages, and the slide-in is mirrored with `:dir(rtl)`. Below 600px the drawer renders
-as `bottom` whatever the placement, rounded at the top like a sheet and at most 85dvh tall.
+right-to-left languages, and the slide-in is mirrored with `:dir(rtl)`. Below 600px the drawer takes
+`narrowPlacement`, which is `bottom` unless set; a navigation drawer keeps sliding in from the side with
+`narrowPlacement="start"`. As `bottom` it is
+rounded at the top like a sheet and at most 85dvh tall.
 
 It slides in with `--dc-motion-normal`; under `prefers-reduced-motion: reduce` it does not move. The
 panel scrolls inside itself with `overscroll-behavior: contain` and pads for the safe areas. In

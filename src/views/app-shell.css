@@ -1,0 +1,237 @@
+/*
+ * Narrow is 600px and narrower; CSS variables cannot be used in media
+ * queries, so the width is fixed here. Sticky layers sit at 10, far below the
+ * overlay layer (100000).
+ */
+@layer dc.components {
+  .dc-shell {
+    display: grid;
+    grid-template-columns: var(--dc-layout-sidebar) minmax(0, 1fr);
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    background: var(--dc-color-surface);
+    color: var(--dc-color-text);
+    font-family: var(--dc-font-body);
+  }
+
+  .dc-shell-skip {
+    position: absolute;
+    inset-inline-start: -9999px;
+    inset-block-start: var(--dc-space-3);
+    padding: var(--dc-space-2) var(--dc-space-4);
+    background: var(--dc-color-surface-raised);
+    color: var(--dc-color-text);
+    border: var(--dc-border-width) solid var(--dc-color-border-strong);
+    border-radius: var(--dc-radius-control);
+    font-size: var(--dc-text-sm);
+    font-weight: var(--dc-font-weight-medium);
+  }
+
+  .dc-shell-skip:focus {
+    inset-inline-start: var(--dc-space-3);
+    z-index: 20;
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  /* The sidebar */
+  .dc-shell-sidebar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--dc-space-4);
+    block-size: 100vh;
+    block-size: 100dvh;
+    overflow-y: auto;
+    padding: var(--dc-space-4);
+    background: var(--dc-color-surface-sidebar);
+    border-inline-end: var(--dc-border-width) solid var(--dc-color-border);
+  }
+
+  .dc-shell-logo {
+    min-inline-size: 0;
+    padding-inline: var(--dc-space-1);
+  }
+
+  .dc-shell-nav {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .dc-shell-footer {
+    display: grid;
+    gap: var(--dc-space-2);
+    min-inline-size: 0;
+    padding-block-start: var(--dc-space-3);
+    border-block-start: var(--dc-border-width) solid var(--dc-color-border);
+  }
+
+  .dc-shell-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dc-shell-list[data-nested] {
+    margin-block-start: 2px;
+    padding-inline-start: var(--dc-space-4);
+  }
+
+  .dc-shell-link {
+    display: flex;
+    align-items: center;
+    gap: var(--dc-space-3);
+    box-sizing: border-box;
+    min-block-size: var(--dc-control-height-md);
+    padding: var(--dc-space-1) var(--dc-space-3);
+    border-radius: var(--dc-radius-control);
+    color: var(--dc-color-text);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-weight: var(--dc-font-weight-medium);
+    text-decoration: none;
+    outline: none;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-shell-link .dc-icon {
+    flex: none;
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-shell-link-label {
+    min-inline-size: 0;
+  }
+
+  .dc-shell-link[data-hovered],
+  .dc-shell-link[aria-current="page"] {
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+  }
+
+  .dc-shell-link[data-hovered] .dc-icon,
+  .dc-shell-link[aria-current="page"] .dc-icon {
+    color: inherit;
+  }
+
+  .dc-shell-link[aria-current="page"] {
+    font-weight: var(--dc-font-weight-semibold);
+  }
+
+  .dc-shell-link[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: calc(var(--dc-focus-ring-width) * -1);
+  }
+
+  /* The content */
+  .dc-shell-body {
+    min-inline-size: 0;
+  }
+
+  .dc-shell-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    padding: var(--dc-space-3) var(--dc-space-6);
+    background: var(--dc-color-surface);
+    border-block-end: var(--dc-border-width) solid var(--dc-color-border);
+  }
+
+  .dc-shell-main {
+    box-sizing: border-box;
+    max-inline-size: var(--dc-layout-page);
+    padding: var(--dc-space-6) var(--dc-space-6) var(--dc-space-8);
+    outline: none;
+  }
+
+  .dc-shell-banner {
+    display: grid;
+    gap: var(--dc-space-3);
+    margin-block-end: var(--dc-space-5);
+  }
+
+  /* The phone bar and its drawer */
+  .dc-shell-topbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dc-space-3);
+    padding: var(--dc-space-2) var(--dc-space-4);
+    background: var(--dc-color-surface-sidebar);
+    border-block-end: var(--dc-border-width) solid var(--dc-color-border);
+  }
+
+  .dc-shell-menu {
+    flex: none;
+  }
+
+  .dc-shell-drawer-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dc-space-4);
+    min-block-size: 100%;
+  }
+
+  /*
+   * One column on a phone. Before the page has mounted the sidebar is still
+   * what is drawn, so it stacks above the content instead of beside it.
+   */
+  @media (max-width: 600px) {
+    .dc-shell {
+      display: block;
+    }
+
+    .dc-shell-sidebar {
+      position: static;
+      block-size: auto;
+      border-inline-end: 0;
+      border-block-end: var(--dc-border-width) solid var(--dc-color-border);
+    }
+
+    .dc-shell-header {
+      padding-inline: var(--dc-space-4);
+    }
+
+    .dc-shell-main {
+      padding: var(--dc-space-5) var(--dc-space-4) var(--dc-space-7);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .dc-shell-link {
+      min-block-size: var(--dc-touch-target);
+    }
+
+    .dc-shell-menu {
+      min-inline-size: var(--dc-touch-target);
+      min-block-size: var(--dc-touch-target);
+    }
+  }
+
+  /* A background is dropped, so the current page takes the selection colours. */
+  @media (forced-colors: active) {
+    .dc-shell-link[aria-current="page"] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .dc-shell-link[aria-current="page"] .dc-icon {
+      color: HighlightText;
+    }
+
+    .dc-shell-sidebar,
+    .dc-shell-topbar {
+      border-color: CanvasText;
+    }
+  }
+}

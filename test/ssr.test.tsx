@@ -470,6 +470,30 @@ export const FIXTURES: Record<string, () => ReactElement> = {
     />
   ),
   Choropleth: () => <charts.Choropleth title="Sales by region" geography={squares()} values={{ AA: 100, BB: 10, XX: 3 }} href={(id) => `#${id}`} />,
+  AppShell: () => (
+    <views.AppShell
+      logo={<a href="/">Acme</a>}
+      navLabel="Main"
+      nav={[
+        { id: "overview", label: "Overview", href: "/overview", icon: Search, current: true },
+        { id: "settings", label: "Settings", href: "/settings", children: [{ id: "members", label: "Members", href: "/settings/members" }] },
+      ]}
+      header={<p>Header</p>}
+      sidebarFooter={<p>Footer</p>}
+      banner={<p>Notice</p>}
+    >
+      <views.PageHeader title="Overview" eyebrow="Reports" description="This week" actions={<main.Button>Export</main.Button>} />
+    </views.AppShell>
+  ),
+  PageHeader: () => (
+    <views.PageHeader
+      title="Reports"
+      eyebrow="Overview"
+      description="Everything this week"
+      breadcrumbs={<main.Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Reports" }]} />}
+      actions={<main.Button>Export</main.Button>}
+    />
+  ),
   Sankey: () => (
     <charts.Sankey
       title="Paths"
