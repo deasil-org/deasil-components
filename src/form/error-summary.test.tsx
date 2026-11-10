@@ -1,13 +1,13 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { describe, expect, it } from "vitest";
 import { Button } from "../button/index.ts";
 import { Checkbox, Radio, RadioGroup, Switch } from "../check/index.ts";
 import { TextField } from "../text-field/index.ts";
 import { Form } from "./form.tsx";
 import { FormMessage } from "./form-message.tsx";
-import { useErrorSummary } from "./use-error-summary.ts";
+import { useErrorSummary, type FormFieldError } from "./use-error-summary.ts";
 
 const patient = { timeout: 5000 };
 
@@ -80,6 +80,50 @@ describe("useErrorSummary", () => {
     await user.click(screen.getByRole("radio", { name: "Team" }));
     await user.click(screen.getByRole("button", { name: "Send" }));
     await waitFor(() => expect(screen.queryByRole("alert")).toBeNull(), patient);
+  });
+});
+
+// A submit that passes the browser's checks and comes back from the server with errors.
+function ServerExample() {
+  const form = useRef<HTMLFormElement>(null);
+  const { errors } = useErrorSummary(form);
+  const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
+  return (
+    <Form
+      ref={form}
+      validationErrors={validationErrors}
+      onSubmit={(event) => {
+        event.preventDefault();
+        // The answer arrives after the submit has finished.
+        setTimeout(() => setValidationErrors({ name: "That name is taken", email: "Not an address we can reach" }), 20);
+      }}
+    >
+      {errors.length > 0 ? <FormMessage tone="danger" title="Fix these" errors={errors} /> : null}
+      <TextField label="Name" name="name" />
+      <TextField label="Email" name="email" />
+      <Button type="submit">Send</Button>
+    </Form>
+  );
+}
+
+describe("useErrorSummary and the server's errors", () => {
+  it("lists validationErrors that arrive after a submit, and follows them as they are fixed", async () => {
+    const user = userEvent.setup();
+    render(<ServerExample />);
+    expect(screen.queryByRole("alert")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    const links = await within(await alert()).findAllByRole("link");
+    expect(links.map((link) => link.textContent)).toEqual(["That name is taken", "Not an address we can reach"]);
+    await user.click(links[0]!);
+    expect(screen.getByLabelText("Name")).toHaveFocus();
+    await user.keyboard("x");
+    await user.tab();
+    await waitFor(() => expect(within(screen.getByRole("alert")).getAllByRole("link")).toHaveLength(1), patient);
+  });
+
+  it("names its entries FormFieldError", () => {
+    const entry: FormFieldError = { fieldId: "a", message: "b" };
+    expect(entry.fieldId).toBe("a");
   });
 });
 

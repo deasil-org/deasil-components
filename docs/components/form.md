@@ -76,7 +76,7 @@ where focus goes to its trigger. A `FormMessage` at the top can list every error
 message a field shows, with the id of its control, so the message links to it. Pass it the ref of the `Form`.
 The list is empty until a submit fails, so nothing is listed while someone is typing. After that it follows
 the form: a field's entry goes when the field stops reporting its error (React Aria clears it when the
-person leaves the field or submits), and a submit that goes through empties it. It reads each error through
+person leaves the field or submits), and a submit that goes through empties it. It then lists what the form shows next: a server's `validationErrors` arrive after the submit, and the list reads again when they render, so they are listed too, and follow the form as they are fixed. Each entry is a `FormFieldError`, `{ fieldId, message }`. It reads each error through
 the `data-dc-field-error` attribute that every field renders on its error, and finds the control through
 `aria-describedby`. Checkbox, Radio and Switch put an id on their input (yours if you pass `id`, otherwise a
 generated one) so they can be linked too; a CheckboxGroup or RadioGroup links to the group, and the link

@@ -20,9 +20,11 @@ function controlOf(form: HTMLElement, errorId: string): Element | undefined {
  * The errors of a form for a `FormMessage`, once a submit has failed. Each is
  * the message a field shows, with the id of its control, so the message can
  * link to it. The list follows the form after that: fixing a field removes
- * its entry, and a submit that goes through empties it. Before a submit fails
- * it is empty, so nothing is listed while someone is still typing. Pass the
- * ref of the `Form`.
+ * its entry. A submit that passes the browser's checks empties it, and then
+ * lists the errors the form shows once they arrive: a server's
+ * `validationErrors` come back after the submit, and the list reads again
+ * when they render. Before any submit it is empty, so nothing is listed while
+ * someone is still typing. Pass the ref of the `Form`.
  */
 export function useErrorSummary(form: RefObject<HTMLFormElement | null>) {
   const [errors, setErrors] = useState<FormFieldError[]>([]);
@@ -49,9 +51,12 @@ export function useErrorSummary(form: RefObject<HTMLFormElement | null>) {
       scheduled = true;
       setTimeout(read, 0);
     };
-    // `submit` only fires once the browser's checks pass.
+    // `submit` only fires once the browser's checks pass. The browser's own
+    // errors are gone, so the list restarts empty; what the form shows next,
+    // a server's validationErrors, is read as it renders, because a submit has
+    // now been made.
     const onSubmit = () => {
-      attempted = false;
+      attempted = true;
       setErrors((was) => (was.length === 0 ? was : []));
     };
     const observer = new MutationObserver(read);
