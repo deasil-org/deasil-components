@@ -1,0 +1,35 @@
+@layer dc.components {
+  .dc-questions {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--dc-space-5);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font-family: var(--dc-font-body);
+    color: var(--dc-color-text);
+  }
+
+  .dc-questions-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dc-space-2);
+    min-inline-size: 0;
+  }
+
+  .dc-questions-title {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-questions-description {
+    margin: 0;
+    max-inline-size: var(--dc-layout-measure);
+    overflow-wrap: anywhere;
+  }
+
+  /* An answer is the caller's text, so it breaks where it must rather than push the page sideways. */
+  .dc-questions .dc-disclosure-content {
+    overflow-wrap: anywhere;
+  }
+}

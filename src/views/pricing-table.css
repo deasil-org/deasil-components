@@ -1,0 +1,146 @@
+/*
+ * Narrow is 600px and narrower; CSS variables cannot be used in media
+ * queries, so the width is fixed here.
+ */
+@layer dc.components {
+  .dc-pricing {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--dc-space-4);
+    align-items: stretch;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--dc-font-body);
+    color: var(--dc-color-text);
+  }
+
+  .dc-plan {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dc-space-3);
+    min-inline-size: 0;
+    padding: var(--dc-space-5);
+    border: var(--dc-border-width) solid var(--dc-color-border);
+    border-radius: var(--dc-radius-panel);
+    background: var(--dc-color-surface-raised);
+    box-shadow: var(--dc-shadow-raised);
+  }
+
+  /* A heavier border, and a label in words; the border width is the same on both sides of the swap so nothing shifts. */
+  .dc-plan[data-highlighted="true"] {
+    border-color: var(--dc-color-accent);
+    border-width: var(--dc-focus-ring-width);
+    padding: calc(var(--dc-space-5) - var(--dc-focus-ring-width) + var(--dc-border-width));
+  }
+
+  .dc-plan-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dc-space-2) var(--dc-space-3);
+    min-inline-size: 0;
+  }
+
+  .dc-plan-name {
+    margin: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-plan-flag {
+    padding: var(--dc-space-1) var(--dc-space-2);
+    border-radius: var(--dc-radius-pill);
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+    font-size: var(--dc-text-xs);
+    line-height: var(--dc-text-xs-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+  }
+
+  .dc-plan-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--dc-space-1) var(--dc-space-2);
+    margin: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-plan-amount {
+    min-inline-size: 0;
+    font-size: var(--dc-text-3xl);
+    line-height: var(--dc-text-3xl-line-height);
+    font-weight: var(--dc-font-weight-bold);
+    overflow-wrap: anywhere;
+  }
+
+  .dc-plan-period {
+    min-inline-size: 0;
+    color: var(--dc-color-text-muted);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  .dc-plan-description {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-plan-features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dc-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dc-plan-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--dc-space-2);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-plan-check {
+    flex: none;
+    margin-block-start: var(--dc-space-1);
+    color: var(--dc-color-success);
+  }
+
+  .dc-plan-action {
+    margin-block-start: auto;
+    padding-block-start: var(--dc-space-2);
+    min-inline-size: 0;
+  }
+
+  /* One column on a phone: the plans stack as cards. */
+  @media (max-width: 600px) {
+    .dc-pricing {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Cards and the label are drawn with a border, which takes the system colour; shadows and tints drop away. */
+  @media (forced-colors: active) {
+    .dc-plan {
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+
+    .dc-plan[data-highlighted="true"] {
+      border-color: Highlight;
+    }
+
+    .dc-plan-flag {
+      border: var(--dc-border-width) solid ButtonText;
+    }
+  }
+}

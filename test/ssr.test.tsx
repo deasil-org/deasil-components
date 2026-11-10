@@ -492,6 +492,41 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       </form>
     </views.AuthLayout>
   ),
+  Hero: () => (
+    <views.Hero
+      eyebrow="New"
+      title="Reports your team reads"
+      description="One place for the numbers."
+      actions={<main.LinkButton href="/start">Get started</main.LinkButton>}
+      media={<img src="data:," alt="A dashboard" />}
+    />
+  ),
+  FeatureGrid: () => (
+    <views.FeatureGrid
+      items={[
+        { icon: Search, title: "Search", description: "Find anything.", href: "/search" },
+        { title: "Reports", description: "Sent each week." },
+      ]}
+    />
+  ),
+  PricingTable: () => (
+    <views.PricingTable
+      plans={[
+        { id: "a", name: "Starter", price: "$0", period: "per month", features: ["One project"], action: <a href="/a">Start</a> },
+        { id: "b", name: "Team", price: "$29", description: "For groups.", features: ["Ten projects", "Shared access"], action: <a href="/b">Choose</a>, highlighted: true },
+      ]}
+    />
+  ),
+  Questions: () => (
+    <views.Questions
+      title="Questions"
+      description="Short answers."
+      items={[
+        { id: "a", question: "What does it do?", answer: <p>It counts events.</p> },
+        { id: "b", question: "What does it cost?", answer: "Nothing yet." },
+      ]}
+    />
+  ),
   ErrorPage: () => (
     <views.ErrorPage status={404} title="Page not found" message="It may have moved." action={<a href="/">Back</a>} />
   ),

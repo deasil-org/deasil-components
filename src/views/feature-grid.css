@@ -1,0 +1,95 @@
+/*
+ * Narrow is 600px and narrower, wide is 960px and wider; CSS variables cannot
+ * be used in media queries, so the widths are fixed here.
+ */
+@layer dc.components {
+  .dc-feature-grid {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dc-space-4);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--dc-font-body);
+    color: var(--dc-color-text);
+  }
+
+  .dc-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--dc-space-2);
+    min-inline-size: 0;
+    padding: var(--dc-space-5);
+    border: var(--dc-border-width) solid var(--dc-color-border);
+    border-radius: var(--dc-radius-panel);
+    background: var(--dc-color-surface-raised);
+    box-shadow: var(--dc-shadow-raised);
+  }
+
+  .dc-feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--dc-control-height-md);
+    block-size: var(--dc-control-height-md);
+    margin-block-end: var(--dc-space-2);
+    border-radius: var(--dc-radius-control);
+    background: var(--dc-color-accent-soft);
+    color: var(--dc-color-on-accent-soft);
+  }
+
+  .dc-feature-title {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-feature-description {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 601px) {
+    .dc-feature-grid[data-columns="2"],
+    .dc-feature-grid[data-columns="3"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .dc-feature-grid[data-columns="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dc-feature-grid,
+    .dc-feature-grid[data-columns] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .dc-feature-title .dc-link {
+      display: inline-flex;
+      align-items: center;
+      box-sizing: border-box;
+      min-block-size: var(--dc-touch-target);
+    }
+  }
+
+  /* The card is drawn with a border, which takes the system colour; the shadow and the icon's tint drop away. */
+  @media (forced-colors: active) {
+    .dc-feature {
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+
+    .dc-feature-icon {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+  }
+}
