@@ -36,7 +36,7 @@ const same = (a: Settings, b: Settings) =>
  * differs from what was saved, Cancel puts the saved values back, and a
  * confirmation is announced when a save goes through.
  */
-export function SettingsEdit({ delay = 600 }: ScenarioProps) {
+export function SettingsEdit({ delay = 600, onSave }: ScenarioProps & { onSave?: (values: Settings) => void }) {
   const form = useRef<HTMLFormElement>(null);
   const [saved, setSaved] = useState(START);
   const [draft, setDraft] = useState(START);
@@ -57,6 +57,7 @@ export function SettingsEdit({ delay = 600 }: ScenarioProps) {
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    onSave?.(draft);
     await run();
     setSaved(draft);
     setConfirmed(true);

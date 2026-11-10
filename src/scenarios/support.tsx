@@ -1,5 +1,5 @@
 import { Eye, EyeOff } from "lucide-react";
-import { useEffect, useState, type RefObject } from "react";
+import { useState } from "react";
 import { Button } from "../button/index.ts";
 import { useStrings } from "../i18n/index.ts";
 import { Icon } from "../icons/index.ts";
@@ -31,46 +31,6 @@ export function useSubmission(delay: number) {
 export interface Summary {
   title: string;
   tone: "danger" | "success";
-}
-
-/**
- * Collects the errors of a failed submit for a FormMessage at the top of the
- * form. The browser reports each invalid control and React Aria shows its
- * message, so this reads the messages back from the page: each error is the
- * text the field shows, linked to the field by its id.
- */
-export function useErrorSummary(form: RefObject<HTMLFormElement | null>) {
-  const [errors, setErrors] = useState<{ fieldId: string; message: string }[]>([]);
-  useEffect(() => {
-    const element = form.current;
-    if (!element) return;
-    let scheduled = false;
-    const gather = () => {
-      scheduled = false;
-      const found: { fieldId: string; message: string }[] = [];
-      let count = 0;
-      for (const control of element.querySelectorAll<HTMLElement>("input:invalid, textarea:invalid")) {
-        // A checkbox has no id of its own, and the summary links by id.
-        if (!control.id) control.id = `${element.id || "form"}-error-${(count += 1)}`;
-        const message = (control.getAttribute("aria-describedby") ?? "")
-          .split(" ")
-          .map((id) => document.getElementById(id))
-          .find((target) => target?.classList.contains("dc-field-error"))?.textContent;
-        if (control.id && message) found.push({ fieldId: control.id, message });
-      }
-      setErrors(found);
-    };
-    // `invalid` does not bubble, so listen on the way down. Every control
-    // reports in one go; one read after they have all rendered covers them.
-    const onInvalid = () => {
-      if (scheduled) return;
-      scheduled = true;
-      setTimeout(gather, 0);
-    };
-    element.addEventListener("invalid", onInvalid, true);
-    return () => element.removeEventListener("invalid", onInvalid, true);
-  }, [form]);
-  return { errors, clear: () => setErrors([]) };
 }
 
 /**

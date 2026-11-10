@@ -75,9 +75,20 @@ export function useValidated<Blur, Key extends { key: string; continuePropagatio
       onKeyDown: (event: Key) => {
         if (event.key === "Enter") setValidated(true);
         // React Aria stops a key press at the field once a handler is attached, so Escape would
-        // never reach a dialog around it. Pass it on unless the caller handles keys itself.
-        if (props.onKeyDown) props.onKeyDown(event);
-        else event.continuePropagation?.();
+        // never reach a dialog around it. Pass it on after the caller's own handler, unless that
+        // handler stops it: it sees a copy whose stopPropagation only records the request.
+        if (!event.continuePropagation) {
+          props.onKeyDown?.(event);
+          return;
+        }
+        let stopped = false;
+        props.onKeyDown?.({
+          ...event,
+          stopPropagation: () => {
+            stopped = true;
+          },
+        });
+        if (!stopped) event.continuePropagation();
       },
     },
   };

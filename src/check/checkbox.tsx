@@ -1,6 +1,6 @@
 import { Check, Minus } from "lucide-react";
 import { useFormLock } from "../shared/form-pending.ts";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import {
   CheckboxButton,
   CheckboxField,
@@ -35,9 +35,12 @@ export interface CheckboxProps extends Omit<AriaCheckboxProps, "children" | "cla
  */
 export function Checkbox({ children, description, errorMessage, ...props }: CheckboxProps) {
   const locked = useFormLock();
+  // A stable id on the input, so an error summary can link to it.
+  const generated = useId();
   return (
     <CheckboxField
       {...(props as CheckboxFieldProps)}
+      id={props.id ?? generated}
       isReadOnly={props.isReadOnly || locked}
       className="dc-check">
       <CheckboxButton className="dc-checkbox">

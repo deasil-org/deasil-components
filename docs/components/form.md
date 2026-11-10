@@ -72,6 +72,25 @@ cannot be read, the browser's message is shown instead.
 field. This includes a required Select, a checkbox group, and the phone layout of the ComboBox,
 where focus goes to its trigger. A `FormMessage` at the top can list every error as a link.
 
+**Summary of errors.** `useErrorSummary(formRef)` returns `{ errors }` for `FormMessage`: each error is the
+message a field shows, with the id of its control, so the message links to it. Pass it the ref of the `Form`.
+The list is empty until a submit fails, so nothing is listed while someone is typing. After that it follows
+the form: a field's entry goes when the field stops reporting its error (React Aria clears it when the
+person leaves the field or submits), and a submit that goes through empties it. It reads each error through
+the `data-dc-field-error` attribute that every field renders on its error, and finds the control through
+`aria-describedby`. Checkbox, Radio and Switch put an id on their input (yours if you pass `id`, otherwise a
+generated one) so they can be linked too; a CheckboxGroup or RadioGroup links to the group, and the link
+focuses its first control.
+
+```tsx
+const form = useRef<HTMLFormElement>(null);
+const { errors } = useErrorSummary(form);
+<Form ref={form}>
+  {errors.length > 0 ? <FormMessage tone="danger" title="Fix these" errors={errors} /> : null}
+  ...
+</Form>
+```
+
 **Pending.** `isPending` sets `aria-busy` on the form and `data-pending`, turns every
 `type="submit"` Button inside it pending, and ignores a submit that arrives while pending, whether
 it came from the button or from Enter in a field. A Button that says `isPending` itself keeps its
@@ -90,7 +109,7 @@ variables cannot be used in media queries.
 
 ## Departures
 
-- Errors are collected by the product, not by `Form`: `FormMessage` takes the list it is given.
+- `Form` does not collect errors itself: `FormMessage` takes the list it is given, and `useErrorSummary` builds it from the form.
 - The default is React Aria's own `"native"` behaviour rather than `"aria"`: with `"aria"`,
   built-in constraints are never checked and custom rules show while typing, which breaks the
   "no error while typing a first value" rule.

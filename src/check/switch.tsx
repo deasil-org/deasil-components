@@ -18,10 +18,12 @@ export interface SwitchProps extends Omit<AriaSwitchProps, "children" | "classNa
 export function Switch({ children, description, ...props }: SwitchProps) {
   const locked = useFormLock();
   const descriptionId = useId();
+  const generated = useId();
   return (
     <div className="dc-check">
       <AriaSwitch
         {...props}
+        id={props.id ?? generated}
         isReadOnly={props.isReadOnly || locked}
         className="dc-switch"
         aria-describedby={description ? descriptionId : undefined}

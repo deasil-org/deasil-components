@@ -44,7 +44,10 @@ export function FieldErrorText({
 }) {
   const defaultMessage = useValidationMessage();
   return (
-    <FieldError className={className ? `dc-field-error ${className}` : "dc-field-error"}>
+    <FieldError
+      data-dc-field-error=""
+      className={className ? `dc-field-error ${className}` : "dc-field-error"}
+    >
       {children ?? defaultMessage}
     </FieldError>
   );

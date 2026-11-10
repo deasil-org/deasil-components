@@ -52,6 +52,10 @@ Every other prop keeps React Aria's name and is passed through: `value`, `defaul
 `onChange`, `isDisabled`, `isReadOnly`, `isRequired`, `isInvalid`, `validate`, `type`, `name`,
 `inputMode`, `autoComplete` and so on.
 
+Key presses reach the surroundings: Escape in a field closes a Dialog, Modal or Drawer around it. A SearchField with
+text clears it on Escape and keeps the key to itself; Escape on an empty one goes on. An `onKeyDown` you pass is called
+first, and the key then goes on unless your handler calls `event.stopPropagation()`.
+
 ## Variants
 
 The field has one look; its states are drawn from the same tokens in every theme.

@@ -100,3 +100,6 @@ Compared with the earlier version:
   is 44px under a coarse pointer, where the earlier version fixed it at 44px always.
 - There is no read-only state: React Aria's `Select` has none. Use `ComboBox` with `isReadOnly`,
   or show the value as text.
+- Because there is no read-only state, a form that locks its fields while pending (`lockWhilePending`) disables the Select instead
+  and moves focus to the submit button, and the disabled, read-only and invalid story shows it disabled in the read-only column.
+  A disabled Select cannot be focused or announced as read-only, so where the value must stay readable by keyboard, use `ComboBox`.

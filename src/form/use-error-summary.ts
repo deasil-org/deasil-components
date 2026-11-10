@@ -1,0 +1,68 @@
+import { useEffect, useState, type RefObject } from "react";
+
+export interface FieldError {
+  /** The id of the field's control, or of its group, for `FormMessage`'s `errors`. */
+  fieldId: string;
+  message: string;
+}
+
+const same = (a: FieldError[], b: FieldError[]) =>
+  a.length === b.length && a.every((error, index) => error.fieldId === b[index]!.fieldId && error.message === b[index]!.message);
+
+/** The control that an error element describes, found through `aria-describedby`. */
+function controlOf(form: HTMLElement, errorId: string): Element | undefined {
+  return [...form.querySelectorAll("[aria-describedby]")].find((element) =>
+    element.getAttribute("aria-describedby")?.split(/\s+/).includes(errorId),
+  );
+}
+
+/**
+ * The errors of a form for a `FormMessage`, once a submit has failed. Each is
+ * the message a field shows, with the id of its control, so the message can
+ * link to it. The list follows the form after that: fixing a field removes
+ * its entry, and a submit that goes through empties it. Before a submit fails
+ * it is empty, so nothing is listed while someone is still typing. Pass the
+ * ref of the `Form`.
+ */
+export function useErrorSummary(form: RefObject<HTMLFormElement | null>) {
+  const [errors, setErrors] = useState<FieldError[]>([]);
+  useEffect(() => {
+    const element = form.current;
+    if (!element) return;
+    let attempted = false;
+    let scheduled = false;
+    const read = () => {
+      scheduled = false;
+      if (!attempted) return;
+      const found: FieldError[] = [];
+      for (const error of element.querySelectorAll<HTMLElement>("[data-dc-field-error]")) {
+        const control = error.id ? controlOf(element, error.id) : undefined;
+        if (control?.id) found.push({ fieldId: control.id, message: error.textContent ?? "" });
+      }
+      setErrors((was) => (same(was, found) ? was : found));
+    };
+    // `invalid` does not bubble, so listen on the way down. Every control
+    // reports in one go; one read after they have all rendered covers them.
+    const onInvalid = () => {
+      attempted = true;
+      if (scheduled) return;
+      scheduled = true;
+      setTimeout(read, 0);
+    };
+    // `submit` only fires once the browser's checks pass.
+    const onSubmit = () => {
+      attempted = false;
+      setErrors((was) => (was.length === 0 ? was : []));
+    };
+    const observer = new MutationObserver(read);
+    observer.observe(element, { childList: true, subtree: true, characterData: true });
+    element.addEventListener("invalid", onInvalid, true);
+    element.addEventListener("submit", onSubmit);
+    return () => {
+      observer.disconnect();
+      element.removeEventListener("invalid", onInvalid, true);
+      element.removeEventListener("submit", onSubmit);
+    };
+  }, [form]);
+  return { errors };
+}

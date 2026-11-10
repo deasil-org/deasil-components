@@ -52,10 +52,12 @@ export interface RadioProps extends Omit<AriaRadioProps, "children" | "className
 /** One choice inside a `RadioGroup`. The chosen one shows a thick ring as well as the accent. */
 export function Radio({ children, description, ...props }: RadioProps) {
   const descriptionId = useId();
+  const generated = useId();
   return (
     <div className="dc-check">
       <AriaRadio
         {...props}
+        id={props.id ?? generated}
         className="dc-radio"
         aria-describedby={description ? descriptionId : undefined}
       >

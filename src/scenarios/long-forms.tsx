@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "../button/index.ts";
 import { Checkbox, CheckboxGroup, Radio, RadioGroup, Switch } from "../check/index.ts";
-import { Fieldset, Form, FormActions, FormMessage } from "../form/index.ts";
+import { Fieldset, Form, FormActions, FormMessage, useErrorSummary } from "../form/index.ts";
 import { useStrings } from "../i18n/index.ts";
 import { ProgressBar } from "../progress/index.ts";
 import { Select } from "../select/index.ts";
 import { TextField } from "../text-field/index.ts";
 import type { ScenarioProps } from "./auth.tsx";
-import { column, useErrorSummary, useSubmission } from "./support.tsx";
+import { column, useSubmission } from "./support.tsx";
 
 const COUNTRIES = [
   { id: "ca", label: "Canada" },
@@ -34,7 +34,6 @@ export function LongForm({ delay = 600 }: ScenarioProps) {
   const over = description.length > DESCRIPTION_LIMIT;
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    summary.clear();
     setSent(false);
     await run();
     setSent(true);

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { I18nProvider } from "react-aria-components";
 import { describe, expect, it, vi } from "vitest";
@@ -8,6 +8,7 @@ import { expectNoAxeViolations } from "../../test/axe.ts";
 import { theme as analyticstrend } from "../../themes/analyticstrend.ts";
 import { theme as joy } from "../../themes/joy.ts";
 import { theme as tailwind } from "../../themes/tailwind.ts";
+import { Form } from "../form/index.ts";
 import { NumberField } from "./number-field.tsx";
 import { SearchField } from "./search-field.tsx";
 import { TextField } from "./text-field.tsx";
@@ -263,6 +264,76 @@ describe("TextField", () => {
     const rule = declarations(FIELD_CSS, ".dc-field-input[data-multiline]");
     expect(rule["field-sizing"]).toBe("content");
     expect(rule["max-block-size"]).toMatch(/^calc\(8 \*/);
+  });
+});
+
+describe("keys in text fields", () => {
+  it("SearchField: Escape clears a filled field without reaching the parent, and the next one does", async () => {
+    const user = userEvent.setup();
+    const seen: string[] = [];
+    render(
+      <div onKeyDown={(event) => seen.push(event.key)}>
+        <SearchField label="Find" />
+      </div>,
+    );
+    const input = screen.getByRole("searchbox", { name: "Find" });
+    await user.type(input, "abc");
+    seen.length = 0;
+    await user.keyboard("{Escape}");
+    expect(input).toHaveValue("");
+    expect(seen).not.toContain("Escape");
+    await user.keyboard("{Escape}");
+    expect(seen).toContain("Escape");
+  });
+
+  it("TextField: Enter on an invalid field shows its message", async () => {
+    const user = userEvent.setup();
+    render(
+      <Form>
+        <TextField label="Email" type="email" />
+        <button type="submit">Send</button>
+      </Form>,
+    );
+    const input = screen.getByRole("textbox", { name: "Email" });
+    await user.type(input, "ab");
+    expect(screen.queryByText("Enter an email address like name@example.com")).toBeNull();
+    await user.keyboard("{Enter}");
+    expect(await screen.findByText("Enter an email address like name@example.com")).toBeInTheDocument();
+  });
+
+  it("TextField: Enter on a valid field marks it valid", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<TextField label="Email" type="email" showValid />);
+    await user.type(screen.getByRole("textbox", { name: "Email" }), "ab@example.com");
+    expect(group(container)).not.toHaveAttribute("data-valid");
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(group(container)).toHaveAttribute("data-valid"));
+  });
+
+  it("a caller's onKeyDown still lets keys reach the surroundings, unless it stops them", async () => {
+    const user = userEvent.setup();
+    const seen: string[] = [];
+    const handled: string[] = [];
+    render(
+      <div onKeyDown={(event) => seen.push(event.key)}>
+        <TextField label="Name" onKeyDown={(event) => handled.push(event.key)} />
+        <TextField
+          label="Quiet"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") event.stopPropagation();
+          }}
+        />
+      </div>,
+    );
+    await user.click(screen.getByRole("textbox", { name: "Name" }));
+    await user.keyboard("{Escape}");
+    expect(handled).toContain("Escape");
+    expect(seen).toContain("Escape");
+    seen.length = 0;
+    await user.click(screen.getByRole("textbox", { name: "Quiet" }));
+    await user.keyboard("{Escape}a");
+    expect(seen).not.toContain("Escape");
+    expect(seen).toContain("a");
   });
 });
 

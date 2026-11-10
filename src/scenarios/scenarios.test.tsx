@@ -60,7 +60,8 @@ describe("sign in", () => {
 
   it("sign in: while pending the form is locked, a second submit is ignored, and success is announced", async () => {
     const user = userEvent.setup();
-    const { container } = render(<SignIn delay={400} />);
+    const onSend = vi.fn();
+    const { container } = render(<SignIn delay={400} onSend={onSend} />);
     await fill(user, "Email", "avery@example.com");
     await fill(user, "Password", "correct-horse");
     await user.keyboard("{Enter}");
@@ -69,9 +70,12 @@ describe("sign in", () => {
     expect(screen.getByLabelText("Email")).toHaveAttribute("readonly");
     // A second Enter while the first is still out is dropped.
     await user.keyboard("{Enter}");
+    expect(onSend).toHaveBeenCalledTimes(1);
     const signedIn = await screen.findByText("Signed in", undefined, patient);
     expect(signedIn.closest("[role=status]")).not.toBeNull();
     expect(screen.getAllByText("Signed in")).toHaveLength(1);
+    expect(onSend).toHaveBeenCalledTimes(1);
+    expect(onSend).toHaveBeenCalledWith(expect.objectContaining({ email: "avery@example.com" }));
     expect(form).not.toHaveAttribute("aria-busy");
   });
 
@@ -136,7 +140,7 @@ describe("password reset", () => {
     render(<PasswordReset delay={DELAY} />);
     await fill(user, "Email", "avery@example.com");
     await user.keyboard("{Enter}");
-    expect(await screen.findByText("Check your email for the link", undefined, patient)).toBeInTheDocument();
+    expect(await screen.findByText("We sent a link to that address", undefined, patient)).toBeInTheDocument();
     await press(user, "I have the link");
     expect(await screen.findByRole("heading", { name: "Choose a new password" })).toBeInTheDocument();
     await fill(user, "New password", "long-enough-1");
@@ -146,7 +150,26 @@ describe("password reset", () => {
     expect(screen.getByLabelText("Repeat the new password")).toHaveFocus();
     await user.keyboard("{Backspace}1");
     await user.keyboard("{Enter}");
-    expect(await screen.findByText("Your password was changed", undefined, patient)).toBeInTheDocument();
+    expect(await screen.findByText("You can now sign in with the new password", undefined, patient)).toBeInTheDocument();
+  });
+});
+
+describe("password reset focus", () => {
+  it("password reset: focus moves to the new stage's heading each time a form goes away", async () => {
+    const user = userEvent.setup();
+    render(<PasswordReset delay={DELAY} />);
+    await fill(user, "Email", "avery@example.com");
+    await user.keyboard("{Enter}");
+    const sent = await screen.findByRole("heading", { name: "Check your email" }, patient);
+    await waitFor(() => expect(sent).toHaveFocus(), patient);
+    await press(user, "I have the link");
+    const choose = await screen.findByRole("heading", { name: "Choose a new password" });
+    await waitFor(() => expect(choose).toHaveFocus(), patient);
+    await fill(user, "New password", "long-enough-1");
+    await fill(user, "Repeat the new password", "long-enough-1");
+    await user.keyboard("{Enter}");
+    const done = await screen.findByRole("heading", { name: "Password changed" }, patient);
+    await waitFor(() => expect(done).toHaveFocus(), patient);
   });
 });
 
@@ -191,6 +214,18 @@ describe("settings", () => {
     await tabTo(user, screen.getByLabelText("About you"));
     await user.keyboard("x");
     expect(screen.queryByText("Your settings were saved")).toBeNull();
+  });
+
+  it("settings: a second Enter while a save is out does not save twice", async () => {
+    const user = userEvent.setup();
+    const onSave = vi.fn();
+    const { container } = render(<SettingsEdit delay={400} onSave={onSave} />);
+    await fill(user, "Display name", "!");
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(container.querySelector("form")).toHaveAttribute("aria-busy", "true"));
+    await user.keyboard("{Enter}");
+    await screen.findByText("Your settings were saved", undefined, patient);
+    expect(onSave).toHaveBeenCalledTimes(1);
   });
 
   it("settings: an empty required name is not saved and focus goes to it", async () => {
