@@ -62,3 +62,15 @@ export const Empty: Story = { args: { ...base, rows: [] } };
 
 export const PhoneScroll: Story = { parameters: { viewport: { defaultViewport: "mobile1" } }, args: base };
 export const PhoneCards: Story = { parameters: { viewport: { defaultViewport: "mobile1" } }, args: { ...base, narrowLayout: "cards" } };
+export const PhoneCardsWithActions: Story = {
+  parameters: { viewport: { defaultViewport: "mobile1" } },
+  args: {
+    ...base,
+    narrowLayout: "cards",
+    actions: (row) => (
+      <Button variant="plain" tone="neutral" aria-label={`Open ${row.label}`}>
+        Open
+      </Button>
+    ),
+  },
+};

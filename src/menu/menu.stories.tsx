@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Copy, Download, Pencil, Share2, Trash2 } from "lucide-react";
-import { Button } from "react-aria-components";
+import { Button } from "../button/index.ts";
 import { SelectOption, SelectSection } from "../select/index.ts";
 import { ListBox } from "../list-box/index.ts";
 import { Menu, MenuItem, MenuItems, MenuSection, MenuSeparator, SubmenuTrigger } from "./index.ts";

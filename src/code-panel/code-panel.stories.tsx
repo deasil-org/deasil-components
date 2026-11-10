@@ -76,3 +76,20 @@ export const CopyButtonStates: Story = {
     </div>
   ),
 };
+
+/** The browser refuses the copy: the button says so, in the page's language, for five seconds. */
+export const CopyFailed: Story = {
+  parameters: { viewport: { defaultViewport: "mobile1" } },
+  play: async ({ canvasElement }) => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: () => Promise.reject(new Error("Not allowed")) },
+    });
+    canvasElement.querySelector<HTMLButtonElement>(".dc-copy-button")?.click();
+  },
+  render: () => (
+    <div style={{ inlineSize: 320, maxInlineSize: "100%" }}>
+      <CodePanel label="Install" tabs={INSTALL} />
+    </div>
+  ),
+};

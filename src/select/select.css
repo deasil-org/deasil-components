@@ -23,6 +23,7 @@
     flex: 1;
     min-width: 0;
     align-self: stretch;
+    margin-block: calc(-1 * var(--dc-border-width));
     justify-content: space-between;
     padding: var(--dc-space-2) 0;
     text-align: start;

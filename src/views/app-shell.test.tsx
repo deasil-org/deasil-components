@@ -276,6 +276,7 @@ describe("AppShell's CSS", () => {
     const coarse = media("(pointer: coarse)");
     expect(coarse).toMatch(/\.dc-shell-link[^{]*\{[^}]*min-block-size:\s*var\(--dc-touch-target\)/);
     expect(coarse).toMatch(/\.dc-shell-menu[^{]*\{[^}]*min-inline-size:\s*var\(--dc-touch-target\)/);
+    expect(coarse).toMatch(/\.dc-shell-skip[^{]*\{[^}]*min-block-size:\s*var\(--dc-touch-target\)/);
   });
 
   it("marks the current item without a background in forced colours", () => {

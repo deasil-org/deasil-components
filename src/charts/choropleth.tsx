@@ -248,6 +248,9 @@ export function Choropleth({
                 className={`dc-map-shape ${band ? `dc-map-band-${band.index}` : "dc-map-shape-none"}`}
                 data-region={row ? "" : undefined}
                 data-selectable={row && onSelect ? "" : undefined}
+                data-touch-target-exempt={
+                  row && onSelect ? "The table below lists the same regions as full-size links, the touch path under WCAG 2.5.8." : undefined
+                }
                 data-active={active === region.id || undefined}
                 onPointerEnter={row ? () => setActive(region.id) : undefined}
                 // A finger lifts as soon as it has tapped, so the region stays until the next tap.

@@ -18,7 +18,10 @@
 
   /* The one thing that scrolls sideways. It is focusable, so a keyboard can scroll
      it, and it takes a max-block-size from the product for the sticky header. */
+  /* Relative, so a visually hidden span inside a cell is placed against the
+     scroller and clipped by it, instead of widening the page. */
   .dc-table-scroll {
+    position: relative;
     overflow-x: auto;
     max-inline-size: 100%;
     max-block-size: inherit;

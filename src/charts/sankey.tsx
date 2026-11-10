@@ -246,6 +246,7 @@ export function Sankey({
                 <a
                   key={node.key}
                   className="dc-flow-link"
+                  data-touch-target-exempt="The report table below lists the same steps as full-size links, the touch path under WCAG 2.5.8."
                   ref={(element) => {
                     if (element) links.current.set(node.key, element);
                     else links.current.delete(node.key);

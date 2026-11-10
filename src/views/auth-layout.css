@@ -27,6 +27,14 @@
     font-weight: var(--dc-font-weight-medium);
   }
 
+  @media (pointer: coarse) {
+    .dc-auth-skip {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--dc-touch-target);
+    }
+  }
+
   .dc-auth-skip:focus {
     inset-inline-start: var(--dc-space-3);
     z-index: 20;

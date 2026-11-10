@@ -49,6 +49,15 @@
     line-height: var(--dc-text-md-line-height);
   }
 
+  /* The pill's border sits outside the items, so under a coarse pointer each
+     item takes the whole touch target itself. */
+  @media (pointer: coarse) {
+    .dc-segmented-links[data-size] .dc-segmented-item {
+      min-block-size: var(--dc-touch-target);
+      min-inline-size: var(--dc-touch-target);
+    }
+  }
+
   .dc-segmented-item[data-hovered] {
     color: var(--dc-color-text);
   }

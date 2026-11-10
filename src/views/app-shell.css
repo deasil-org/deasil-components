@@ -210,6 +210,12 @@
   }
 
   @media (pointer: coarse) {
+    .dc-shell-skip {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--dc-touch-target);
+    }
+
     .dc-shell-link {
       min-block-size: var(--dc-touch-target);
     }

@@ -108,6 +108,15 @@
     line-height: var(--dc-text-md-line-height);
   }
 
+  /* The group's border sits outside the items, so under a coarse pointer each
+     item takes the whole touch target itself. */
+  @media (pointer: coarse) {
+    .dc-toggle-group[data-size] .dc-toggle-button[data-grouped] {
+      min-block-size: var(--dc-touch-target);
+      min-inline-size: var(--dc-touch-target);
+    }
+  }
+
   .dc-toggle-button[data-grouped][data-hovered] {
     color: var(--dc-color-text);
   }

@@ -10,6 +10,10 @@
     flex: 1;
     min-width: 0;
     margin: 0;
+    /* Stretched across the box, over its border, so the whole height is the
+       input's: that is what a thumb hits. */
+    align-self: stretch;
+    margin-block: calc(-1 * var(--dc-border-width));
     padding: var(--dc-space-2) 0;
     border: 0;
     outline: none;
