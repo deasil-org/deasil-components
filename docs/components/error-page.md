@@ -44,7 +44,8 @@ sideways at 320px.
 ## Landmarks
 
 `ErrorPage` is not a landmark. It renders inside whatever page it is given, which supplies the
-`<main>`, so it can sit inside an `AppShell` or an `AuthLayout` without a second one.
+`<main>`, so it can sit inside an `AppShell` without a second one. Do not put it inside an `AuthLayout`: both draw an
+`<h1>`, and a page has one. On an account screen, use `AuthLayout` with its own `title` and put the message in its children.
 
 ## Departures
 

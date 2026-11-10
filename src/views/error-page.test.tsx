@@ -59,4 +59,12 @@ describe("ErrorPage", () => {
     expect(CSS).toMatch(/\.dc-error-message\s*\{[^}]*overflow-wrap:\s*anywhere/);
     expect(CSS).toMatch(/\.dc-error-page\s*\{[^}]*min-inline-size:\s*0/);
   });
+
+  it("steps the title down on a phone with a selector that outranks the heading's size rule", () => {
+    const start = CSS.indexOf("@media (max-width: 600px)");
+    const narrow = CSS.slice(start);
+    expect(narrow).toMatch(/\.dc-error-title\.dc-heading\s*\{[^}]*font-size:\s*var\(--dc-text-2xl\)/);
+    render(page());
+    expect(screen.getByRole("heading", { level: 1 })).toHaveClass("dc-heading", "dc-error-title");
+  });
 });

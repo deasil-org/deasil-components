@@ -49,7 +49,7 @@
       line-height: var(--dc-text-4xl-line-height);
     }
 
-    .dc-error-title {
+    .dc-error-title.dc-heading {
       font-size: var(--dc-text-2xl);
       line-height: var(--dc-text-2xl-line-height);
     }

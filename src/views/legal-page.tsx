@@ -7,7 +7,8 @@ import {
   type ReactNode,
   useId,
 } from "react";
-import { Link as AriaLink, useLocale } from "react-aria-components";
+import { useLocale } from "react-aria-components";
+import { Link } from "../button/index.ts";
 import { useStrings } from "../i18n/index.ts";
 import { Heading, Prose, Text } from "../typography/index.ts";
 import "./legal-page.css";
@@ -20,9 +21,13 @@ export interface LegalPageOtherDocument {
 export interface LegalPageProps {
   /** The level-one heading. */
   title: string;
-  /** When the text was last changed. Written for the active language, in UTC. */
-  updated?: Date;
-  /** The document itself. Each `<h2>` joins "On this page", and gets an id made from its words if it has none. */
+  /**
+   * When the text was last changed, as a calendar date: a `Date` or a `"YYYY-MM-DD"` string. The date is read
+   * from its UTC fields, so the server and the browser agree and nobody sees the day before. Build a
+   * `Date` with `Date.UTC(...)` or `new Date("YYYY-MM-DD")`, not as local midnight.
+   */
+  updated?: Date | string;
+  /** The document itself. Each direct `<h2>` child (fragments are looked into) joins "On this page", and gets an id made from its words if it has none. */
   children: ReactNode;
   /** Links to the site's other documents, listed beside the text. */
   otherDocuments?: LegalPageOtherDocument[];
@@ -67,10 +72,23 @@ export function withSections(children: ReactNode): { body: ReactNode; sections: 
       ? Children.toArray(child.props.children)
       : [child],
   );
+  const used = new Set<string>();
+  for (const child of flat) {
+    if (isValidElement<{ id?: string }>(child) && child.type === "h2" && child.props.id) used.add(child.props.id);
+  }
+  let position = 0;
   const body = flat.map((child) => {
     if (!isValidElement<{ id?: string; children?: ReactNode }>(child) || child.type !== "h2") return child;
+    position += 1;
     const title = textOf(child.props.children);
-    const id = child.props.id ?? slug(title);
+    let id = child.props.id;
+    if (id === undefined) {
+      // No letters or digits to make an id from, so it is named by its place; a repeat gets a number.
+      const base = slug(title) || `section-${position}`;
+      id = base;
+      for (let n = 2; used.has(id); n += 1) id = `${base}-${n}`;
+      used.add(id);
+    }
     sections.push({ id, title });
     return cloneElement(child as ReactElement<{ id?: string }>, { id });
   });
@@ -90,10 +108,9 @@ export function LegalPage({ title, updated, children, otherDocuments, className 
   const { body, sections } = withSections(children);
   const sectionsId = useId();
   const othersId = useId();
-  const day = updated
-    ? new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(
-        updated,
-      )
+  const date = typeof updated === "string" ? new Date(`${updated}T00:00:00Z`) : updated;
+  const day = date
+    ? new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(date)
     : null;
 
   return (
@@ -121,7 +138,7 @@ export function LegalPage({ title, updated, children, otherDocuments, className 
               <ul>
                 {sections.map((section) => (
                   <li key={section.id}>
-                    <AriaLink href={`#${section.id}`}>{section.title}</AriaLink>
+                    <Link href={`#${section.id}`}>{section.title}</Link>
                   </li>
                 ))}
               </ul>
@@ -135,7 +152,7 @@ export function LegalPage({ title, updated, children, otherDocuments, className 
               <ul>
                 {otherDocuments.map((document) => (
                   <li key={document.href}>
-                    <AriaLink href={document.href}>{document.label}</AriaLink>
+                    <Link href={document.href}>{document.label}</Link>
                   </li>
                 ))}
               </ul>

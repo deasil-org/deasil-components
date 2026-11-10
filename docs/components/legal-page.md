@@ -39,8 +39,8 @@ The page carries no text of its own. The document, its headings and its wording 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `title` | `string` | | Required. The page's only `<h1>`. |
-| `updated` | `Date` | | Written for the active language and always in UTC, so the server and the browser agree. |
-| `children` | `ReactNode` | | Required. Each `<h2>` joins "On this page". |
+| `updated` | `Date | string` | | A calendar date: a `Date` or a `"YYYY-MM-DD"` string. It is read from its UTC fields and written for the active language, so the server and the browser agree and nobody sees the day before. Build a `Date` with `Date.UTC(...)` or `new Date("YYYY-MM-DD")`, not as local midnight. |
+| `children` | `ReactNode` | | Required. Each direct `<h2>` child joins "On this page". |
 | `otherDocuments` | `{ href: string; label: string }[]` | | Links beside the text. |
 
 "Updated {date}", "On this page" and "Other documents" come from `useStrings` (`updatedOn`,
@@ -48,7 +48,9 @@ The page carries no text of its own. The document, its headings and its wording 
 
 `withSections(children)` is also exported. It returns the body with an `id` on every `<h2>`, and the
 list of `{ id, title }`. An `<h2>` keeps its own `id`; with none it gets one made from its words
-with accents dropped. Children inside a fragment count. Because the list is built while rendering, it
+with accents dropped. A heading with no letters or digits to make an id from is named `section-N` by its place, and a repeated
+id gets `-2`, `-3` and so on. Only direct children are found, and those inside a fragment; an `<h2>` wrapped in another element or
+component is not listed. Because the list is built while rendering, it
 is in the server's HTML.
 
 Heading ids come from the document, so two copies of the same document on one page would share ids.
@@ -56,10 +58,11 @@ Heading ids come from the document, so two copies of the same document on one pa
 ## Variants
 
 There are none. Above 600px the text and the side lists sit in two columns, and the lists stay in view
-as the page scrolls. At 600px and narrower there is one column and the lists fall below the text. This
-is CSS, so the server's markup is already right on a phone.
+as the page scrolls, and scroll on their own when they are longer than the window. At 600px and narrower there is one column:
+"On this page" comes before the text and "Other documents" after it, ordered with CSS, so the server's markup is already right
+on a phone. The reading order for assistive technology is the source order: text, then the lists.
 
-Links in both lists are underlined at rest. Under `(pointer: coarse)` each link is at least
+Links in both lists are the library's `Link`, underlined at rest. Under `(pointer: coarse)` each link is at least
 `--dc-touch-target` tall. The reading width is `--dc-layout-measure`.
 
 ## Landmarks

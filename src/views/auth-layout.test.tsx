@@ -97,4 +97,8 @@ describe("AuthLayout styles", () => {
     expect(forced).toMatch(/\.dc-auth-card[\s\S]*border:\s*var\(--dc-border-width\) solid CanvasText/);
     expect(forced).toMatch(/\.dc-auth-aside[\s\S]*border:\s*var\(--dc-border-width\) solid CanvasText/);
   });
+
+  it("breaks long words in the footer too, so 320px never scrolls sideways", () => {
+    expect(CSS).toMatch(/\.dc-auth-footer\s*\{[^}]*overflow-wrap:\s*anywhere/);
+  });
 });

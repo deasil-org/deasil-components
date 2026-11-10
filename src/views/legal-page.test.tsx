@@ -4,7 +4,7 @@ import { render, screen, within } from "@testing-library/react";
 import { Fragment } from "react";
 import { I18nProvider } from "react-aria-components";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { expectNoAxeViolations } from "../../test/axe.ts";
 import { LegalPage, withSections } from "./legal-page.tsx";
 
@@ -76,6 +76,50 @@ describe("withSections", () => {
       </Fragment>,
     );
     expect(sections).toEqual([{ id: "yes", title: "Yes" }]);
+  });
+});
+
+describe("withSections ids", () => {
+  it("falls back to section-N when the words make no id", () => {
+    const { sections } = withSections([<h2 key="a">日本語</h2>, <h2 key="b">Plain</h2>, <h2 key="c">***</h2>]);
+    expect(sections.map((x) => x.id)).toEqual(["section-1", "plain", "section-3"]);
+  });
+
+  it("de-duplicates ids made from the same words", () => {
+    const { sections } = withSections([<h2 key="a">Changes</h2>, <h2 key="b">Changes</h2>, <h2 key="c">Changes</h2>]);
+    expect(sections.map((x) => x.id)).toEqual(["changes", "changes-2", "changes-3"]);
+  });
+
+  it("finds only direct h2 children", () => {
+    const { sections } = withSections(
+      <div>
+        <h2 id="inside">Inside</h2>
+      </div>,
+    );
+    expect(sections).toEqual([]);
+  });
+});
+
+describe("LegalPage dates", () => {
+  const original = process.env.TZ;
+  afterEach(() => {
+    if (original === undefined) delete process.env.TZ;
+    else process.env.TZ = original;
+  });
+
+  it.each(["Pacific/Auckland", "Asia/Tokyo", "America/Los_Angeles"])("shows the same calendar day in %s", (zone) => {
+    process.env.TZ = zone;
+    const { unmount } = render(page({ updated: new Date(Date.UTC(2026, 2, 5)) }));
+    expect(screen.getByText("Updated March 5, 2026")).toBeInTheDocument();
+    unmount();
+    render(page({ updated: new Date("2026-03-05") }));
+    expect(screen.getByText("Updated March 5, 2026")).toBeInTheDocument();
+  });
+
+  it("accepts a YYYY-MM-DD string", () => {
+    process.env.TZ = "Pacific/Auckland";
+    render(page({ updated: "2026-03-05" }));
+    expect(screen.getByText("Updated March 5, 2026")).toBeInTheDocument();
   });
 });
 
@@ -153,15 +197,26 @@ describe("LegalPage styles", () => {
     expect(CSS).toMatch(/max-inline-size:\s*var\(--dc-layout-measure\)/);
   });
 
-  it("underlines links at rest", () => {
-    expect(CSS).toMatch(/\.dc-legal-toc a[^{]*\{[^}]*text-decoration:\s*underline/);
+  it("draws the lists' links with the library Link, which underlines at rest", () => {
+    render(page());
+    for (const link of screen.getAllByRole("link")) expect(link).toHaveClass("dc-link");
   });
 
   it("makes each link a full touch target under a coarse pointer", () => {
     const coarse = media("(pointer: coarse)");
-    expect(coarse).toContain(".dc-legal-toc a");
-    expect(coarse).toContain(".dc-legal-others a");
+    expect(coarse).toContain(".dc-legal-toc .dc-link");
+    expect(coarse).toContain(".dc-legal-others .dc-link");
     expect(coarse).toContain("min-block-size: var(--dc-touch-target)");
+  });
+
+  it("puts On this page before the text on a phone, in CSS", () => {
+    const narrow = media("(max-width: 600px)");
+    expect(narrow).toMatch(/\.dc-legal-toc\s*\{[^}]*order:\s*-1/);
+    expect(narrow).toContain("display: contents");
+  });
+
+  it("lets a long contents list scroll on its own beside the text", () => {
+    expect(CSS).toMatch(/\.dc-legal-aside\s*\{[^}]*max-block-size:[^}]*overflow-y:\s*auto/);
   });
 
   it("stacks the side lists below the text on a phone, in CSS", () => {

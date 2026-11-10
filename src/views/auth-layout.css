@@ -108,6 +108,7 @@
     margin-inline: auto;
     padding: var(--dc-space-5);
     color: var(--dc-color-text-muted);
+    overflow-wrap: anywhere;
     font-size: var(--dc-text-sm);
     line-height: var(--dc-text-sm-line-height);
   }

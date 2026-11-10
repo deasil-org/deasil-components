@@ -41,6 +41,9 @@
     flex-direction: column;
     gap: var(--dc-space-5);
     min-inline-size: 0;
+    max-block-size: calc(100vh - 2 * var(--dc-space-5));
+    max-block-size: calc(100dvh - 2 * var(--dc-space-5));
+    overflow-y: auto;
     font-size: var(--dc-text-sm);
     line-height: var(--dc-text-sm-line-height);
   }
@@ -61,26 +64,9 @@
     list-style: none;
   }
 
-  .dc-legal-toc a,
-  .dc-legal-others a {
-    display: inline-block;
-    color: var(--dc-color-accent);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  .dc-legal-toc .dc-link,
+  .dc-legal-others .dc-link {
     overflow-wrap: anywhere;
-    outline: none;
-  }
-
-  .dc-legal-toc a[data-hovered],
-  .dc-legal-others a[data-hovered] {
-    text-decoration-thickness: 2px;
-  }
-
-  .dc-legal-toc a[data-focus-visible],
-  .dc-legal-others a[data-focus-visible] {
-    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
-    outline-offset: var(--dc-focus-ring-offset);
-    border-radius: var(--dc-radius-small);
   }
 
   /* One column on a phone: the lists fall below the text. This is CSS so the server's markup is already right. */
@@ -90,14 +76,23 @@
       gap: var(--dc-space-6);
     }
 
+    /* The lists join the grid, so On this page can come first and the other documents last. */
     .dc-legal-aside {
-      position: static;
+      display: contents;
+    }
+
+    .dc-legal-toc {
+      order: -1;
+    }
+
+    .dc-legal-others {
+      order: 1;
     }
   }
 
   @media (pointer: coarse) {
-    .dc-legal-toc a,
-    .dc-legal-others a {
+    .dc-legal-toc .dc-link,
+    .dc-legal-others .dc-link {
       display: flex;
       align-items: center;
       box-sizing: border-box;
