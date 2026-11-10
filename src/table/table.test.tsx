@@ -145,10 +145,10 @@ describe("Table", () => {
     render(<Demo selectionMode="multiple" onSelectionChange={onSelectionChange} />);
     const boxes = screen.getAllByRole("checkbox");
     expect(boxes).toHaveLength(4);
-    await user.click(boxes[1]);
+    await user.click(boxes[1]!);
     expect(screen.getAllByRole("row")[1]).toHaveAttribute("aria-selected", "true");
     expect([...onSelectionChange.mock.lastCall![0]]).toEqual(["home"]);
-    await user.click(boxes[0]);
+    await user.click(boxes[0]!);
     expect(onSelectionChange.mock.lastCall![0]).toBe("all");
     expect(screen.getAllByRole("row", { selected: true })).toHaveLength(3);
   });
@@ -157,8 +157,8 @@ describe("Table", () => {
     const user = userEvent.setup();
     render(<Demo selectionMode="single" />);
     expect(screen.getAllByRole("checkbox")).toHaveLength(3);
-    await user.click(screen.getAllByRole("checkbox")[0]);
-    await user.click(screen.getAllByRole("checkbox")[1]);
+    await user.click(screen.getAllByRole("checkbox")[0]!);
+    await user.click(screen.getAllByRole("checkbox")[1]!);
     expect(screen.getAllByRole("row", { selected: true })).toHaveLength(1);
   });
 
@@ -186,7 +186,7 @@ describe("Table", () => {
         const terms = [...card.querySelectorAll("dt")].map((term) => term.textContent);
         expect(terms).toEqual(["Page", "Views", "Share"]);
         const values = [...card.querySelectorAll("dd")].map((value) => value.textContent);
-        expect(values).toEqual([ROWS[index].page, String(ROWS[index].views), ROWS[index].share]);
+        expect(values).toEqual([ROWS[index]!.page, String(ROWS[index]!.views), ROWS[index]!.share]);
         // Each value is the definition of the term before it.
         for (const term of card.querySelectorAll("dt")) {
           expect(term.nextElementSibling?.tagName).toBe("DD");

@@ -74,7 +74,7 @@ describe("Menu", () => {
     await user.tab();
     await user.keyboard("{Enter}");
     await user.keyboard("{ArrowDown}{Enter}");
-    expect(onAction.mock.calls[0][0]).toBe("copy");
+    expect(onAction.mock.calls[0]![0]).toBe("copy");
     expect(screen.queryByRole("menu")).toBeNull();
     await waitFor(() => expect(trigger()).toHaveFocus());
   });
@@ -180,7 +180,7 @@ describe("Menu", () => {
       expect(list.querySelector(".dc-option-check")).not.toBeNull();
       expect(screen.getByRole("menuitemradio", { name: "Grid" }).querySelector(".dc-option-check")).toBeNull();
       await user.click(screen.getByRole("menuitemradio", { name: "Grid" }));
-      expect([...onSelectionChange.mock.calls[0][0]]).toEqual(["grid"]);
+      expect([...onSelectionChange.mock.calls[0]![0]]).toEqual(["grid"]);
       expect(screen.queryByRole("menu")).toBeNull();
     });
 

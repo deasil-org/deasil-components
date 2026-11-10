@@ -108,7 +108,7 @@ export function TableCards<T>({
       ) : (
         <ul className="dc-table-cards" role="list" aria-labelledby={captionId}>
           {rows.map((row, index) => {
-            const key = keys[index];
+            const key = keys[index]!;
             return (
               <li key={key} className="dc-table-card" data-selected={chosen.has(key) || undefined}>
                 {selectionMode !== "none" ? (

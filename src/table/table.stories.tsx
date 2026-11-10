@@ -33,7 +33,7 @@ const PAGES: Page[] = Array.from({ length: 40 }, (_, index) => ({
   views: 4000 - index * 83,
   visitors: 2600 - index * 47,
   bounce: `${30 + (index % 9) * 4}%`,
-  source: ["Search", "Direct", "Newsletter", "Social"][index % 4],
+  source: ["Search", "Direct", "Newsletter", "Social"][index % 4] ?? "Direct",
 }));
 
 function Demo({ rows = PAGES.slice(0, 8), ...props }: Partial<React.ComponentProps<typeof Table<Page>>>) {

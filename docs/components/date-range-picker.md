@@ -2,7 +2,8 @@
 
 A labelled start and end date, typed into two date fields or picked from a calendar, built on
 React Aria's `DateRangePicker`. The calendar opens beside the field, or as a bottom sheet at 600px
-and narrower. Dates are `CalendarDate` values from `@internationalized/date`, so a range has no time
+and narrower. Dates are `CalendarDate` values from `@internationalized/date`, which is a peer dependency: install it
+in your app, in the range React Aria Components uses, so there is one copy. A range has no time
 zone and no time of day. Presets are optional and are always the caller's: the library ships none.
 
 ```tsx

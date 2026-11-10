@@ -25,6 +25,7 @@
     "build-storybook": "storybook build"
   },
   "peerDependencies": {
+    "@internationalized/date": "^3.12.4",
     "react": "^19.2",
     "react-aria-components": "^1.21.1",
     "react-dom": "^19.2"
@@ -33,13 +34,13 @@
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/plus-jakarta-sans": "^5.3.0",
-    "@internationalized/date": "^3.12.4",
     "@visx/scale": "^4.0.0",
     "@visx/shape": "^4.0.0",
     "d3-geo": "^3.1.0",
     "lucide-react": "^1.70.0"
   },
   "devDependencies": {
+    "@internationalized/date": "^3.12.4",
     "@playwright/test": "^1.65.0",
     "@storybook/addon-a11y": "^10.6.1",
     "@storybook/react": "^10.6.1",

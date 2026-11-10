@@ -17,14 +17,24 @@ Install straight from git, pinned to a tag:
 "deasil-components": "github:deasil-org/deasil-components#v0.1.0"
 ```
 
-React, React DOM and React Aria Components are peer dependencies:
+React, React DOM, React Aria Components and `@internationalized/date` are peer dependencies:
 
 ```sh
-pnpm add react react-dom react-aria-components
+pnpm add react react-dom react-aria-components @internationalized/date
 ```
+
+`@internationalized/date` is a peer so that your app and the library share one copy: its `CalendarDate`
+carries a private brand, and two installed copies make TypeScript reject your values. Use the range
+React Aria Components uses.
 
 The package ships TypeScript sources and CSS, with no build step of its own, so your bundler compiles
 it with the rest of your app.
+
+Because the TypeScript is compiled with your compiler settings, those settings matter. The library
+compiles cleanly under `strict` and `noUncheckedIndexedAccess`, which its own checks use, and under
+`skipLibCheck` either way. `exactOptionalPropertyTypes` is not supported: the props are written with
+optional properties that accept `undefined`, as React Aria Components' are, and turning the flag on
+reports errors in the library's source.
 
 ## Styles
 

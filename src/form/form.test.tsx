@@ -169,7 +169,7 @@ describe("Form: failed submit", () => {
     // Each message is shown on its own field as well.
     expect(screen.getAllByText(EN["validation.required"], { selector: ".dc-field-error" })).toHaveLength(2);
     // And each link moves focus to its field.
-    await user.click(links[1]);
+    await user.click(links[1]!);
     expect(screen.getByRole("textbox", { name: "Email" })).toHaveFocus();
   });
 

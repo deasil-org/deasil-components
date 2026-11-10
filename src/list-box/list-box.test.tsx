@@ -53,7 +53,7 @@ describe("ListBox", () => {
     const onSelectionChange = vi.fn();
     render(<ListBox label="Country" items={ITEMS} selectionMode="single" onSelectionChange={onSelectionChange} />);
     await user.click(screen.getByRole("option", { name: "France" }));
-    expect([...onSelectionChange.mock.calls[0][0]]).toEqual(["fr"]);
+    expect([...onSelectionChange.mock.calls[0]![0]]).toEqual(["fr"]);
     expect(screen.getByRole("option", { name: "France" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("option", { name: "France" }).querySelector(".dc-option-check")).not.toBeNull();
     expect(screen.getByRole("option", { name: "Germany" }).querySelector(".dc-option-check")).toBeNull();

@@ -9,7 +9,7 @@ it("exports every entry point and each resolves to a file", () => {
   const exportsMap: Record<string, string> = pkg.exports;
   for (const key of [".", "./charts", "./views", "./icons", "./base.css"]) {
     expect(pkg.exports).toHaveProperty([key]);
-    expect(existsSync(resolve(root, exportsMap[key]))).toBe(true);
+    expect(existsSync(resolve(root, exportsMap[key]!))).toBe(true);
   }
 });
 
