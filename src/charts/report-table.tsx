@@ -86,6 +86,7 @@ function Change({ row, previousTitle }: { row: Compared; previousTitle: string }
       </span>
     );
   }
+  // Safe: previous is a positive number here, so a change exists.
   const change = changeOf(row)!;
   const direction = change > 0 ? "up" : change < 0 ? "down" : "flat";
   const percent = formatNumber(Math.abs(change) / 100, locale, { style: "percent", maximumFractionDigits: 0 });
@@ -105,7 +106,12 @@ const SORTERS: Record<string, (a: ReportRow, b: ReportRow, locale: string) => nu
   count: (a, b) => a.count - b.count,
   second: (a, b) => (a.second ?? -1) - (b.second ?? -1),
   share: (a, b) => a.count - b.count,
-  change: (a, b) => (changeOf(a) ?? -Infinity) - (changeOf(b) ?? -Infinity),
+  // A row new on the previous period has no percentage; it counts as the largest change.
+  change: (a, b) => {
+    const rank = (row: ReportRow) => changeOf(row) ?? (row.previous === 0 && row.count > 0 ? Infinity : -Infinity);
+    const [x, y] = [rank(a), rank(b)];
+    return x === y ? 0 : x - y;
+  },
 };
 
 const EXTRA = "extra:";
@@ -166,12 +172,13 @@ export function ReportTable({
 
   const cell = (row: ReportRow, column: string): ReactNode => {
     if (column === "name") {
+      const label = <span className={identifiers ? "dc-report-mono" : undefined}>{row.label}</span>;
       return (
         <span className="dc-report-name">
           {row.series ? (
             <span className="dc-report-swatch" style={{ background: seriesColour(row.series - 1) }} aria-hidden="true" />
           ) : null}
-          {row.href ? <a href={row.href}>{row.label}</a> : <span className={identifiers ? "dc-report-mono" : undefined}>{row.label}</span>}
+          {row.href ? <a href={row.href}>{label}</a> : label}
           {row.tag ? <Badge>{row.tag}</Badge> : null}
         </span>
       );

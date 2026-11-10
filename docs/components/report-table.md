@@ -58,10 +58,18 @@ div.dc-report-table
 - A change is "Up 50% on previous 30 days" to a screen reader. A row with nothing before it says
   "New"; a row with no comparison shows a dash and "No comparison available".
 
+- A row new on the previous period sorts as the largest change: first when descending, last when
+  ascending, ties by name. Rows with no comparison sort below every percentage.
+- `actions` controls know nothing of their row, so name each one with the row's label, for example
+  `aria-label={`Open ${row.label}`}`. Table passes the same label (`rowLabel`) to a card's checkbox.
+- Links in names (and in BarList) are underlined at rest in a quiet border colour, and take the
+  text colour on hover and focus.
+
 ## Forced colours
 
 The share's track and bar, and the swatch, are backgrounds. In forced colours each gets a
-`CanvasText` border, and the bar fills with `CanvasText`.
+`CanvasText` border, and the bar fills with `CanvasText`. The series swatch becomes a hollow square
+there and carries no series identity; the name beside it is what identifies the row.
 
 ## Departures
 

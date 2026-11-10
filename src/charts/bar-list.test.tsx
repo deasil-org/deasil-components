@@ -106,6 +106,13 @@ describe("BarList", () => {
     expect(CSS).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/);
   });
 
+  it("underlines its links at rest, and shows the text colour on hover and focus", () => {
+    expect(CSS).toMatch(/\.dc-bar-list a,[^{]*\{[^}]*text-decoration-line: underline/);
+    expect(CSS).toMatch(/\.dc-bar-list a,[^{]*\{[^}]*text-decoration-color: var\(--dc-color-border-strong\)/);
+    expect(CSS).toMatch(/\.dc-bar-list a,[^{]*\{[^}]*text-underline-offset: 0\.2em/);
+    expect(CSS).toMatch(/\.dc-bar-list a:hover,[^{]*\.dc-bar-list a:focus-visible[^{]*\{[^}]*text-decoration-color: currentColor/);
+  });
+
   it("draws every bar and track with system colours when colours are forced", () => {
     const forced = CSS.slice(CSS.lastIndexOf("@media (forced-colors: active)"));
     expect(forced).toMatch(/\.dc-bar-list-track[^{]*\{[^}]*border: [^;]*CanvasText/);

@@ -101,6 +101,37 @@ describe("ReportTable", () => {
     expect((container.querySelector(".dc-report-swatch") as HTMLElement).style.background).toBe("var(--dc-color-chart-2)");
   });
 
+  it("sets an identifier in monospace whether or not it is a link", () => {
+    const rows: ReportRow[] = [
+      { value: "a", label: "plain_event", count: 9, previous: null },
+      { value: "b", label: "linked_event", count: 8, previous: null, href: "/b" },
+    ];
+    const { container } = draw(<ReportTable {...base} rows={rows} denominator={17} identifiers />);
+    const mono = [...container.querySelectorAll(".dc-report-mono")].map((el) => el.textContent);
+    expect(mono).toEqual(["plain_event", "linked_event"]);
+  });
+
+  it("sorts rows new on the previous period as the largest change", async () => {
+    const rows: ReportRow[] = [
+      { value: "a", label: "Up", count: 300, previous: 100 },
+      { value: "b", label: "NewB", count: 10, previous: 0 },
+      { value: "c", label: "NewA", count: 20, previous: 0 },
+      { value: "d", label: "Down", count: 50, previous: 100 },
+    ];
+    draw(<ReportTable {...base} rows={rows} denominator={380} />);
+    const header = () => screen.getByRole("columnheader", { name: /vs previous/ });
+    await userEvent.click(header());
+    expect(names()).toEqual(["Down", "Up", "NewA", "NewB"]);
+    await userEvent.click(header());
+    expect(names()).toEqual(["NewA", "NewB", "Up", "Down"]);
+  });
+
+  it("underlines a name link at rest", () => {
+    expect(CSS).toMatch(/\.dc-report-name a \{[^}]*text-decoration-line: underline/);
+    expect(CSS).toMatch(/\.dc-report-name a \{[^}]*text-decoration-color: var\(--dc-color-border-strong\)/);
+    expect(CSS).toMatch(/\.dc-report-name a:hover,[^{]*\.dc-report-name a:focus-visible \{[^}]*text-decoration-color: currentColor/);
+  });
+
   it("gives every row the product's own actions through a slot", () => {
     draw(<ReportTable {...base} actions={(row) => <button type="button">Open {row.label}</button>} />);
     expect(screen.getByRole("columnheader", { name: "Actions" })).toBeInTheDocument();

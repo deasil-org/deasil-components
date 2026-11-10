@@ -32,16 +32,21 @@
     padding-block-start: var(--dc-space-3);
   }
 
+  /* Links are underlined at rest, quietly, so colour is never the only cue. */
   .dc-bar-list a,
   .dc-bar-list-more a {
     color: var(--dc-color-text);
-    text-decoration: none;
+    text-decoration-line: underline;
+    text-decoration-color: var(--dc-color-border-strong);
+    text-underline-offset: 0.2em;
   }
 
   .dc-bar-list a:hover,
-  .dc-bar-list-more a:hover {
+  .dc-bar-list a:focus-visible,
+  .dc-bar-list-more a:hover,
+  .dc-bar-list-more a:focus-visible {
     color: var(--dc-color-accent-hover);
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
 
   .dc-bar-list a:focus-visible,
@@ -110,12 +115,15 @@
 
   .dc-report-name a {
     color: var(--dc-color-text);
-    text-decoration: none;
+    text-decoration-line: underline;
+    text-decoration-color: var(--dc-color-border-strong);
+    text-underline-offset: 0.2em;
   }
 
-  .dc-report-name a:hover {
+  .dc-report-name a:hover,
+  .dc-report-name a:focus-visible {
     color: var(--dc-color-accent-hover);
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
 
   .dc-report-swatch {
