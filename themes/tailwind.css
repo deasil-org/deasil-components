@@ -1,5 +1,5 @@
 /* Modelled on Tailwind CSS's default theme (MIT). Independent of, and not
-   affiliated with, Tailwind Labs. Every value is a literal, and each one
+   affiliated with, Tailwind CSS. Every value is a literal, and each one
    mirrors themes/tailwind.ts, which the tests hold to this file. The theme
    applies on <html> and on any element that carries data-theme, so a story
    can draw light and dark side by side. */

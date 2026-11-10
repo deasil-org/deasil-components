@@ -39,7 +39,7 @@ The chosen language carries the check mark `Select` draws.
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: It is a Select, so it follows the same rules: a `Highlight` border while open, `Highlight` with `HighlightText` for the option under the pointer or focus and for the chosen one.
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: it is a Select, so it follows the same rules: a `Highlight` border while open, `Highlight` with `HighlightText` for the option under the pointer or focus and for the chosen one.
 
 ## Departures
 

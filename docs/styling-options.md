@@ -11,13 +11,12 @@ choice, and explains how a product keeps control of the result.
    `data-selected`, `data-disabled`, `data-invalid` and so on. Any stylesheet can target them:
    `.my-button[data-pressed] { ... }`. Class names can also be written as a function of the state
    (a render prop).
-2. **Its Tailwind CSS plugin.** The `tailwindcss-react-aria-components` plugin adds variants such
-   as `hover:`, `pressed:` and `selected:` that read the same data attributes, so state styling can
-   be written as utility classes. It needs Tailwind CSS in the product's build. (The library is
-   independent of, and not affiliated with, Tailwind CSS.)
-3. **Style macros.** React Spectrum's `style` macro writes styles in TypeScript and compiles them
-   to atomic CSS at build time. It needs a bundler plugin for the macro, and ties the styling of a
-   component to that system.
+2. **Its Tailwind CSS plugin.** A plugin for React Aria Components adds variants such as `hover:`,
+   `pressed:` and `selected:` that read the same data attributes, so state styling can be written as
+   utility classes. It needs a utility-class build in the product. (The library is independent of,
+   and not affiliated with, Tailwind CSS.)
+3. **Style macros.** React Aria's style macros write styles in TypeScript and compile them to atomic
+   CSS at build time. They need a bundler plugin, and tie the styling of a component to that system.
 
 ## Why plain CSS with variables
 
@@ -25,8 +24,8 @@ choice, and explains how a product keeps control of the result.
   compiled, configured or kept in step with a bundler plugin for the styles to work.
 - **A product can use any styling.** The components emit ordinary classes (`dc-button`) and data
   attributes (`data-variant`, `data-tone`, `data-size`, plus React Aria's state attributes). A
-  product written in Tailwind CSS, in CSS modules, in a CSS-in-JS system or in a hand-written
-  stylesheet can restyle any of them in the way it already works. The library does not force a
+  product using any styling system (utility classes, CSS modules, CSS-in-JS or a hand-written
+  stylesheet) can restyle any of them in the way it already works. The library does not force a
   choice on the products that use it.
 - **One source for the look.** Every colour, size, radius and font is a custom property named
   `--dc-*`, set by a theme. Changing a theme changes every component, and so does changing one

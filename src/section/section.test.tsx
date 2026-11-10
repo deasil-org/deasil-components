@@ -44,14 +44,14 @@ describe("Section", () => {
     const section = screen.getByTestId("s");
     expect(section.tagName).toBe("SECTION");
     expect(section).toHaveClass("dc-section");
-    expect(section).toHaveAttribute("data-tone", "plain");
+    expect(section).toHaveAttribute("data-surface", "plain");
     expect(section.firstElementChild).toHaveClass("dc-container");
     expect(section).toHaveTextContent("Content");
   });
 
-  it("renders the raised tone", () => {
-    render(<Section tone="raised" data-testid="s" />);
-    expect(screen.getByTestId("s")).toHaveAttribute("data-tone", "raised");
+  it("renders the raised surface", () => {
+    render(<Section surface="raised" data-testid="s" />);
+    expect(screen.getByTestId("s")).toHaveAttribute("data-surface", "raised");
   });
 
   it("names itself by a heading whose level is a prop", () => {
@@ -100,7 +100,7 @@ describe("Section", () => {
   it("passes axe", async () => {
     const { container } = render(
       <main>
-        <Section heading="Pricing" tone="raised">
+        <Section heading="Pricing" surface="raised">
           Plans
         </Section>
       </main>,

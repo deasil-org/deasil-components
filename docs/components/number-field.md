@@ -50,7 +50,7 @@ Validity (`showValid`) counts a value as present when it is a number.
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: The field frame is shared with TextField. The field's box keeps its border and turns it `Highlight` when hovered or focused; focus also draws a `Highlight` outline. A field in error has a dashed border with a second dashed line just inside it, so it reads as invalid without colour, and the error text stays. A disabled field is `GrayText`, a read-only one has a dotted border, and the placeholder is `GrayText`. The step buttons turn `Highlight` with `HighlightText` when hovered or pressed, a disabled one is `GrayText`, and the divider before them is `ButtonText`.
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: the field frame is shared with TextField. The field's box keeps its border and turns it `Highlight` when hovered or focused; focus also draws a `Highlight` outline. A field in error has a dashed border with a second dashed line just inside it, so it reads as invalid without colour, and the error text stays. A disabled field is `GrayText`, a read-only one has a dotted border, and the placeholder is `GrayText`. The step buttons turn `Highlight` with `HighlightText` when hovered or pressed, a disabled one is `GrayText`, and the divider before them is `ButtonText`.
 
 ## Departures
 

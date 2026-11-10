@@ -37,7 +37,7 @@ The link takes the font of its surroundings.
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A link is drawn in `LinkText`, and a disabled one in `GrayText` at full opacity. The underline stays, so a link is still told from the text around it.
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: a link is drawn in `LinkText`, and a disabled one in `GrayText` at full opacity. The underline stays, so a link is still told from the text around it.
 
 ## Departures
 

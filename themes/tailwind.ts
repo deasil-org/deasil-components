@@ -1,7 +1,7 @@
 import type { Theme } from "../src/tokens";
 
 // Modelled on Tailwind CSS's default theme (MIT). Independent of, and not
-// affiliated with, Tailwind Labs.
+// affiliated with, Tailwind CSS.
 //
 // Values read from tailwindcss 3.4.19: the default palette in
 // src/public/colors.js, and theme.borderRadius, boxShadow and fontSize from

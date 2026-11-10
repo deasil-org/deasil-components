@@ -59,7 +59,7 @@ grows them to the touch target.
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A chosen button is drawn `Highlight` with `HighlightText`, and a `HighlightText` border, so it stands out from one that is not chosen, which keeps its border in `ButtonText`. A grouped option has a transparent border so that choosing it does not change its size. A disabled button is `GrayText`; a chosen, disabled one also gets a double border, so it is still told from the others.
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: a chosen button is drawn `Highlight` with `HighlightText`, and a `HighlightText` border, so it stands out from one that is not chosen, which keeps its border in `ButtonText`. A grouped option has a transparent border so that choosing it does not change its size. A disabled button is `GrayText`; a chosen, disabled one also gets a double border, so it is still told from the others.
 
 ## Departures
 

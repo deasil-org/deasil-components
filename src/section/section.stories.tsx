@@ -24,7 +24,7 @@ export const Raised: Story = {
       <Section heading="Why it is simple">
         <Text>A plain band on the page surface.</Text>
       </Section>
-      <Section tone="raised" heading="How it works">
+      <Section surface="raised" heading="How it works">
         <Text>A raised band between hairlines sets this section apart.</Text>
       </Section>
       <Section heading="Questions" headingLevel={3} headingSize="xl">
@@ -55,7 +55,7 @@ export const PhoneWidth: Story = {
   parameters: { viewport: { defaultViewport: "mobile1" } },
   render: () => (
     <div style={{ inlineSize: 320, maxInlineSize: "100%" }}>
-      <Section tone="raised" heading="Anwendungsbeispiele und Preisübersicht">
+      <Section surface="raised" heading="Anwendungsbeispiele und Preisübersicht">
         <Text>Content never touches the edge of the screen.</Text>
       </Section>
     </div>

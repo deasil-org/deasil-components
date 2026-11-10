@@ -50,7 +50,7 @@ The label row carries React Aria's `data-selected`, `data-indeterminate`, `data-
 |---|---|---|
 | `children` | `ReactNode` | Required. The label. |
 | `description` | `ReactNode` | Help text under the label. It describes the control and is not part of its name. |
-| `errorMessage` | `ReactNode | (validation) => string` | `Checkbox` only. Shown whenever the checkbox is invalid, whether `isInvalid` is set or validation (`validate`, or `isRequired`) found a problem; falls back to the validation message. Linked with `aria-describedby`. |
+| `errorMessage` | `ReactNode \| (validation) => string` | `Checkbox` only. Shown whenever the checkbox is invalid, whether `isInvalid` is set or validation (`validate`, or `isRequired`) found a problem; falls back to the validation message. Linked with `aria-describedby`. |
 
 `CheckboxGroup` and `RadioGroup`:
 
@@ -92,7 +92,7 @@ use a checkbox where the choice is saved later with a form. A switch has no requ
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: The box, the radio ring and the switch track are all drawn with a border, because fills are dropped. A chosen checkbox is `Highlight` with a `HighlightText` mark; a chosen radio is a `Highlight` ring around a `Canvas` centre; a chosen switch has a `Highlight` track and a `HighlightText` thumb, and an unchosen one has a `Canvas` track with a `ButtonText` thumb. Hovering turns a border `Highlight`. An invalid box or radio has a dashed border and a second dashed line inside it, and the error text stays. A disabled control is `GrayText`, a disabled chosen checkbox is filled `GrayText`, and none of them fade.
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: the box, the radio ring and the switch track are all drawn with a border, because fills are dropped. A chosen checkbox is `Highlight` with a `HighlightText` mark; a chosen radio is a `Highlight` ring around a `Canvas` centre; a chosen switch has a `Highlight` track and a `HighlightText` thumb, and an unchosen one has a `Canvas` track with a `ButtonText` thumb. Hovering turns a border `Highlight`. An invalid box or radio has a dashed border and a second dashed line inside it, and the error text stays. A disabled control is `GrayText`, a disabled chosen checkbox is filled `GrayText`, and none of them fade.
 
 ## Departures
 

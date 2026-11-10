@@ -47,7 +47,7 @@ what is chosen.
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: The current link is drawn `Highlight` with `HighlightText` and a border. The others keep a transparent border, so the current one does not resize the row. Focus is an outline in `Highlight`.
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: the current link is drawn `Highlight` with `HighlightText` and a border. The others keep a transparent border, so the current one does not resize the row. Focus is an outline in `Highlight`.
 
 ## Departures
 

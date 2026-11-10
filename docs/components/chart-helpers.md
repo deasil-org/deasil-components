@@ -14,7 +14,7 @@ const days = [
 const bucket = bucketFor(90); // "day"
 const points = bucketSeries(days, bucket);
 chartMode(points); // "single": one point has a value
-niceTicks(1234); // [0, 1500, 3000]
+niceTicks(1930); // [0, 1000, 2000]
 seriesColour(1); // "var(--dc-color-chart-2)"
 ```
 

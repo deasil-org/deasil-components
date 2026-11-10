@@ -29,8 +29,6 @@ What a control means, never how heavy it looks.
 | `danger` | Destructive or wrong: deleting, an error. |
 | `success` | Done or good: a saved change, a rising figure. |
 | `warning` | Needs attention, but nothing is wrong yet: a limit that is close. |
-| `plain` | `Section` only. Sits on the page surface. This is a surface, not a meaning. |
-| `raised` | `Section` only. The raised surface, between hairlines. This is a surface, not a meaning. |
 
 Never carry a tone in colour alone. Say it in the words (or an icon) as well as the colour, so it
 reads in High Contrast, in print and to a screen reader.
@@ -88,7 +86,6 @@ for secondary information, and `weight`, one of `regular`, `medium`, `semibold` 
 | MenuItem | | `neutral`, `danger` | |
 | Meter | | `accent`, `success`, `warning`, `danger` | |
 | FormMessage | | `danger`, `success` | |
-| Section | | `plain`, `raised` | |
 | Modal | | | `sm`, `md`, `lg` |
 | Icon | | | `sm`, `md`, `lg` |
 | Heading | | | type-scale steps `sm` to `display` |
@@ -107,12 +104,13 @@ Everything else uses React Aria's names, so a product that knows React Aria alre
 - Events are `onPress`, `onChange`, `onSelectionChange`, `onOpenChange`, `onAction`.
 - Controlled and uncontrolled values are `value` and `defaultValue`, `isOpen` and `defaultOpen`,
   `selectedKeys` and `defaultSelectedKeys`.
+- `Section` takes `surface`, `"plain"` or `"raised"`, for the background it sits on. It is not a `tone`, because a surface carries no meaning.
 - A field's visible name is `label`, its help is `description`, its error is `errorMessage`.
 
-## Mapping from AnalyticsTrend's names
+## Mapping from earlier names
 
-AnalyticsTrend is Deasil's own product, and it is the first one to adopt the library. Its earlier
-components and styles used different names. This table maps them to the library's.
+Earlier versions of these components and styles used different names. This table maps them to the
+library's.
 
 Variants:
 
@@ -139,6 +137,6 @@ Tokens and classes:
 | any other `--x` | `--dc-color-x`, or the group it belongs to |
 | `.ui-*` classes | `.dc-*` |
 
-The old design had no neutral, success or warning colours of its own. The library's themes choose
-values for them that pass contrast, and change none of the values AnalyticsTrend already used.
+The earlier design had no neutral, success or warning colours of its own. The library's themes choose
+values for them that pass contrast, and change none of the values the earlier design already used.
 See [tokens](tokens.md) for every token.

@@ -71,7 +71,7 @@ translations do not push the page sideways at 320px.
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: Every button is drawn with a `ButtonText` border, so a soft or plain button, whose fill the system removes, still has an edge. Hovered and pressed buttons turn the border `Highlight`. A disabled button is `GrayText` in both text and border, at full opacity, so it is greyed by colour rather than by fading. The focus ring is an outline, which High Contrast keeps, in `Highlight`. A pending button keeps its spinner, drawn in the text colour.
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: every button is drawn with a `ButtonText` border, so a soft or plain button, whose fill the system removes, still has an edge. Hovered and pressed buttons turn the border `Highlight`. A disabled button is `GrayText` in both text and border, at full opacity, so it is greyed by colour rather than by fading. The focus ring is an outline, which High Contrast keeps, in `Highlight`. A pending button keeps its spinner, drawn in the text colour.
 
 ## Departures
 

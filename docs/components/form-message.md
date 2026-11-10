@@ -50,7 +50,7 @@ text already in place.
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A danger message has a heavy double `CanvasText` border and a success message a thin solid one, so the two are told apart by the line rather than the colour, and the title and text say which it is. The links to fields are `LinkText`, and a focused link has a `Highlight` outline.
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: a danger message has a heavy double `CanvasText` border and a success message a thin solid one, so the two are told apart by the line rather than the colour, and the title and text say which it is. The links to fields are `LinkText`, and a focused link has a `Highlight` outline.
 
 ## Departures
 

@@ -16,7 +16,7 @@ export function Container({ className, ...props }: ContainerProps) {
 
 export interface SectionProps extends Omit<ComponentProps<"section">, "children"> {
   /** `plain` sits on the page surface; `raised` is a band on the raised surface between hairlines. */
-  tone?: "plain" | "raised";
+  surface?: "plain" | "raised";
   /** A title for the section. It also names the section as a region. */
   heading?: ReactNode;
   /** The heading's level in the document outline. Defaults to 2. */
@@ -32,7 +32,7 @@ export interface SectionProps extends Omit<ComponentProps<"section">, "children"
  * `aria-labelledby` or `aria-label` to make it one.
  */
 export function Section({
-  tone = "plain",
+  surface = "plain",
   heading,
   headingLevel = 2,
   headingSize,
@@ -45,7 +45,7 @@ export function Section({
       {...props}
       aria-labelledby={props["aria-labelledby"] ?? (heading ? headingId : undefined)}
       className={props.className ? `dc-section ${props.className}` : "dc-section"}
-      data-tone={tone}
+      data-surface={surface}
     >
       <Container>
         {heading ? (

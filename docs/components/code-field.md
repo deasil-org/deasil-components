@@ -43,7 +43,7 @@ shows "Use at least 6 characters", in the active language. A given `errorMessage
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A CodeField is a TextField, so it follows the same rules. The field's box keeps its border and turns it `Highlight` when hovered or focused; focus also draws a `Highlight` outline. A field in error has a dashed border with a second dashed line just inside it, so it reads as invalid without colour, and the error text stays. A disabled field is `GrayText`, a read-only one has a dotted border, and the placeholder is `GrayText`.
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: a CodeField is a TextField, so it follows the same rules. The field's box keeps its border and turns it `Highlight` when hovered or focused; focus also draws a `Highlight` outline. A field in error has a dashed border with a second dashed line just inside it, so it reads as invalid without colour, and the error text stays. A disabled field is `GrayText`, a read-only one has a dotted border, and the placeholder is `GrayText`.
 
 ## Departures
 

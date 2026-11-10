@@ -34,7 +34,7 @@ leave it out.
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A Fieldset draws no border or fill of its own, so nothing changes: its legend and description use the system text colours, and the fields inside follow their own notes.
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: a Fieldset draws no border or fill of its own, so nothing changes: its legend and description use the system text colours, and the fields inside follow their own notes.
 
 ## Departures
 

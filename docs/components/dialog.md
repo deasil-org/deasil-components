@@ -45,7 +45,7 @@ placed below a labelled sheet does not, so give it an `aria-label` of its own.
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A Dialog is the content of a Modal, Drawer or AlertDialog. Those draw the `CanvasText` border, so the dialog's own content needs nothing.
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: a Dialog is the content of a Modal, Drawer or AlertDialog. Those draw the `CanvasText` border, so the dialog's own content needs nothing.
 
 ## Departures
 

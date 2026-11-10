@@ -1,7 +1,7 @@
 import type { Theme } from "../src/tokens";
 
-// Modelled on MUI Joy UI's default theme (MIT). Independent of, and not
-// affiliated with, MUI.
+// Modelled on Joy UI's default theme (MIT). Independent of, and not
+// affiliated with, Joy UI.
 //
 // Values read from @mui/joy 5.0.0-beta.52 (the latest 5.x), extendTheme()
 // and its colors: primary is blue, neutral is grey, danger is red, success is

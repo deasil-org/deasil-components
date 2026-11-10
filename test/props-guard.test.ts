@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { collectAliases, findProps, type PropName } from "./props-scan.ts";
 
 const root = process.cwd();
 
@@ -8,7 +9,7 @@ function sources(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) return sources(path);
-    const source = name.endsWith(".tsx") && !name.endsWith(".test.tsx") && !name.endsWith(".stories.tsx");
+    const source = /[.]tsx?$/.test(name) && !/[.](test|stories)[.]tsx?$/.test(name) && !name.endsWith(".d.ts");
     return source ? [path] : [];
   });
 }
@@ -18,26 +19,12 @@ const files = sources(resolve(root, "src")).map((path) => ({
   text: readFileSync(path, "utf8"),
 }));
 
-const quoted = (text: string) => [...text.matchAll(/"([^"]+)"/g)].map((m) => m[1]!);
+const aliases = collectAliases(files.map((f) => f.text));
 
-// `export type ButtonTone = "accent" | ...;` so a prop typed with the alias can be resolved.
-const aliases = new Map<string, string[]>();
-for (const { text } of files) {
-  for (const m of text.matchAll(/export type (\w+) =\s*((?:"[^"]+"\s*\|?\s*)+);/g)) aliases.set(m[1]!, quoted(m[2]!));
-}
-
-type Found = { name: "variant" | "tone" | "size"; values: string[]; file: string };
+type Found = { name: PropName; values: string[]; file: string };
 
 function found(): Found[] {
-  const out: Found[] = [];
-  for (const { path, text } of files) {
-    for (const m of text.matchAll(/^\s*(variant|tone|size)\??:\s*([^;\n]+);/gm)) {
-      const type = m[2]!.trim();
-      const values = type.includes('"') ? quoted(type) : (aliases.get(type) ?? []);
-      if (values.length > 0) out.push({ name: m[1] as Found["name"], values, file: path });
-    }
-  }
-  return out;
+  return files.flatMap(({ path, text }) => findProps(text, aliases).map((prop) => ({ ...prop, file: path })));
 }
 
 const props = readFileSync(resolve(root, "docs/props.md"), "utf8");

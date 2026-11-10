@@ -109,7 +109,7 @@ variables cannot be used in media queries.
 
 ## Forced colours
 
-In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A Form draws nothing of its own. Its fields, buttons and messages follow their own notes, and a pending form keeps the same borders while its fields lock.
+Form adds no forced-colours rules of its own. Its fields, buttons and messages carry their own, described on their pages, and a pending form looks the same as any other while its fields lock.
 
 ## Departures
 

@@ -13,7 +13,7 @@
     padding-block: var(--dc-space-8);
   }
 
-  .dc-section[data-tone="raised"] {
+  .dc-section[data-surface="raised"] {
     background: var(--dc-color-surface-raised);
     border-block: var(--dc-border-width) solid var(--dc-color-border);
   }

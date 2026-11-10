@@ -36,8 +36,9 @@ import { Drawer } from "deasil-components";
 ## Variants
 
 `placement` is exposed as `data-placement`. `start` and `end` are logical sides, so they flip in
-right-to-left languages, and the slide-in is mirrored with `:dir(rtl)`. Below 600px the drawer takes
-`narrowPlacement`, which is `bottom` unless set; a navigation drawer keeps sliding in from the side with
+right-to-left languages, and the slide-in is mirrored with `:dir(rtl)`. At 600px and narrower the drawer takes
+`narrowPlacement`, which is `bottom` unless set. The server and the first render use `placement`, and
+`narrowPlacement` applies after mount, so the drawer never differs between server and browser; a navigation drawer keeps sliding in from the side with
 `narrowPlacement="start"`. As `bottom` it is
 rounded at the top like a sheet and at most 85dvh tall.
 

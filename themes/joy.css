@@ -1,5 +1,5 @@
-/* Modelled on MUI Joy UI's default theme (MIT). Independent of, and not
-   affiliated with, MUI. Every value is a literal, and each one mirrors
+/* Modelled on Joy UI's default theme (MIT). Independent of, and not
+   affiliated with, Joy UI. Every value is a literal, and each one mirrors
    themes/joy.ts, which the tests hold to this file. The theme applies on
    <html> and on any element that carries data-theme, so a story can draw
    light and dark side by side. */

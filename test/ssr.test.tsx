@@ -400,7 +400,7 @@ export const FIXTURES: Record<string, () => ReactElement> = {
   ),
   Container: () => <main.Container>Content</main.Container>,
   Section: () => (
-    <main.Section heading="Pricing" headingLevel={3} tone="raised">
+    <main.Section heading="Pricing" headingLevel={3} surface="raised">
       Plans
     </main.Section>
   ),

@@ -6,7 +6,7 @@ optional heading.
 ```tsx
 import { Section } from "deasil-components";
 
-<Section heading="Plans" headingLevel={2} tone="raised">
+<Section heading="Plans" headingLevel={2} surface="raised">
   …
 </Section>
 ```
@@ -14,7 +14,7 @@ import { Section } from "deasil-components";
 ## Anatomy
 
 ```
-section.dc-section                   data-tone, aria-labelledby the heading
+section.dc-section                   data-surface, aria-labelledby the heading
   .dc-container
     h2…h6.dc-heading.dc-section-heading   optional
     children
@@ -24,7 +24,7 @@ section.dc-section                   data-tone, aria-labelledby the heading
 
 | Prop | Notes |
 |---|---|
-| `tone` | `plain` (default) sits on the surface; `raised` is the raised surface between hairlines. |
+| `surface` | `plain` (default) sits on the surface; `raised` is the raised surface between hairlines. |
 | `heading` | Optional title, drawn with `Heading`. It names the section as a region. |
 | `headingLevel` | 1 to 6. Defaults to 2. |
 | `headingSize` | A type-scale step, independent of the level. |
@@ -34,8 +34,8 @@ Other `section` attributes pass through.
 
 ## Variants
 
-`tone` is `data-tone`. The vertical padding is `--dc-space-8`, or `--dc-space-7` at 600px and
-narrower. The raised tone has a hairline above and below, so it stays a band in forced colours, which
+`surface` is `data-surface`. The vertical padding is `--dc-space-8`, or `--dc-space-7` at 600px and
+narrower. The raised surface has a hairline above and below, so it stays a band in forced colours, which
 drop the background.
 
 ## Departures

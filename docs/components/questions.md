@@ -39,7 +39,7 @@ Without a `title` there is no heading, no region and no head: the group sits in 
 | `title` | `ReactNode` | | Titles the section and makes it a region. |
 | `eyebrow` | `ReactNode` | | Above the title. Needs `title`: without one it is not drawn. |
 | `description` | `ReactNode` | | Under the title. Needs `title`: without one it is not drawn. |
-| `headingLevel` | `2 | 3 | 4 | 5` | `2` | The title's level. The questions sit one level below it, so the most is 5 (questions at 6). Without a title it is the level the title would have had. |
+| `headingLevel` | `2 \| 3 \| 4 \| 5` | `2` | The title's level. The questions sit one level below it, so the most is 5 (questions at 6). Without a title it is the level the title would have had. |
 | `allowsMultipleExpanded` | `boolean` | `true` | Set to `false` to close the others when one opens. |
 
 ### questionsData(items)

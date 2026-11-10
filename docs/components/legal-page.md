@@ -39,7 +39,7 @@ The page carries no text of its own. The document, its headings and its wording 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `title` | `string` | | Required. The page's only `<h1>`. |
-| `updated` | `Date | string` | | A calendar date: a `Date` or a `"YYYY-MM-DD"` string. It is read from its UTC fields and written for the active language, so the server and the browser agree and nobody sees the day before. Build a `Date` with `Date.UTC(...)` or `new Date("YYYY-MM-DD")`, not as local midnight. |
+| `updated` | `Date \| string` | | A calendar date: a `Date` or a `"YYYY-MM-DD"` string. It is read from its UTC fields and written for the active language, so the server and the browser agree and nobody sees the day before. Build a `Date` with `Date.UTC(...)` or `new Date("YYYY-MM-DD")`, not as local midnight. |
 | `children` | `ReactNode` | | Required. Each direct `<h2>` child joins "On this page". |
 | `otherDocuments` | `{ href: string; label: string }[]` | | Links beside the text. |
 
@@ -77,4 +77,4 @@ Compared with the earlier version, which was written for one product:
 - The document list, titles, paths and the wording are the caller's: `otherDocuments` replaces a fixed set of four.
 - The notice about translations and the site's header and footer are gone.
 - There is no collapsed list on a phone and no marking of the section being read; one list serves every width.
-- `updated` is a `Date`, not a string.
+- `updated` takes a `Date` or a `"YYYY-MM-DD"` string, and is written from its UTC fields.
