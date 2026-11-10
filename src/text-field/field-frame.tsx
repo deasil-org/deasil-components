@@ -60,7 +60,7 @@ export function useFieldValue<T>(
  * pressed Enter in it. Validity is only shown after that, never on first
  * render. Returns the handlers to put on the React Aria field.
  */
-export function useValidated<Blur, Key extends { key: string }>(props: {
+export function useValidated<Blur, Key extends { key: string; continuePropagation?: () => void }>(props: {
   onBlur?: (event: Blur) => void;
   onKeyDown?: (event: Key) => void;
 }) {
@@ -74,7 +74,10 @@ export function useValidated<Blur, Key extends { key: string }>(props: {
       },
       onKeyDown: (event: Key) => {
         if (event.key === "Enter") setValidated(true);
-        props.onKeyDown?.(event);
+        // React Aria stops a key press at the field once a handler is attached, so Escape would
+        // never reach a dialog around it. Pass it on unless the caller handles keys itself.
+        if (props.onKeyDown) props.onKeyDown(event);
+        else event.continuePropagation?.();
       },
     },
   };

@@ -122,6 +122,8 @@ const EN = {
   "validation.pattern": "Match the format asked for",
   "validation.rangeUnderflow": "Enter a value of {min} or more",
   "validation.rangeOverflow": "Enter a value of {max} or less",
+  showPassword: "Show password",
+  hidePassword: "Hide password",
 } as const;
 
 export type StringKey = keyof typeof EN;
@@ -233,6 +235,8 @@ const FR: Record<StringKey, string> = {
   "validation.pattern": "Respectez le format demandé",
   "validation.rangeUnderflow": "Saisissez une valeur d’au moins {min}",
   "validation.rangeOverflow": "Saisissez une valeur d’au plus {max}",
+  showPassword: "Afficher le mot de passe",
+  hidePassword: "Masquer le mot de passe",
 };
 
 const ES: Record<StringKey, string> = {
@@ -341,6 +345,8 @@ const ES: Record<StringKey, string> = {
   "validation.pattern": "Respeta el formato solicitado",
   "validation.rangeUnderflow": "Introduce un valor de {min} o más",
   "validation.rangeOverflow": "Introduce un valor de {max} o menos",
+  showPassword: "Mostrar contraseña",
+  hidePassword: "Ocultar contraseña",
 };
 
 const PT: Record<StringKey, string> = {
@@ -449,6 +455,8 @@ const PT: Record<StringKey, string> = {
   "validation.pattern": "Siga o formato solicitado",
   "validation.rangeUnderflow": "Informe um valor de {min} ou mais",
   "validation.rangeOverflow": "Informe um valor de {max} ou menos",
+  showPassword: "Mostrar senha",
+  hidePassword: "Ocultar senha",
 };
 
 const DE: Record<StringKey, string> = {
@@ -557,6 +565,8 @@ const DE: Record<StringKey, string> = {
   "validation.pattern": "Halten Sie das geforderte Format ein",
   "validation.rangeUnderflow": "Geben Sie einen Wert ab {min} ein",
   "validation.rangeOverflow": "Geben Sie einen Wert bis {max} ein",
+  showPassword: "Passwort anzeigen",
+  hidePassword: "Passwort verbergen",
 };
 
 export const STRINGS: Record<Language, Record<StringKey, string>> = {

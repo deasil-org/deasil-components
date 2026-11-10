@@ -44,6 +44,24 @@ describe.each(FIELDS)("%s shared behaviour", (_name, build, role, sample) => {
     expect(screen.getByRole(role, { name: "Name" })).toHaveAccessibleDescription("Shown on invoices");
   });
 
+  it("lets key presses reach the surroundings, so Escape can close a dialog around it", async () => {
+    const seen: string[] = [];
+    render(<div onKeyDown={(event) => seen.push(event.key)}>{build({})}</div>);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole(role, { name: "Name" }));
+    await user.keyboard("{Escape}");
+    expect(seen).toContain("Escape");
+  });
+
+  it("still calls the caller's own onKeyDown", async () => {
+    const onKeyDown = vi.fn();
+    render(build({ onKeyDown }));
+    const user = userEvent.setup();
+    await user.click(screen.getByRole(role, { name: "Name" }));
+    await user.keyboard("a");
+    expect(onKeyDown).toHaveBeenCalled();
+  });
+
   it("says whether the field is required or optional", () => {
     render(build({ necessity: "optional" }));
     expect(screen.getByText("Optional")).toBeInTheDocument();
