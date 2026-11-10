@@ -1,0 +1,145 @@
+/*
+ * Narrow is 600px and narrower; CSS variables cannot be used in media
+ * queries, so the width is fixed here.
+ */
+@layer dc.components {
+  .dc-auth {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    background: var(--dc-color-surface);
+    color: var(--dc-color-text);
+    font-family: var(--dc-font-body);
+  }
+
+  .dc-auth-skip {
+    position: absolute;
+    inset-inline-start: -9999px;
+    inset-block-start: var(--dc-space-3);
+    padding: var(--dc-space-2) var(--dc-space-4);
+    background: var(--dc-color-surface-raised);
+    color: var(--dc-color-text);
+    border: var(--dc-border-width) solid var(--dc-color-border-strong);
+    border-radius: var(--dc-radius-control);
+    font-size: var(--dc-text-sm);
+    font-weight: var(--dc-font-weight-medium);
+  }
+
+  .dc-auth-skip:focus {
+    inset-inline-start: var(--dc-space-3);
+    z-index: 20;
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  .dc-auth-header {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: var(--dc-layout-page);
+    margin-inline: auto;
+    padding: var(--dc-space-4) var(--dc-space-5);
+  }
+
+  .dc-auth-body {
+    box-sizing: border-box;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dc-space-6);
+    align-items: start;
+    inline-size: 100%;
+    max-inline-size: var(--dc-layout-page);
+    margin-inline: auto;
+    padding: var(--dc-space-5);
+  }
+
+  .dc-auth-body[data-aside] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .dc-auth-main {
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 30rem;
+    justify-self: center;
+    outline: none;
+  }
+
+  .dc-auth-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--dc-space-4);
+    padding: var(--dc-space-6);
+    background: var(--dc-color-surface-raised);
+    border: var(--dc-border-width) solid var(--dc-color-border);
+    border-radius: var(--dc-radius-panel);
+    box-shadow: var(--dc-shadow-raised);
+  }
+
+  .dc-auth-title {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-auth-description {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dc-auth-aside {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 30rem;
+    padding: var(--dc-space-5);
+    background: var(--dc-color-surface-sidebar);
+    border-radius: var(--dc-radius-panel);
+    overflow-wrap: anywhere;
+  }
+
+  .dc-auth-footer {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: var(--dc-layout-page);
+    margin-inline: auto;
+    padding: var(--dc-space-5);
+    color: var(--dc-color-text-muted);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+  }
+
+  /* One column on a phone: the panel falls below the form. This is CSS so the server's markup is already right. */
+  @media (max-width: 600px) {
+    .dc-auth-body,
+    .dc-auth-body[data-aside] {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--dc-space-4);
+    }
+
+    .dc-auth-main,
+    .dc-auth-aside {
+      max-inline-size: none;
+    }
+
+    .dc-auth-header,
+    .dc-auth-footer {
+      padding-inline: var(--dc-space-4);
+    }
+
+    .dc-auth-card {
+      padding: var(--dc-space-5);
+    }
+  }
+
+  /* A shadow and a background are dropped, so each panel keeps a visible edge. */
+  @media (forced-colors: active) {
+    .dc-auth-card,
+    .dc-auth-aside {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+  }
+}

@@ -485,6 +485,24 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       <views.PageHeader title="Overview" eyebrow="Reports" description="This week" actions={<main.Button>Export</main.Button>} />
     </views.AppShell>
   ),
+  AuthLayout: () => (
+    <views.AuthLayout logo={<a href="/">Acme</a>} title="Sign in" description="Use your details." aside={<p>Side note</p>} footer={<p>Footer</p>}>
+      <form aria-label="Sign in">
+        <main.TextField label="Email" />
+      </form>
+    </views.AuthLayout>
+  ),
+  ErrorPage: () => (
+    <views.ErrorPage status={404} title="Page not found" message="It may have moved." action={<a href="/">Back</a>} />
+  ),
+  LegalPage: () => (
+    <views.LegalPage title="Terms" updated={new Date("2026-03-05T00:00:00Z")} otherDocuments={[{ href: "/privacy", label: "Privacy" }]}>
+      <h2>Scope</h2>
+      <p>Text.</p>
+      <h2 id="changes">Changes</h2>
+      <p>Text.</p>
+    </views.LegalPage>
+  ),
   PageHeader: () => (
     <views.PageHeader
       title="Reports"
