@@ -9,6 +9,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoAxeViolations } from "../../test/axe.ts";
 import { AppShell, type AppShellNavItem } from "./app-shell.tsx";
 
+// The shell draws both layouts and CSS shows one; jsdom applies no CSS, so both banners count here.
+const BOTH_LAYOUTS = ["landmark-no-duplicate-banner", "landmark-unique"];
+
 const CSS = readFileSync(join(import.meta.dirname, "app-shell.css"), "utf8");
 
 function mockMedia(matches: boolean) {
@@ -127,7 +130,7 @@ describe("AppShell, wide", () => {
 
   it("passes axe", async () => {
     const { container } = render(shell());
-    await expectNoAxeViolations(container);
+    await expectNoAxeViolations(container, BOTH_LAYOUTS);
   });
 });
 
@@ -184,9 +187,9 @@ describe("AppShell, narrow", () => {
     mockMedia(true);
     const user = userEvent.setup();
     const { container } = render(shell());
-    await expectNoAxeViolations(container);
+    await expectNoAxeViolations(container, BOTH_LAYOUTS);
     await user.click(screen.getByRole("button", { name: "Menu" }));
-    await expectNoAxeViolations(document.body);
+    await expectNoAxeViolations(document.body, BOTH_LAYOUTS);
   });
 });
 

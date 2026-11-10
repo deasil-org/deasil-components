@@ -36,19 +36,26 @@ const annotations = {
   initialGlobals: { ...preview.initialGlobals, theme: THEME_NAMES[0] },
 };
 
-describe.each(Object.entries(modules))("%s", (_path, module) => {
+// AppShell draws both its layouts and lets CSS show one (a banner in the top
+// bar on a phone, one in the logo area on a wide screen). jsdom applies no
+// CSS, so both banners count here; the browser shows one. The browser build is
+// where that is checked, so these two rules are left out for its stories.
+const BOTH_LAYOUTS = ["landmark-no-duplicate-banner", "landmark-unique"];
+const exceptFor = (path: string) => (path.endsWith("/views/app-shell.stories.tsx") ? BOTH_LAYOUTS : []);
+
+describe.each(Object.entries(modules))("%s", (path, module) => {
   const stories = Object.entries(composeStories(module as Parameters<typeof composeStories>[0], annotations)) as [
     string,
     React.ComponentType,
   ][];
   it.each(stories)("%s renders and passes axe", async (_name, Story) => {
     const { container } = render(<Story />);
-    await expectNoAxeViolations(container);
+    await expectNoAxeViolations(container, exceptFor(path));
   });
   const withPlay = stories.filter(([, Story]) => Boolean((Story as { play?: unknown }).play));
   it.skipIf(withPlay.length === 0).each(withPlay)("%s passes axe after its play function", async (_name, Story) => {
     await (Story as unknown as { run: () => Promise<void> }).run();
-    await expectNoAxeViolations(document.body);
+    await expectNoAxeViolations(document.body, exceptFor(path));
     cleanup();
   });
   it.each(stories)("%s has unique ids in side-by-side mode", (_name, Story) => {

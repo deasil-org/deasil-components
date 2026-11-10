@@ -78,8 +78,8 @@ never reopens by itself.
 `logo` is rendered twice, once in each layout, with one copy always hidden, so it must not carry an
 `id`. The logo area is a `<header>` (a banner landmark) in both layouts. `navLabel` is required
 because the navigation's name is product wording, which the library cannot supply. The `header` slot
-is a plain `div`, so a caller may pass a `<header>` of their own without creating a second banner by
-accident. On a phone the `header` sticks just below the bar, using `--dc-shell-topbar-size`.
+is a plain `div`: pass content, not a `<header>`. A `<header>` there is a second banner landmark beside
+the logo area's, and a screen reader lists both. On a phone the `header` sticks just below the bar, using `--dc-shell-topbar-size`.
 
 ## Departures
 
