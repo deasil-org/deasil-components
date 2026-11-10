@@ -6,6 +6,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 // Opening and closing a sheet moves focus in an effect; under a busy full run
 // that can take longer than the default second, so every wait here is patient.
 const patient = { timeout: 5000 };
+
+// React Aria starts a 500ms timer when a dialog mounts (a VoiceOver
+// workaround) that takes focus if it finds it on the dialog or on the body.
+// A test that closes a sheet within that window races the timer, so the
+// ordinary tests let it fire first, which makes them independent of load. The
+// race itself is tested on purpose, in its own block below.
+const DIALOG_TIMER_MS = 500;
+const afterDialogTimer = () => new Promise((resolve) => setTimeout(resolve, DIALOG_TIMER_MS + 100));
 import { ComboBox, Drawer, Modal, Select } from "../src/index.ts";
 
 // A phone: every query matches, so the narrow layout is on.
@@ -49,6 +57,7 @@ describe("a Select inside a Drawer, at phone width", () => {
     setup();
     await user.click(screen.getByRole("button", { name: "Open filters" }));
     const drawer = await screen.findByRole("dialog", { name: "Filters" }, patient);
+    await afterDialogTimer();
     await user.click(field());
     const sheet = await screen.findByRole("dialog", { name: "Country" }, patient);
     expect(sheet.closest(".dc-sheet")).not.toBeNull();
@@ -69,6 +78,7 @@ describe("a Select inside a Drawer, at phone width", () => {
     setup();
     await user.click(screen.getByRole("button", { name: "Open filters" }));
     await screen.findByRole("dialog", { name: "Filters" }, patient);
+    await afterDialogTimer();
     await user.click(field());
     await screen.findByRole("dialog", { name: "Country" }, patient);
     await user.keyboard("{Escape}");
@@ -82,6 +92,7 @@ describe("a Select inside a Drawer, at phone width", () => {
     setup();
     await user.click(screen.getByRole("button", { name: "Open filters" }));
     await screen.findByRole("dialog", { name: "Filters" }, patient);
+    await afterDialogTimer();
     await user.click(field());
     await screen.findByRole("dialog", { name: "Country" }, patient);
     await user.keyboard("{ArrowDown}{Enter}");
@@ -109,6 +120,7 @@ describe("a ComboBox inside a Modal, at phone width", () => {
     setup();
     await user.click(screen.getByRole("button", { name: "Open address" }));
     const modal = await screen.findByRole("dialog", { name: "Address" }, patient);
+    await afterDialogTimer();
     await user.click(field());
     const sheet = await screen.findByRole("dialog", { name: "Country" }, patient);
     const sheetOverlay = sheet.closest(".dc-sheet-overlay")!;
@@ -124,6 +136,7 @@ describe("a ComboBox inside a Modal, at phone width", () => {
     setup();
     await user.click(screen.getByRole("button", { name: "Open address" }));
     await screen.findByRole("dialog", { name: "Address" }, patient);
+    await afterDialogTimer();
     await user.click(field());
     await screen.findByRole("dialog", { name: "Country" }, patient);
     await user.keyboard("{Escape}");
@@ -137,6 +150,7 @@ describe("a ComboBox inside a Modal, at phone width", () => {
     setup();
     await user.click(screen.getByRole("button", { name: "Open address" }));
     await screen.findByRole("dialog", { name: "Address" }, patient);
+    await afterDialogTimer();
     await user.click(field());
     await screen.findByRole("dialog", { name: "Country" }, patient);
     await user.click(screen.getByRole("option", { name: "Germany" }));
@@ -144,5 +158,57 @@ describe("a ComboBox inside a Modal, at phone width", () => {
     expect(screen.getByRole("dialog", { name: "Address" })).toBeInTheDocument();
     expect(field()).toHaveTextContent("Germany");
     await waitFor(() => expect(field()).toHaveFocus(), patient);
+  });
+});
+
+describe("closing a sheet inside the enclosing dialog's first half second", () => {
+  // Animation frames arrive late on a busy machine. Delay them past the
+  // dialog timer, so the timer fires between the sheet leaving and React
+  // Aria's own focus restore, the gap in which it used to take focus.
+  const lateFrames = () => {
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) =>
+      window.setTimeout(() => callback(performance.now()), 650),
+    );
+    vi.stubGlobal("cancelAnimationFrame", (handle: number) => window.clearTimeout(handle));
+  };
+
+  it("leaves focus on a Select's trigger", async () => {
+    const user = userEvent.setup();
+    phone();
+    render(
+      <Drawer title="Filters" trigger={<Button>Open filters</Button>}>
+        <Select label="Country" items={COUNTRIES} />
+      </Drawer>,
+    );
+    await user.click(screen.getByRole("button", { name: "Open filters" }));
+    await screen.findByRole("dialog", { name: "Filters" }, patient);
+    await user.click(screen.getByRole("button", { name: /Country/ }));
+    await screen.findByRole("dialog", { name: "Country" }, patient);
+    lateFrames();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Country" })).toBeNull(), patient);
+    expect(screen.getByRole("button", { name: /Country/ })).toHaveFocus();
+    await afterDialogTimer();
+    expect(screen.getByRole("button", { name: /Country/ })).toHaveFocus();
+  });
+
+  it("leaves focus on a ComboBox's trigger", async () => {
+    const user = userEvent.setup();
+    phone();
+    render(
+      <Modal title="Address" trigger={<Button>Open address</Button>}>
+        <ComboBox label="Country" items={COUNTRIES} />
+      </Modal>,
+    );
+    await user.click(screen.getByRole("button", { name: "Open address" }));
+    await screen.findByRole("dialog", { name: "Address" }, patient);
+    await user.click(screen.getByRole("combobox", { name: /Country/ }));
+    await screen.findByRole("dialog", { name: "Country" }, patient);
+    lateFrames();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Country" })).toBeNull(), patient);
+    expect(screen.getByRole("combobox", { name: /Country/ })).toHaveFocus();
+    await afterDialogTimer();
+    expect(screen.getByRole("combobox", { name: /Country/ })).toHaveFocus();
   });
 });

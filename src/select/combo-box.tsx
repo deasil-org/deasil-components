@@ -54,6 +54,7 @@ export function ComboBox({
   // On a phone the input is in the sheet, so a required field is checked by a
   // stand-in input beside the trigger; its message is kept here.
   const [phoneError, setPhoneError] = useState<string | null>(null);
+  const phoneButton = useRef<HTMLButtonElement>(null);
   return (
     <AriaComboBox
       {...props}
@@ -76,13 +77,14 @@ export function ComboBox({
               isDisabled={isDisabled}
               isRequired={isRequired && props.validationBehavior !== "aria"}
               onPhoneInvalid={setPhoneError}
+              buttonRef={phoneButton}
               describedBy={{ description: Boolean(description), error: isInvalid }}
               hiddenName={props.allowsCustomValue || props.formValue === "text" ? props.name : undefined}
             />
           </FieldGroup>
           {description ? <FieldDescription>{description}</FieldDescription> : null}
           <FieldErrorText>{errorMessage ?? phoneError}</FieldErrorText>
-          <ResponsiveOverlay isCollectionField label={label}>
+          <ResponsiveOverlay isCollectionField label={label} returnFocusRef={phoneButton}>
             <ComboBoxPopup placeholder={placeholder}>{items ? optionFor : children}</ComboBoxPopup>
           </ResponsiveOverlay>
         </>
@@ -118,6 +120,8 @@ type PhoneProps = {
   /** Native required validation is on: the stand-in input is required. */
   isRequired: boolean;
   onPhoneInvalid: (message: string | null) => void;
+  /** The phone trigger, which the sheet returns focus to. */
+  buttonRef: RefObject<HTMLButtonElement | null>;
   describedBy: { description: boolean; error: boolean };
   hiddenName?: string;
 };
@@ -128,6 +132,7 @@ function ComboBoxControl({
   isDisabled,
   isRequired,
   onPhoneInvalid,
+  buttonRef,
   describedBy,
   hiddenName,
 }: PhoneProps) {
@@ -141,6 +146,7 @@ function ComboBoxControl({
         isDisabled={isDisabled}
         isRequired={isRequired}
         onPhoneInvalid={onPhoneInvalid}
+        buttonRef={buttonRef}
         describedBy={describedBy}
         hiddenName={hiddenName}
       />
@@ -166,6 +172,7 @@ function PhoneTrigger({
   isDisabled,
   isRequired,
   onPhoneInvalid,
+  buttonRef,
   describedBy,
   hiddenName,
 }: PhoneProps) {
@@ -177,7 +184,6 @@ function PhoneTrigger({
   const errorId = (useSlottedContext(TextContext, "errorMessage") as { id?: string } | null)?.id;
   const inputId = (useSlottedContext(InputContext) as { id?: string } | null)?.id;
   const valueId = useId();
-  const buttonRef = useRef<HTMLButtonElement>(null);
   const text = state.inputValue;
   // While the sheet is closed the trigger takes the input's id, so pressing the
   // label reaches it; the input needs the id back while the sheet is open.

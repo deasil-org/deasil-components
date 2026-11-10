@@ -1,4 +1,4 @@
-import { type ReactNode, useContext } from "react";
+import { type ReactNode, type RefObject, useContext, useLayoutEffect } from "react";
 import {
   ComboBoxStateContext,
   Dialog,
@@ -6,8 +6,10 @@ import {
   Modal,
   ModalOverlay,
   Popover,
+  PopoverContext,
   type PopoverProps,
   SelectStateContext,
+  useSlottedContext,
 } from "react-aria-components";
 import "./overlay-layer.css";
 import "./responsive-overlay.css";
@@ -36,6 +38,12 @@ export type ResponsiveOverlayProps = Omit<PopoverProps, "children"> & {
    * of the options.
    */
   isCollectionField?: boolean;
+  /**
+   * The element that opened the sheet, which takes focus the moment the sheet
+   * closes. Defaults to the trigger React Aria's field or trigger provides.
+   * A ComboBox, whose phone trigger is its own button, passes that button.
+   */
+  returnFocusRef?: RefObject<HTMLElement | null>;
 };
 
 /**
@@ -54,6 +62,7 @@ export function ResponsiveOverlay({
   label,
   hasDialog = false,
   isCollectionField = false,
+  returnFocusRef,
   ...popoverProps
 }: ResponsiveOverlayProps) {
   const narrow = useIsNarrow();
@@ -61,6 +70,8 @@ export function ResponsiveOverlay({
   const selectState = useContext(SelectStateContext);
   const comboBoxState = useContext(ComboBoxStateContext);
   const fieldState = selectState ?? comboBoxState;
+  const provided = useSlottedContext(PopoverContext) as { triggerRef?: RefObject<Element | null> } | null;
+  const triggerRef = returnFocusRef ?? provided?.triggerRef;
 
   if (!narrow) {
     const { className, ...rest } = popoverProps;
@@ -87,6 +98,7 @@ export function ResponsiveOverlay({
         onOpenChange={popoverProps.onOpenChange}
       >
         <Modal className="dc-sheet">
+          <ReturnFocus triggerRef={triggerRef} />
           <div className="dc-sheet-handle" aria-hidden="true" />
           {hasDialog ? (
             labelChildDialog(children, label)
@@ -99,6 +111,28 @@ export function ResponsiveOverlay({
       </ModalOverlay>
     </>
   );
+}
+
+/**
+ * Puts focus back on the sheet's trigger the moment the sheet leaves, not a
+ * frame later as React Aria's own focus restore does. An enclosing dialog
+ * runs a timer for its first half second that takes focus when it finds it on
+ * the body; a sheet closed in that window would otherwise lose focus to it
+ * between the two. With focus already on the trigger the timer leaves it be.
+ * Only acts when focus is inside the sheet or lost to the body, so a press on
+ * some other control keeps its focus.
+ */
+function ReturnFocus({ triggerRef }: { triggerRef?: RefObject<Element | null> }) {
+  useLayoutEffect(
+    () => () => {
+      const trigger = triggerRef?.current;
+      const active = document.activeElement;
+      const lost = !active || active === document.body || active.closest(".dc-sheet") !== null;
+      if (lost && trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
+    },
+    [triggerRef],
+  );
+  return null;
 }
 
 /**
