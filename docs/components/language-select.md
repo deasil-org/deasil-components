@@ -37,6 +37,10 @@ There is no variant, tone or size. On a phone the list opens as a sheet, as `Sel
 each option carries `lang`, a screen reader says "Deutsch" in German even when the page is in English.
 The chosen language carries the check mark `Select` draws.
 
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: It is a Select, so it follows the same rules: a `Highlight` border while open, `Highlight` with `HighlightText` for the option under the pointer or focus and for the chosen one.
+
 ## Departures
 
 Compared with the earlier version: it is a `Select` rather than a menu of links, so it takes

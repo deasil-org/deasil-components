@@ -43,6 +43,10 @@ names its own dialog, would inherit that overlay's label. `Dialog` clears the in
 itself and everything inside, and keeps only the id its trigger gave it. A raw React Aria `Dialog`
 placed below a labelled sheet does not, so give it an `aria-label` of its own.
 
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A Dialog is the content of a Modal, Drawer or AlertDialog. Those draw the `CanvasText` border, so the dialog's own content needs nothing.
+
 ## Departures
 
 Compared with the earlier version: the title, close button and name handling live here rather than

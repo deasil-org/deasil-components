@@ -48,6 +48,10 @@ A live region announces changes to its content. To be sure of an announcement in
 reader, keep the component mounted and change its title and errors, rather than adding it with its
 text already in place.
 
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A danger message has a heavy double `CanvasText` border and a success message a thin solid one, so the two are told apart by the line rather than the colour, and the title and text say which it is. The links to fields are `LinkText`, and a focused link has a `Highlight` outline.
+
 ## Departures
 
 This component is new. It does not collect the errors itself: the product passes the list, so it

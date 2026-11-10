@@ -88,6 +88,10 @@ not zoom the page on focus.
 and eight lines, then scrolls. Browsers without `field-sizing` keep it at three lines and scroll
 sooner; no script runs for it.
 
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: The field's box keeps its border and turns it `Highlight` when hovered or focused; focus also draws a `Highlight` outline. A field in error has a dashed border with a second dashed line just inside it, so it reads as invalid without colour, and the error text stays. A disabled field is `GrayText`, a read-only one has a dotted border, and the placeholder is `GrayText`. The clear and step buttons turn `Highlight` with `HighlightText` when hovered or pressed, and the divider before the steppers is `ButtonText`.
+
 ## Departures
 
 Compared with the earlier version:

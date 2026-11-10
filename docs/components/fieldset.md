@@ -32,6 +32,10 @@ One look: no border and no padding, a heading-sized legend, and a grid of its fi
 related fields in a Fieldset when the form is long enough that headings help; for a short form,
 leave it out.
 
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A Fieldset draws no border or fill of its own, so nothing changes: its legend and description use the system text colours, and the fields inside follow their own notes.
+
 ## Departures
 
 This component is new. Unlike the browser's default, the fieldset draws no border and its legend

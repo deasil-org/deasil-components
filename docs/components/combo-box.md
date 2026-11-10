@@ -75,6 +75,10 @@ to it. The field in the page is a `combobox` named by the label and the current 
 `aria-required`, `aria-invalid` and the description and error linked, and pressing the label opens
 the sheet.
 
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: The input is drawn as a field, so it follows the rules for TextField, and its border turns `Highlight` while the list is open. The button that opens the list turns `Highlight` with `HighlightText` when hovered or pressed. Options are `Highlight` with `HighlightText` when hovered, focused or chosen, and `GrayText` when disabled. On a phone the sheet has a `CanvasText` border, and its search input takes a `Highlight` border and outline when it has focus.
+
 ## Departures
 
 This component is new. The phone sheet moves the combobox's input rather than adding a second

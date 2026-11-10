@@ -1,4 +1,4 @@
-# Form
+# Form and useErrorSummary
 
 A form that checks its fields with React Aria's validation, shows each error in the library's own
 words, and moves focus to the first invalid field when a submit fails. It wraps React Aria's
@@ -72,7 +72,7 @@ cannot be read, the browser's message is shown instead.
 field. This includes a required Select, a checkbox group, and the phone layout of the ComboBox,
 where focus goes to its trigger. A `FormMessage` at the top can list every error as a link.
 
-**Summary of errors.** `useErrorSummary(formRef)` returns `{ errors }` for `FormMessage`: each error is the
+**Summary of errors: `useErrorSummary`.** `useErrorSummary(formRef)` returns `{ errors }` for `FormMessage`: each error is the
 message a field shows, with the id of its control, so the message links to it. Pass it the ref of the `Form`.
 The list is empty until a submit fails, so nothing is listed while someone is typing. After that it follows
 the form: a field's entry goes when the field stops reporting its error (React Aria clears it when the
@@ -106,6 +106,10 @@ so Cancel or Stop can back out of a request that hangs; only the submit is pendi
 **Label placement.** Side labels use a two-column grid at `min-width: 960px`. Narrower than that,
 labels are above whatever the setting says. The breakpoint is fixed in the stylesheet, because CSS
 variables cannot be used in media queries.
+
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A Form draws nothing of its own. Its fields, buttons and messages follow their own notes, and a pending form keeps the same borders while its fields lock.
 
 ## Departures
 

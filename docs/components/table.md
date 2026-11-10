@@ -68,7 +68,7 @@ const pages = usePages(rows, 15);
 | `narrowLayout` | `"scroll" \| "cards"` | `"scroll"` | What a screen of 600px or less does. |
 | `className` | `string` | | Added to `.dc-table-wrap`. |
 
-`usePages(rows, size = 15)` returns `{ rows, page, pages, size, total, setPage }`. `Pagination`
+`usePages(rows, size = PAGE_SIZE)` (`PAGE_SIZE` is exported, and is 15) returns `{ rows, page, pages, size, total, setPage }`. `Pagination`
 takes `label` (required), `page`, `pages` and `setPage`, so `{...pages}` fits, and renders nothing
 when there is one page.
 

@@ -90,6 +90,10 @@ invalid has its error text. The unchecked box, radio ring and switch track use
 **Switch.** A switch takes effect as it is flipped, so use it for settings that apply at once;
 use a checkbox where the choice is saved later with a form. A switch has no required or invalid state.
 
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: The box, the radio ring and the switch track are all drawn with a border, because fills are dropped. A chosen checkbox is `Highlight` with a `HighlightText` mark; a chosen radio is a `Highlight` ring around a `Canvas` centre; a chosen switch has a `Highlight` track and a `HighlightText` thumb, and an unchosen one has a `Canvas` track with a `ButtonText` thumb. Hovering turns a border `Highlight`. An invalid box or radio has a dashed border and a second dashed line inside it, and the error text stays. A disabled control is `GrayText`, a disabled chosen checkbox is filled `GrayText`, and none of them fade.
+
 ## Departures
 
 Compared with the earlier version:

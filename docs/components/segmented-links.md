@@ -45,6 +45,10 @@ The pill wraps onto more lines when the links do not fit. After mounting, if the
 around it scrolls sideways, the current link is scrolled to the middle so the page opens showing
 what is chosen.
 
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: The current link is drawn `Highlight` with `HighlightText` and a border. The others keep a transparent border, so the current one does not resize the row. Focus is an outline in `Highlight`.
+
 ## Departures
 
 Compared with the earlier version: the component is its own export with a `size` prop, the links

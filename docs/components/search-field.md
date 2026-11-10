@@ -41,6 +41,10 @@ The clear button appears only once there is text, is removed from the tab order 
 same from the keyboard) and returns focus to the input. It is `--dc-control-height-sm` square, and
 `--dc-touch-target` under `(pointer: coarse)`.
 
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: The field frame is shared with TextField. The field's box keeps its border and turns it `Highlight` when hovered or focused; focus also draws a `Highlight` outline. A field in error has a dashed border with a second dashed line just inside it, so it reads as invalid without colour, and the error text stays. A disabled field is `GrayText`, a read-only one has a dotted border, and the placeholder is `GrayText`. The clear button turns `Highlight` with `HighlightText` when hovered or pressed.
+
 ## Departures
 
 Compared with the earlier version: this component is new. The clear button's name comes from the

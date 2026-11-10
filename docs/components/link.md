@@ -35,6 +35,10 @@ Every other prop keeps React Aria's name: `href`, `target`, `onPress`, `isDisabl
 Both are underlined at rest, so colour is never the only cue, and the underline thickens on hover.
 The link takes the font of its surroundings.
 
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: A link is drawn in `LinkText`, and a disabled one in `GrayText` at full opacity. The underline stays, so a link is still told from the text around it.
+
 ## Departures
 
 Compared with the earlier version: this component is new; links were plain anchors styled by the

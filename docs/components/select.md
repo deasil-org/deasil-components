@@ -7,6 +7,7 @@ behind it so a form posts the chosen key by `name`. `ComboBox` shares its option
 anatomy; see its page for the typed variant.
 
 ```tsx
+import { Mail } from "lucide-react";
 import { Select, SelectOption, SelectSection } from "deasil-components";
 
 <Select
@@ -91,6 +92,10 @@ Options are `--dc-control-height-md` tall, and at least `--dc-touch-target` unde
 listbox. Opening it puts focus on the chosen option, or on the first option when nothing is
 chosen, even after a tap. Escape or a press outside closes it and returns focus to the trigger.
 The server and the first render draw the popover, so the sheet appears after mount.
+
+## Forced colours
+
+In Windows High Contrast and other forced-colours modes, the system replaces the colours. What shows: The trigger is drawn as a field: its border turns `Highlight` while the list is open or the trigger is hovered or focused, and the placeholder is `GrayText`. An invalid or disabled trigger follows the same rules as TextField. In the list, the hovered, focused or chosen option is `Highlight` with `HighlightText`, a disabled one is `GrayText`, and a chosen, disabled one keeps its check mark on `Canvas`, so it does not read as available. On a phone the sheet has a `CanvasText` border and its handle is `CanvasText`.
 
 ## Departures
 

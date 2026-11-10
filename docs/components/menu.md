@@ -5,6 +5,7 @@ list opens beside the button, or as a bottom sheet at 600px and narrower. It kee
 behaviour: arrow keys, type-ahead, Escape to close, and focus returned to the button.
 
 ```tsx
+import { Pencil } from "lucide-react";
 import { Button } from "react-aria-components";
 import { Menu, MenuItem, MenuSection, MenuSeparator, SubmenuTrigger } from "deasil-components";
 
@@ -15,7 +16,7 @@ import { Menu, MenuItem, MenuSection, MenuSeparator, SubmenuTrigger } from "deas
     <MenuItem id="link" label="Copy link" />
   </SubmenuTrigger>
   <MenuSeparator />
-  <MenuItem id="delete" label="Delete" tone="danger" />
+  <MenuItem id="delete" label="Delete document" tone="danger" />
 </Menu>
 ```
 
@@ -58,7 +59,7 @@ Items share the `dc-option` rules with `Select` and `ListBox`, so the three list
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `label` | `string` | | Required. Names the menu and, on a phone, the sheet's dialog. |
+| `label` | `string` | | Required. Names the sheet's dialog on a phone, and is the menu's fallback name. At the top level the trigger names the menu (see Naming). |
 | `trigger` | `ReactElement` | | Required. The button that opens the menu. |
 | `children` | items, sections, separators, submenus | | Required. |
 | `placement` | React Aria placement | `"bottom start"` | Wide screens only. |
@@ -79,6 +80,16 @@ submenu's items as `children`. `MenuItems` takes `items`, each with the `MenuIte
 |---|---|
 | `neutral` | The default. |
 | `danger` | A destructive action. Uses the danger tone; on hover and focus the item takes the soft danger background. |
+
+**Naming.** At the top level, the trigger names the menu: React Aria points the menu's
+`aria-labelledby` at the trigger, and that wins over `aria-label`, so a screen reader announces
+"Actions, menu" for the example above. `label` names the sheet's dialog on a phone, and the menu itself
+when nothing links it to a trigger, so write it to match what the trigger says. A submenu is named by
+its own `label`.
+
+**Danger.** `tone="danger"` colours an item, and colour alone never carries meaning. Say it in the
+label ("Delete account", not "Account") or with an icon, so it still reads in High Contrast, in a
+grey-scale print and to a screen reader. The item has no other marker of its own.
 
 **Selection.** `selectionMode="single"` or `"multiple"` makes items `menuitemradio` or
 `menuitemcheckbox`. A chosen item carries a check, so it is never shown by colour alone. A single
@@ -106,7 +117,7 @@ Compared with the earlier version:
 - It opens as a bottom sheet on phones, with submenus drilled into the sheet.
 - Items can be destructive with `tone="danger"`, and carry an icon, a description and a shortcut.
 - It supports single and multiple selection, shown with a check.
-- The button is passed as `trigger` as before, and the menu is named by `label` where the earlier
-  version labelled the list only. The popover surface, radii, spacing and motion are tokens.
+- The button is passed as `trigger` as before, and `label` is now required: it names the sheet on a
+  phone, where the earlier version labelled the list only. The popover surface, radii, spacing and motion are tokens.
 - A submenu's items act on their own `onAction`; the menu's `onAction`, `selectionMode` and
   `selectedKeys` apply to its own items only.
