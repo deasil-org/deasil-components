@@ -110,6 +110,22 @@ describe("Questions", () => {
     window.location.hash = "";
   });
 
+  it("stays closed after a reader closes the linked question, when the page passes a new list", async () => {
+    const user = userEvent.setup();
+    window.location.hash = "#cost";
+    try {
+      // A page that builds its list inline passes a new array on every render.
+      const { rerender } = render(<Questions items={[...items]} />);
+      const cost = await screen.findByRole("button", { name: "What does it cost?" });
+      expect(cost).toHaveAttribute("aria-expanded", "true");
+      await user.click(cost);
+      rerender(<Questions items={[...items]} />);
+      expect(screen.getByRole("button", { name: "What does it cost?" })).toHaveAttribute("aria-expanded", "false");
+    } finally {
+      window.location.hash = "";
+    }
+  });
+
   it("draws no region without a title", () => {
     render(<Questions items={items} />);
     expect(screen.queryByRole("region")).toBeNull();

@@ -107,17 +107,20 @@ export function Questions({
   const [expanded, setExpanded] = useState<Set<Key>>(() => new Set());
 
   // A link to #id opens its question. It happens after mount, so the server's markup is the same
-  // for every address, and again when the hash changes.
+  // for every address, and again when the hash changes. It follows the ids, not the array, so a
+  // page that passes a new list on every render does not reopen a question the reader closed.
+  const ids = items.map((item) => item.id).join("\n");
   useEffect(() => {
+    const known = new Set(ids.split("\n"));
     const openFromHash = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
-      if (!id || !items.some((item) => item.id === id)) return;
+      if (!id || !known.has(id)) return;
       setExpanded((current) => (current.has(id) ? current : allowsMultipleExpanded ? new Set(current).add(id) : new Set([id])));
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
     return () => window.removeEventListener("hashchange", openFromHash);
-  }, [items, allowsMultipleExpanded]);
+  }, [ids, allowsMultipleExpanded]);
 
   const list = (
     <DisclosureGroup
