@@ -33,4 +33,5 @@ export function applyTheme(name: ThemeName): void {
     document.head.append(style);
   }
   if (style.textContent !== CSS[name]) style.textContent = CSS[name];
+  style.dataset.name = name;
 }

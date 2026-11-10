@@ -48,34 +48,71 @@ for (const { id, title, name } of STORIES) {
     );
     expect.soft(optOuts, "no forced-color-adjust: none").toEqual([]);
 
-    // The first focusable element shows where focus is: an outline in a system colour, or a changed border.
-    // A field's input draws no ring of its own: the box around it does, so the box counts as the control's ring.
+    // The first stop shows where focus is: an outline in a system colour. A field's input draws none of its
+    // own: the box round it (.dc-field-group, or any ancestor that has focus within) does, and its outline
+    // must go when focus leaves, so a permanent outline cannot stand in for the ring.
     // An open dialog has focus already; it is cleared, so Tab finds the first stop.
-    if (await page.locator("[role=dialog], [role=menu], [role=listbox]").count()) await page.waitForTimeout(300);
-    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-    await page.keyboard.press("Tab");
+    if (await page.locator("[role=dialog], [role=alertdialog], [role=menu], [role=listbox]").count()) await page.waitForTimeout(300);
+    // An open dialog puts focus on its first stop itself, and traps it there: that stop is the one to look at.
+    const inDialog = await page.evaluate(() => Boolean(document.activeElement?.closest("[role=dialog], [role=alertdialog]")));
+    const stops = await page.evaluate(
+      () =>
+        [...document.querySelectorAll("button:not(:disabled), a[href], input:not(:disabled):not([type=hidden]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1'])")]
+          .filter((element) => {
+            const box = element.getBoundingClientRect();
+            return (
+              box.width > 1 &&
+              box.height > 1 &&
+              element.checkVisibility({ visibilityProperty: true }) &&
+              !element.closest("[aria-hidden=true], [inert]")
+            );
+          }).length,
+    );
+    if (!inDialog) {
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await page.keyboard.press("Tab");
+    }
     const focus = await page.evaluate(() => {
       const element = document.activeElement;
-      if (!element || element === document.body) return null;
+      if (!element || element === document.body) return { landed: false as const };
       // A dialog with nothing to press takes focus itself, as a landing place, not as a control: it has no ring.
-      if (element.matches("[role=dialog], [role=alertdialog]")) return null;
-      const ring = [element, element.parentElement, element.parentElement?.parentElement]
-        .filter((each): each is HTMLElement => Boolean(each))
-        .map((each) => getComputedStyle(each))
-        .find((style) => style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 1);
-      const style = ring ?? getComputedStyle(element);
-      return {
-        target: `${element.tagName.toLowerCase()}.${String(element.getAttribute("class") ?? "").split(" ")[0]}`,
-        outlineStyle: style.outlineStyle,
-        outlineWidth: parseFloat(style.outlineWidth),
+      if (element.matches("[role=dialog], [role=alertdialog]")) return { landed: true as const, skipped: true as const };
+      const ringOf = (each: Element) => {
+        const style = getComputedStyle(each);
+        return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 1;
       };
+      const target = `${element.tagName.toLowerCase()}.${String(element.getAttribute("class") ?? "").split(" ")[0]}`;
+      if (ringOf(element)) return { landed: true as const, skipped: false as const, target, own: true as const, outlineWidth: parseFloat(getComputedStyle(element).outlineWidth) };
+      let box: Element | null = null;
+      for (let each = element.parentElement; each && !box; each = each.parentElement) {
+        if (each.matches(".dc-field-group, :focus-within") && ringOf(each)) box = each;
+      }
+      box?.setAttribute("data-ring-candidate", "");
+      return { landed: true as const, skipped: false as const, target, own: false as const, hasBox: box !== null };
     });
-    if (focus) {
-      expect.soft(focus.outlineStyle, `focus ring of ${focus.target}`).not.toBe("none");
-      expect.soft(focus.outlineWidth, `focus ring width of ${focus.target}`).toBeGreaterThanOrEqual(1);
+    expect.soft(focus.landed || stops === 0, `Tab reaches one of the ${stops} stops`).toBe(true);
+    if (focus.landed && !focus.skipped) {
+      if (focus.own) {
+        expect.soft(focus.outlineWidth, `focus ring width of ${focus.target}`).toBeGreaterThanOrEqual(1);
+      } else {
+        expect.soft(focus.hasBox, `focus ring of ${focus.target}, on itself or the field box round it`).toBe(true);
+      }
     }
 
     await page.screenshot({ path: join(SHOTS, `${id}.png`), fullPage: true });
+
+    if (focus.landed && !focus.skipped && !focus.own && focus.hasBox) {
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      // The box redraws a moment after focus leaves.
+      const gone = await page
+        .waitForFunction(() => {
+          const box = document.querySelector("[data-ring-candidate]");
+          return box !== null && getComputedStyle(box).outlineStyle === "none";
+        }, undefined, { timeout: 1500 })
+        .then(() => true, () => false);
+      expect.soft(gone, `the ring round ${focus.target} goes when focus leaves`).toBe(true);
+    }
+
   });
 }
 
@@ -106,15 +143,16 @@ test.describe("states told apart without colour", () => {
     expect(style).toBe("double");
   });
 
-  test("the chosen toggle is drawn with Highlight", async ({ page }) => {
+  test("the chosen toggle is drawn with Highlight and an unchosen one is not", async ({ page }) => {
     await openStory(page, "button--toggle-buttons");
     const colours = await systemColours(page);
-    const chosen = page.locator(".dc-toggle-button[data-selected]").first();
-    const used = await chosen.evaluate((element) => {
-      const style = getComputedStyle(element);
-      return [style.backgroundColor, style.borderTopColor, style.outlineColor];
-    });
-    expect(used).toContain(colours.Highlight);
+    const used = (selector: string) =>
+      page.locator(selector).first().evaluate((element) => {
+        const style = getComputedStyle(element);
+        return [style.backgroundColor, style.borderTopColor, style.outlineColor];
+      });
+    expect(await used(".dc-toggle-button[data-selected]")).toContain(colours.Highlight);
+    expect(await used(".dc-toggle-button:not([data-selected]):not([data-disabled])")).not.toContain(colours.Highlight);
   });
 
   test("each chart series has its own dash pattern", async ({ page }) => {

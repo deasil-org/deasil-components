@@ -26,18 +26,39 @@ export function storyUrl(id: string, globals: Globals = {}): string {
   return `/iframe.html?id=${id}&viewMode=story&globals=${pairs.join(";")}`;
 }
 
-/** Opens a story and waits until it has rendered, its fonts have loaded and a few frames have passed. */
+/**
+ * Opens a story and waits until Storybook has finished rendering it, `play` included, its fonts have
+ * loaded and a few frames have passed. Throws if it errored, or if the theme or language asked for is
+ * not the one the preview applied, so a dropped global cannot leave a pass measuring the wrong thing.
+ */
 export async function openStory(page: Page, id: string, globals: Globals = {}, options: { javaScript?: boolean } = {}) {
   await page.goto(storyUrl(id, globals));
   if (options.javaScript === false) return;
+  const wanted = { theme: "analyticstrend", locale: "en", ...globals };
   await page.waitForFunction(() => {
-    const classes = document.body.classList;
-    // Shown and drawn: Storybook reveals the page a moment before React has put the story in it.
-    const drawn = (document.getElementById("storybook-root")?.childElementCount ?? 0) > 0;
-    return (classes.contains("sb-show-main") && drawn) || classes.contains("sb-show-errordisplay");
+    if (document.body.classList.contains("sb-show-errordisplay")) return true;
+    // Storybook's own phase: "finished" comes after the play function.
+    const phase = (window as unknown as { __STORYBOOK_PREVIEW__?: { currentRender?: { phase?: string } } })
+      .__STORYBOOK_PREVIEW__?.currentRender?.phase;
+    return phase === "finished" || phase === "errored" || phase === "aborted";
   });
-  const failed = await page.evaluate(() => document.body.classList.contains("sb-show-errordisplay"));
-  if (failed) throw new Error(`Story ${id} failed to render`);
+  const state = await page.evaluate(() => ({
+    failed:
+      document.body.classList.contains("sb-show-errordisplay") ||
+      ["errored", "aborted"].includes(
+        String(
+          (window as unknown as { __STORYBOOK_PREVIEW__?: { currentRender?: { phase?: string } } })
+            .__STORYBOOK_PREVIEW__?.currentRender?.phase,
+        ),
+      ),
+    drawn: (document.getElementById("storybook-root")?.childElementCount ?? 0) > 0,
+    theme: document.getElementById("dc-theme")?.dataset.name,
+    locale: document.documentElement.lang,
+  }));
+  if (state.failed) throw new Error(`Story ${id} failed to render`);
+  if (!state.drawn) throw new Error(`Story ${id} drew nothing`);
+  if (state.theme !== wanted.theme) throw new Error(`Story ${id}: asked for theme ${wanted.theme}, got ${state.theme}`);
+  if (state.locale !== wanted.locale) throw new Error(`Story ${id}: asked for language ${wanted.locale}, got ${state.locale}`);
   await page.evaluate(
     () =>
       document.fonts.ready.then(
@@ -62,7 +83,7 @@ export function smallTargets(page: Page, options: { calendarCells?: boolean } = 
     const SELECTOR = [
       "button",
       "a[href]",
-      "input",
+      "input:not([type=hidden])",
       "select",
       "textarea",
       "[role=button]",
@@ -75,18 +96,17 @@ export function smallTargets(page: Page, options: { calendarCells?: boolean } = 
       "[role=slider]",
     ].join(",");
     const MIN = 44;
-    const visible = (element: Element) => {
-      const box = element.getBoundingClientRect();
-      if (box.width === 0 || box.height === 0) return false;
-      if (element.closest("[aria-hidden=true], [inert], [hidden]")) return false;
-      const style = getComputedStyle(element);
-      if (style.visibility === "hidden" || style.display === "none") return false;
-      // Inside a visually hidden wrapper, such as the screen-reader dismiss buttons around a popover.
+    // Hidden means display: none, visibility: hidden or aria-hidden (or inert, or the hidden attribute), or
+    // a wrapper that is the visually-hidden idiom, such as the screen-reader dismiss buttons round a popover.
+    // A control of zero size is not hidden: it is a bug, and is reported.
+    const hidden = (element: Element) => {
+      if (element.closest("[aria-hidden=true], [inert], [hidden]")) return true;
+      if (!element.checkVisibility({ visibilityProperty: true, checkVisibilityCSS: true })) return true;
       for (let each = element.parentElement; each; each = each.parentElement) {
         const outer = each.getBoundingClientRect();
-        if (outer.width <= 1 && outer.height <= 1 && getComputedStyle(each).overflow === "hidden") return false;
+        if (outer.width <= 1 && outer.height <= 1 && getComputedStyle(each).overflow === "hidden") return true;
       }
-      return true;
+      return false;
     };
     const big = (element: Element) => {
       const box = element.getBoundingClientRect();
@@ -98,18 +118,28 @@ export function smallTargets(page: Page, options: { calendarCells?: boolean } = 
       const first = typeof element.className === "string" ? element.className.split(" ")[0] : "";
       return `${element.tagName.toLowerCase()}${role ? `[role=${role}]` : ""}${first ? `.${first}` : ""} "${name}"`;
     };
+    // WCAG 2.5.8 exempts a link inside a sentence or block of text: its block holds words besides links.
+    const inRunningText = (link: Element) => {
+      if (getComputedStyle(link).display !== "inline") return false;
+      let block = link.parentElement;
+      while (block && getComputedStyle(block).display.startsWith("inline")) block = block.parentElement;
+      if (!block) return false;
+      const copy = block.cloneNode(true) as Element;
+      copy.querySelectorAll("a[href], button, svg, [aria-hidden=true]").forEach((each) => each.remove());
+      return (copy.textContent ?? "").replace(/[^\p{L}\p{N}]/gu, "").length >= 3;
+    };
     return [...document.querySelectorAll(SELECTOR)]
       .filter((element) => {
-        if (!visible(element)) return false;
+        if (hidden(element)) return false;
         if (element.closest("[data-touch-target-exempt]")) return false;
-        // WCAG 2.5.8 exempts a link inside a line of running text.
-        if (element.matches("a[href]") && getComputedStyle(element).display === "inline") return false;
+        if (element.matches("a[href]") && inRunningText(element)) return false;
         if (big(element)) return false;
         const closest = element.closest("label, [data-touch-target]");
-        if (closest && visible(closest) && big(closest)) return false;
+        if (closest && !hidden(closest) && big(closest)) return false;
         // Ruling: calendar day cells at 320px are about 41px wide; the date fields are the equivalent control.
-        if (exemptCalendarCells && element.closest("[role=grid]") && element.getBoundingClientRect().width >= 40) {
-          return false;
+        if (exemptCalendarCells) {
+          const cell = element.closest(".dc-calendar-cell")?.getBoundingClientRect();
+          if (cell && cell.width >= 40 && cell.height >= 40) return false;
         }
         return true;
       })

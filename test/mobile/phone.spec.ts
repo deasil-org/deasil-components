@@ -103,11 +103,9 @@ test.describe("German at 320px", () => {
     await openStory(page, "codepanel--copy-failed", { locale: "de" });
     await expect(page.getByRole("button", { name: "Kopieren fehlgeschlagen" })).toBeVisible();
     expect(await sidewaysOverflow(page)).toBe(0);
-    const tabs = await page.locator(".dc-code-panel [role=tablist], .dc-code-tabs").first().evaluate((element) => ({
-      scrolls: element.scrollWidth > element.clientWidth,
-      fits: element.getBoundingClientRect().right <= document.documentElement.clientWidth,
-    }));
-    expect(tabs.fits).toBe(true);
+    const tabs = page.getByRole("tablist");
+    await expect(tabs).toBeVisible();
+    expect(await tabs.evaluate((element) => element.getBoundingClientRect().right <= document.documentElement.clientWidth)).toBe(true);
   });
 
   for (const id of ["table-and-pagination--pagination-phone-width", "tabs--phone-width-with-many-tabs", "charts-multilinechart--phone-width"]) {

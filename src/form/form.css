@@ -89,6 +89,15 @@
     border-radius: var(--dc-radius-small);
   }
 
+  /* The summary's links are a list of their own: each is a full touch target. */
+  @media (pointer: coarse) {
+    .dc-form-message-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--dc-touch-target);
+    }
+  }
+
   /* On a phone the buttons stack, each the full width. */
   @media (max-width: 600px) {
     .dc-form-actions {

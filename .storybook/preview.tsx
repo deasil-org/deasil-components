@@ -48,11 +48,16 @@ const withMode: Decorator = (Story, context) => {
   return <SideBySide><Story /></SideBySide>;
 };
 
-const withLocale: Decorator = (Story, context) => (
-  <I18nProvider locale={(context.globals.locale as string | undefined) ?? "en"}>
-    <Story />
-  </I18nProvider>
-);
+// The document's language follows the chosen one, as a product's page does.
+const withLocale: Decorator = (Story, context) => {
+  const locale = (context.globals.locale as string | undefined) ?? "en";
+  if (typeof document !== "undefined") document.documentElement.lang = locale;
+  return (
+    <I18nProvider locale={locale}>
+      <Story />
+    </I18nProvider>
+  );
+};
 
 export const decorators = [withTheme, withMode, withLocale];
 

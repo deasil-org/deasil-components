@@ -216,6 +216,14 @@
       min-block-size: var(--dc-touch-target);
     }
 
+    /* The logo is usually a link home: it gets the touch target whatever it holds. */
+    .dc-shell-logo a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--dc-touch-target);
+      min-inline-size: var(--dc-touch-target);
+    }
+
     .dc-shell-link {
       min-block-size: var(--dc-touch-target);
     }

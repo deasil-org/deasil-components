@@ -41,6 +41,17 @@
     text-underline-offset: 0.2em;
   }
 
+  /* A name that links is a full touch target, not just its line of text. */
+  @media (pointer: coarse) {
+    .dc-bar-list a,
+    .dc-bar-list-more a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--dc-touch-target);
+      min-inline-size: var(--dc-touch-target);
+    }
+  }
+
   .dc-bar-list a:hover,
   .dc-bar-list a:focus-visible,
   .dc-bar-list-more a:hover,
