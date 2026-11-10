@@ -48,10 +48,10 @@ export function PricingTable({ plans, headingLevel = 3, recommendedLabel, classN
             </Heading>
             {plan.highlighted ? <span className="dc-plan-flag">{t("recommended")}</span> : null}
           </div>
-          <p className="dc-plan-price">
-            <span className="dc-plan-amount">{plan.price}</span>
-            {plan.period ? <span className="dc-plan-period">{plan.period}</span> : null}
-          </p>
+          <div className="dc-plan-price">
+            <div className="dc-plan-amount">{plan.price}</div>
+            {plan.period ? <div className="dc-plan-period">{plan.period}</div> : null}
+          </div>
           {plan.description ? (
             <Text size="md" muted className="dc-plan-description">
               {plan.description}

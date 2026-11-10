@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoAxeViolations } from "../../test/axe.ts";
 import { Questions, questionsData } from "./questions.tsx";
@@ -69,9 +70,44 @@ describe("Questions", () => {
     expect(within(region).getAllByRole("heading", { level: 3 })).toHaveLength(3);
   });
 
-  it("follows a given heading level, stopping at six", () => {
-    render(<Questions items={items} title="Questions" headingLevel={6} />);
-    expect(screen.getAllByRole("heading", { level: 6 })).toHaveLength(4);
+  it("follows a given heading level, with the questions one level below", () => {
+    render(<Questions items={items} title="Questions" headingLevel={5} />);
+    expect(screen.getAllByRole("heading", { level: 5 })).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { level: 6 })).toHaveLength(3);
+  });
+
+  it("puts each question's id on an element a link can reach, with room above it", () => {
+    const { container } = render(<Questions items={items} />);
+    for (const item of items)
+      expect(container.querySelector(`#${item.id}`)).toContainElement(screen.getByRole("button", { name: item.question }));
+    expect(CSS).toMatch(/scroll-margin-block-start:/);
+  });
+
+  it("opens the question named by the address's hash after mount, and leaves the server's markup alone", async () => {
+    window.location.hash = "#cost";
+    try {
+      expect(renderToString(<Questions items={items} />)).not.toMatch(/aria-expanded="true"/);
+      render(<Questions items={items} />);
+      expect(await screen.findByRole("button", { name: "What does it cost?" })).toHaveAttribute("aria-expanded", "true");
+      expect(screen.getByRole("button", { name: "What does it do?" })).toHaveAttribute("aria-expanded", "false");
+    } finally {
+      window.location.hash = "";
+    }
+  });
+
+  it("opens a question when the hash changes to it, and ignores a hash that names none", () => {
+    render(<Questions items={items} />);
+    act(() => {
+      window.location.hash = "#nothing";
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    expect(screen.getAllByRole("button").every((b) => b.getAttribute("aria-expanded") === "false")).toBe(true);
+    act(() => {
+      window.location.hash = "#limits";
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    expect(screen.getByRole("button", { name: "Are there limits?" })).toHaveAttribute("aria-expanded", "true");
+    window.location.hash = "";
   });
 
   it("draws no region without a title", () => {

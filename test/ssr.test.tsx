@@ -522,7 +522,7 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       title="Questions"
       description="Short answers."
       items={[
-        { id: "a", question: "What does it do?", answer: <p>It counts events.</p> },
+        { id: "ssr-a", question: "What does it do?", answer: <p>It counts events.</p> },
         { id: "b", question: "What does it cost?", answer: "Nothing yet." },
       ]}
     />

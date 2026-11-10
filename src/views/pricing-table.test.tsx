@@ -48,6 +48,13 @@ describe("PricingTable", () => {
     expect(screen.getByText("To try it.")).toBeInTheDocument();
   });
 
+  it("holds the price in a div, so a price with block content stays valid", () => {
+    render(<PricingTable plans={[{ ...plans[0]!, price: <div>0</div> }]} />);
+    const price = document.querySelector(".dc-plan-price")!;
+    expect(price.tagName).toBe("DIV");
+    expect(price.querySelector("p")).toBeNull();
+  });
+
   it("makes each feature list a real list, with decorative checks", () => {
     const { container } = render(<PricingTable plans={plans} />);
     const team = screen.getByRole("heading", { name: "Team" }).closest("li")!;

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Link } from "../button/index.ts";
-import { Questions } from "./questions.tsx";
+import { useId } from "react";
+import { Questions, type QuestionsProps } from "./questions.tsx";
 
 const meta = {
   title: "Questions",
@@ -17,9 +18,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const items = [
+const makeItems = (prefix: string) => [
   {
-    id: "what",
+    id: `${prefix}-what`,
     question: "What does it do?",
     answer: (
       <>
@@ -31,7 +32,7 @@ const items = [
     ),
   },
   {
-    id: "limits",
+    id: `${prefix}-limits`,
     question: "Are there limits?",
     answer: (
       <ul>
@@ -40,45 +41,47 @@ const items = [
       </ul>
     ),
   },
-  { id: "cost", question: "What does it cost?", answer: "The starter plan is free." },
+  { id: `${prefix}-cost`, question: "What does it cost?", answer: "The starter plan is free." },
 ];
+
+// Ids come from useId, so two copies of a story on one page never share one.
+function Demo(props: Omit<QuestionsProps, "items"> & { items?: (prefix: string) => QuestionsProps["items"] }) {
+  const prefix = useId();
+  const { items = makeItems, ...rest } = props;
+  return <Questions {...rest} items={items(prefix)} />;
+}
 
 export const WithTitle: Story = {
   render: () => (
-    <Questions
-      eyebrow="Help"
-      title="Frequently asked questions"
-      description="Short answers to what people ask first."
-      items={items}
-    />
+    <Demo eyebrow="Help" title="Frequently asked questions" description="Short answers to what people ask first." />
   ),
 };
 
 export const WithoutTitle: Story = {
   render: () => (
     <section aria-label="Questions">
-      <Questions items={items} />
+      <Demo />
     </section>
   ),
 };
 
 export const OneAtATime: Story = {
-  render: () => <Questions title="Questions" items={items} allowsMultipleExpanded={false} />,
+  render: () => <Demo title="Questions" allowsMultipleExpanded={false} />,
 };
 
 export const PhoneWidth: Story = {
   parameters: { viewport: { defaultViewport: "mobile1" } },
   render: () => (
-    <Questions
+    <Demo
       title="Häufig gestellte Fragen"
       description="Kurze Antworten auf die Fragen, die am häufigsten gestellt werden."
-      items={[
+      items={(prefix) => [
         {
-          id: "a",
+          id: `${prefix}-a`,
           question: "Welche Auswertungsmöglichkeiten gibt es für Berichtsübersichten?",
           answer: <p>Ereignisse, Ziele, Trichter und wöchentliche Zusammenfassungen.</p>,
         },
-        { id: "b", question: "Was kostet der Einstieg?", answer: <p>Der Einstiegstarif ist kostenlos.</p> },
+        { id: `${prefix}-b`, question: "Was kostet der Einstieg?", answer: <p>Der Einstiegstarif ist kostenlos.</p> },
       ]}
     />
   ),

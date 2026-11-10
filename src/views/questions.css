@@ -28,6 +28,12 @@
     overflow-wrap: anywhere;
   }
 
+  /* Room above the question when a link scrolls it into view, so a sticky header does not cover it. */
+  .dc-question {
+    min-inline-size: 0;
+    scroll-margin-block-start: var(--dc-space-6);
+  }
+
   /* An answer is the caller's text, so it breaks where it must rather than push the page sideways. */
   .dc-questions .dc-disclosure-content {
     overflow-wrap: anywhere;

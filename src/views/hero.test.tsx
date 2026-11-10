@@ -47,6 +47,14 @@ describe("Hero", () => {
     expect(narrow).toMatch(/\.dc-hero\[data-media="true"\]\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   });
 
+  it("steps the title down on a phone with a rule that outranks the heading's size rule", () => {
+    const narrow = CSS.slice(CSS.indexOf("@media (max-width: 600px)"));
+    // Three classes and an attribute against the heading's one class and attribute, so stylesheet order does not decide it.
+    expect(narrow).toMatch(
+      /\.dc-hero\s+\.dc-hero-title\.dc-heading\[data-size\]\s*\{[^}]*font-size:\s*var\(--dc-text-3xl\)/,
+    );
+  });
+
   it("breaks long words so 320px never scrolls sideways", () => {
     expect(CSS).toMatch(/\.dc-hero-title\s*\{[^}]*overflow-wrap:\s*anywhere/);
     expect(CSS).toMatch(/\.dc-hero-description\s*\{[^}]*overflow-wrap:\s*anywhere/);

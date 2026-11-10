@@ -1,11 +1,16 @@
-import { Children, Fragment, isValidElement, type ReactNode, useId } from "react";
+import { Children, Fragment, isValidElement, type ReactNode, useEffect, useId, useState } from "react";
+import type { Key } from "react-aria-components";
 import { Disclosure, DisclosureGroup } from "../disclosure/index.ts";
 import { textOf } from "../shared/text-of.ts";
 import { Eyebrow, Heading, Text } from "../typography/index.ts";
 import "./questions.css";
 
 export interface QuestionItem {
-  /** Names the question to the group; keep it stable. */
+  /**
+   * Names the question to the group, and is the `id` of the element around it, so `/page#id`
+   * reaches it and opens it. Keep it stable, and unique on the page: two Questions on one page
+   * need different ids.
+   */
   id: string;
   question: string;
   /** The answer. It can hold paragraphs, lists and links. */
@@ -14,17 +19,17 @@ export interface QuestionItem {
 
 export interface QuestionsProps {
   items: QuestionItem[];
-  /** A small label above the title. Only drawn with a title. */
+  /** A small label above the title. Needs `title`: without one it is not drawn. */
   eyebrow?: ReactNode;
   /** Titles the section, which then becomes a labelled region. */
   title?: ReactNode;
-  /** A sentence under the title. Only drawn with a title. */
+  /** A sentence under the title. Needs `title`: without one it is not drawn. */
   description?: ReactNode;
   /**
-   * The level of the title. The questions sit one level below it, to a most of six; without a
+   * The level of the title, and so the questions sit one level below it, at most 6. Without a
    * title it is the level the title would have had. Defaults to 2.
    */
-  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  headingLevel?: 2 | 3 | 4 | 5;
   /** Lets several answers stay open at once. Defaults to true. */
   allowsMultipleExpanded?: boolean;
   className?: string;
@@ -98,13 +103,34 @@ export function Questions({
   className,
 }: QuestionsProps) {
   const titleId = useId();
-  const itemLevel = Math.min(6, headingLevel + 1) as 2 | 3 | 4 | 5 | 6;
+  const itemLevel = (headingLevel + 1) as 3 | 4 | 5 | 6;
+  const [expanded, setExpanded] = useState<Set<Key>>(() => new Set());
+
+  // A link to #id opens its question. It happens after mount, so the server's markup is the same
+  // for every address, and again when the hash changes.
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id || !items.some((item) => item.id === id)) return;
+      setExpanded((current) => (current.has(id) ? current : allowsMultipleExpanded ? new Set(current).add(id) : new Set([id])));
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [items, allowsMultipleExpanded]);
+
   const list = (
-    <DisclosureGroup allowsMultipleExpanded={allowsMultipleExpanded}>
+    <DisclosureGroup
+      allowsMultipleExpanded={allowsMultipleExpanded}
+      expandedKeys={expanded}
+      onExpandedChange={setExpanded}
+    >
       {items.map((item) => (
-        <Disclosure key={item.id} id={item.id} title={item.question} headingLevel={itemLevel}>
-          {item.answer}
-        </Disclosure>
+        <div key={item.id} id={item.id} className="dc-question">
+          <Disclosure id={item.id} title={item.question} headingLevel={itemLevel}>
+            {item.answer}
+          </Disclosure>
+        </div>
       ))}
     </DisclosureGroup>
   );

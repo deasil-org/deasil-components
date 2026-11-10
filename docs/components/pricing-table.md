@@ -22,9 +22,9 @@ ul.dc-pricing
     .dc-plan-head
       h3.dc-plan-name
       span.dc-plan-flag          "Recommended", only when highlighted
-    p.dc-plan-price
-      span.dc-plan-amount        price
-      span.dc-plan-period        period
+    div.dc-plan-price
+      div.dc-plan-amount        price
+      div.dc-plan-period        period
     p.dc-plan-description
     ul.dc-plan-features
       li.dc-plan-feature         a check (aria-hidden) and the feature

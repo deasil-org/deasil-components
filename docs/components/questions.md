@@ -35,11 +35,11 @@ Without a `title` there is no heading, no region and no head: the group sits in 
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `items` | `{ id: string; question: string; answer: ReactNode }[]` | | Required. `id` names the item to the group. |
+| `items` | `{ id: string; question: string; answer: ReactNode }[]` | | Required. `id` is the `id` of the element around the question, so `/page#id` reaches it and opens it. Keep it stable and unique on the page; two Questions on one page need different ids. |
 | `title` | `ReactNode` | | Titles the section and makes it a region. |
-| `eyebrow` | `ReactNode` | | Above the title. |
-| `description` | `ReactNode` | | Under the title. |
-| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `2` | The title's level. Questions sit one level below, to a most of six. |
+| `eyebrow` | `ReactNode` | | Above the title. Needs `title`: without one it is not drawn. |
+| `description` | `ReactNode` | | Under the title. Needs `title`: without one it is not drawn. |
+| `headingLevel` | `2 | 3 | 4 | 5` | `2` | The title's level. The questions sit one level below it, so the most is 5 (questions at 6). Without a title it is the level the title would have had. |
 | `allowsMultipleExpanded` | `boolean` | `true` | Set to `false` to close the others when one opens. |
 
 ### questionsData(items)
@@ -62,4 +62,10 @@ Compared with the earlier version, which was written for one product:
 - Questions are buttons in headings on the library's `Disclosure`, in place of native `<details>`, so the
   answer's markup is the caller's rather than a small text format of paragraphs, lists and links.
 - The fixed heading, eyebrow and background band are gone: the title, eyebrow and description are props.
-- Several answers can be open together by default, as before.
+- Several answers can be open together by default, as before, and a link to a question's `id` still opens it.
+
+## Links to a question
+
+Each question sits in an element with its `id`, with `scroll-margin-block-start`, so `/page#cost` scrolls to it.
+After the page has mounted, and again when the hash changes, the question whose `id` matches opens. The
+server's markup is the same for every address. A hash that names no question is ignored.
