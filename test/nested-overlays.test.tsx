@@ -192,6 +192,26 @@ describe("closing a sheet inside the enclosing dialog's first half second", () =
     expect(screen.getByRole("button", { name: /Country/ })).toHaveFocus();
   });
 
+  it.each(["{Escape}", "{ArrowDown}{Enter}"])("leaves focus on a wide Select's trigger after %s", async (keys) => {
+    // Desktop width: the Select opens a popover, not a sheet, and races the same timer.
+    const user = userEvent.setup();
+    render(
+      <Drawer title="Filters" trigger={<Button>Open filters</Button>}>
+        <Select label="Country" items={COUNTRIES} />
+      </Drawer>,
+    );
+    await user.click(screen.getByRole("button", { name: "Open filters" }));
+    await screen.findByRole("dialog", { name: "Filters" }, patient);
+    await user.click(screen.getByRole("button", { name: /Country/ }));
+    await screen.findByRole("listbox", {}, patient);
+    lateFrames();
+    await user.keyboard(keys);
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull(), patient);
+    expect(screen.getByRole("button", { name: /Country/ })).toHaveFocus();
+    await afterDialogTimer();
+    expect(screen.getByRole("button", { name: /Country/ })).toHaveFocus();
+  });
+
   it("leaves focus on a ComboBox's trigger", async () => {
     const user = userEvent.setup();
     phone();

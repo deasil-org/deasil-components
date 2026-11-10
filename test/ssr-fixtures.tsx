@@ -18,7 +18,7 @@ import { ResponsiveOverlay } from "../src/shared/responsive-overlay.tsx";
 
 /**
  * A minimal, valid use of every component, keyed by its export name. Each
- * component adds its own entry; the guard below fails if one is missing.
+ * component adds its own entry; the guard in test/ssr.test.tsx fails if one is missing.
  */
 export const FIXTURES: Record<string, () => ReactElement> = {
   Heading: () => <main.Heading level={2}>Title</main.Heading>,

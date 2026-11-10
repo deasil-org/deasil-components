@@ -1,4 +1,4 @@
-import { type ReactNode, type RefObject, useContext, useLayoutEffect } from "react";
+import { type ReactNode, type RefObject, useContext, useLayoutEffect, useRef } from "react";
 import {
   ComboBoxStateContext,
   Dialog,
@@ -73,6 +73,17 @@ export function ResponsiveOverlay({
   const provided = useSlottedContext(PopoverContext) as { triggerRef?: RefObject<Element | null> } | null;
   const triggerRef = returnFocusRef ?? provided?.triggerRef;
 
+  // On a wide screen the field's popover has the same race the sheet has (see
+  // ReturnFocus). The popover's children are rendered a second time to read the
+  // field's options, so the return can't live inside them: it watches the
+  // field's open state here instead, and acts in the commit that closes it.
+  const fieldOpen = fieldState?.isOpen ?? false;
+  const wasOpen = useRef(false);
+  useLayoutEffect(() => {
+    if (wasOpen.current && !fieldOpen && !narrow) returnFocusIfLost(triggerRef, ".dc-popover");
+    wasOpen.current = fieldOpen;
+  }, [fieldOpen, narrow, triggerRef]);
+
   if (!narrow) {
     const { className, ...rest } = popoverProps;
     return (
@@ -123,16 +134,16 @@ export function ResponsiveOverlay({
  * some other control keeps its focus.
  */
 function ReturnFocus({ triggerRef }: { triggerRef?: RefObject<Element | null> }) {
-  useLayoutEffect(
-    () => () => {
-      const trigger = triggerRef?.current;
-      const active = document.activeElement;
-      const lost = !active || active === document.body || active.closest(".dc-sheet") !== null;
-      if (lost && trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
-    },
-    [triggerRef],
-  );
+  useLayoutEffect(() => () => returnFocusIfLost(triggerRef, ".dc-sheet"), [triggerRef]);
   return null;
+}
+
+/** Focuses the trigger if focus is on the body or still inside the closing overlay (`within`). */
+function returnFocusIfLost(triggerRef: RefObject<Element | null> | undefined, within: string) {
+  const trigger = triggerRef?.current;
+  const active = document.activeElement;
+  const lost = !active || active === document.body || active.closest(within) !== null;
+  if (lost && trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
 }
 
 /**

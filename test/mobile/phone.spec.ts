@@ -5,6 +5,26 @@ import { serverPage } from "./server-page.ts";
 test.use({ viewport: { width: 390, height: 740 }, hasTouch: true, isMobile: true });
 
 test.describe("AppShell", () => {
+  // jsdom counts both layouts, so the unit suite turns these landmark rules off for AppShell;
+  // here CSS hides one layout, and only the shown one is in the accessibility tree.
+  for (const width of [390, 1280]) {
+    for (const id of ["appshell--default", "appshell--with-header-and-banner"]) {
+      test(`has one banner, and one navigation where it is shown, at ${width}px in ${id}`, async ({ browser }) => {
+        const context = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: width < 600, isMobile: width < 600 });
+        const page = await context.newPage();
+        await openStory(page, id);
+        await expect(page.getByRole("banner")).toHaveCount(1);
+        // On a phone the navigation is in the drawer, so it exists once the menu opens.
+        if (width < 600) {
+          await expect(page.getByRole("navigation")).toHaveCount(0);
+          await page.getByRole("button", { name: "Menu" }).click();
+        }
+        await expect(page.getByRole("navigation")).toHaveCount(1);
+        await context.close();
+      });
+    }
+  }
+
   test("on first paint, before any script, the phone bar shows and the sidebar does not", async ({ browser }) => {
     const html = await serverPage("/test/mobile/ssr-shell.tsx");
     const context = await browser.newContext({
