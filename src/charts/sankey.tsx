@@ -192,7 +192,15 @@ export function Sankey({
         {nodes.map((node) => (
           <tr key={node.key}>
             <td className="dc-chart-numeric">{node.column}</td>
-            <th scope="row">{node.label}</th>
+            <th scope="row">
+              {nodeHref && node.kind === "step" && node.step !== null ? (
+                <a className="dc-flow-table-link" href={nodeHref(node.column, node.step)}>
+                  {node.label}
+                </a>
+              ) : (
+                node.label
+              )}
+            </th>
             <td className="dc-chart-numeric">{write(node.value)}</td>
             <td className="dc-chart-numeric">{sharePercent(node.value, start, locale)}</td>
           </tr>

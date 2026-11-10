@@ -95,7 +95,7 @@ export function retentionLines(
   strings: Strings,
   locale: string,
   now?: Date,
-): { lines: RetentionLine[]; offsets: number[]; total: number } {
+): { lines: RetentionLine[]; offsets: number[]; total: number; grid: CohortGrid } {
   const grid = cohortGrid(cohorts, now);
   const later = grid.offsets.filter((offset) => offset > 0);
   const drawn = grid.weeks.filter((week) => later.some((offset) => grid.cell(week, offset) !== null)).slice(-SERIES_COLOURS);
@@ -111,6 +111,7 @@ export function retentionLines(
     })),
     offsets,
     total: grid.weeks.length,
+    grid,
   };
 }
 
@@ -165,7 +166,7 @@ export function RetentionChart({
   const frame = { title, empty, onRetry, message, headingLevel, className };
   const percentOf = (share: number) => formatNumber(share, locale, { style: "percent", maximumFractionDigits: 0 });
 
-  const { lines, offsets, total } = retentionLines(cohorts, t, locale, now);
+  const { lines, offsets, total, grid } = retentionLines(cohorts, t, locale, now);
   const visible = lines.filter((line) => !hidden.has(line.value));
   // The scale follows the cohorts shown, so one strong cohort hidden lets the
   // rest spread out; shares never pass 100%, so neither does the top.
@@ -215,7 +216,6 @@ export function RetentionChart({
   const activeX = active === null ? 0 : xAt(active);
   const yOf = (cell: CohortCell | null) => (clampPercent((cell?.share ?? 0) * 100, top) / 100) * PLOT_HEIGHT;
 
-  const grid = cohortGrid(cohorts, now);
   const table = (
     <table className="dc-chart-data-table dc-retention-table">
       <caption className="dc-visually-hidden">{title}</caption>

@@ -46,6 +46,12 @@
     font-size: var(--dc-text-xs);
   }
 
+  /* The muted colour does not keep 4.5:1 on every shade in every theme, so a
+     shaded cell writes its count in the text colour. */
+  .dc-retention-table td[data-step]:not([data-step="0"]) .dc-retention-count {
+    color: var(--dc-color-text);
+  }
+
   /* Quarter steps from the accent, light enough for the figure to keep its contrast. */
   .dc-retention-table td[data-step="1"] {
     background: color-mix(in srgb, var(--dc-color-accent) 8%, transparent);

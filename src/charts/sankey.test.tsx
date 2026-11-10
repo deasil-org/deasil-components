@@ -10,6 +10,7 @@ import { Sankey } from "./sankey.tsx";
 import type { Flow, FlowColumn } from "./sankey-layout.ts";
 
 const CSS = readFileSync(join(import.meta.dirname, "flow.css"), "utf8");
+const DOC = readFileSync(join(import.meta.dirname, "../../docs/components/sankey.md"), "utf8");
 
 // The flow in both views: steps named with their share of the start, drop-off
 // and other that are not links, a chosen path that stays solid while the rest
@@ -196,5 +197,42 @@ describe("Sankey", () => {
     expect(forced).toMatch(/\.dc-flow-name[^{]*\{[^}]*fill: CanvasText/);
     expect(forced).toMatch(/\[data-chosen\][^{]*\{[^}]*stroke: Highlight/);
     expect(forced).toMatch(/:focus-visible[^{]*\{[^}]*stroke: Highlight/);
+  });
+
+  it("carries each step link into the table, underlined at rest", async () => {
+    flow("bars");
+    await userEvent.click(screen.getByRole("button", { name: "Show Paths as a table" }));
+    const link = within(screen.getByRole("table")).getByRole("link", { name: "/pricing" });
+    expect(link).toHaveAttribute("href", "/steps?c=2&s=%2Fpricing");
+    expect(link).toHaveClass("dc-flow-table-link");
+    // Other and drop-off are not links, here either.
+    expect(within(screen.getByRole("table")).queryByRole("link", { name: "Other" })).toBeNull();
+    expect(CSS).toMatch(/\.dc-flow-table-link[^{]*\{[^}]*text-decoration-line: underline/);
+    expect(CSS).toMatch(/\.dc-flow-table-link[^{]*\{[^}]*text-decoration-color: var\(--dc-color-border-strong\)/);
+  });
+
+  it("makes table links at least a touch target tall, and draws the svg at 1:1, on a coarse pointer", () => {
+    const coarse = CSS.slice(CSS.indexOf("@media (pointer: coarse)"));
+    expect(coarse).toMatch(/\.dc-flow-table-link[^{]*\{[^}]*min-block-size: var\(--dc-touch-target\)/);
+    expect(coarse).toMatch(/\.dc-flow svg[^{]*\{[^}]*min-inline-size: 976px/);
+  });
+
+  it("tells a focused step from a chosen one under forced colours, and shows both on a focused chosen step", () => {
+    const forced = CSS.slice(CSS.lastIndexOf("@media (forced-colors: active)"));
+    expect(forced).toMatch(/\[data-chosen\][^{]*\{[^}]*stroke-width: 3/);
+    expect(forced).toMatch(/a:focus-visible \.dc-flow-card,[^{]*a:focus-visible \.dc-flow-label[^{]*\{[^}]*stroke-width: 5/);
+    expect(forced).toMatch(/a:focus-visible \.dc-flow-card\[data-chosen\][^{]*\{[^}]*stroke-dasharray/);
+  });
+
+  it("keeps the hatch on other under forced colours, drawn with CanvasText lines", () => {
+    const forced = CSS.slice(CSS.lastIndexOf("@media (forced-colors: active)"));
+    expect(forced).toMatch(/\.dc-flow-bar:not\(\.dc-flow-hatched\)/);
+    expect(forced).toMatch(/\.dc-flow-hatch-line[^{]*\{[^}]*stroke: CanvasText/);
+  });
+
+  it("documents the table links, the dense drawing and a null column total", () => {
+    expect(DOC).toMatch(/links in the drawing are dense/i);
+    expect(DOC).toMatch(/table is the touch and keyboard path/i);
+    expect(DOC).toMatch(/total.*can be .null./i);
   });
 });

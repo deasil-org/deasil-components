@@ -7,6 +7,10 @@ import { I18nProvider } from "react-aria-components";
 import { describe, expect, it } from "vitest";
 import { expectNoAxeViolations } from "../../test/axe.ts";
 import { useStrings } from "../i18n/index.ts";
+import { compositeOver, contrastRatio } from "../colour.ts";
+import { theme as analyticstrend } from "../../themes/analyticstrend.ts";
+import { theme as joy } from "../../themes/joy.ts";
+import { theme as tailwind } from "../../themes/tailwind.ts";
 import { cohortGrid, RetentionChart, retentionLines, type Cohort } from "./retention-chart.tsx";
 
 const CSS = readFileSync(join(import.meta.dirname, "retention.css"), "utf8");
@@ -246,6 +250,14 @@ describe("RetentionChart's table", () => {
   });
 });
 
+describe("retentionLines", () => {
+  it("returns the grid it read, so a chart builds it once", () => {
+    const { grid } = retentionLines(COHORTS, EN.t, EN.locale);
+    expect(grid.weeks).toHaveLength(7);
+    expect(grid.cell("2026-08-03", 1)).toMatchObject({ count: 20 });
+  });
+});
+
 describe("retention.css", () => {
   it("shades cells from a token, in steps, never a colour of its own", () => {
     expect(CSS).toMatch(/\[data-step="4"\][^{]*\{[^}]*color-mix\([^)]*var\(--dc-color-accent\)/);
@@ -256,4 +268,34 @@ describe("retention.css", () => {
     const forced = CSS.slice(CSS.lastIndexOf("@media (forced-colors: active)"));
     expect(forced).toMatch(/td\[data-step\][^{]*\{[^}]*border[^;]*CanvasText/);
   });
+});
+
+// color-mix(in srgb, accent N%, transparent) is the accent at alpha N%, so
+// flattening it over the surface the table sits on gives the cell exactly.
+describe("shaded retention cells", () => {
+  const MIX = { 1: 0.08, 2: 0.16, 3: 0.24, 4: 0.32 };
+  const css = CSS.replace(/\s+/g, " ");
+  it("uses the percentages this test assumes", () => {
+    for (const [step, alpha] of Object.entries(MIX)) {
+      expect(css).toContain(`[data-step="${step}"] { background: color-mix(in srgb, var(--dc-color-accent) ${alpha * 100}%, transparent)`);
+    }
+  });
+
+  it("writes a shaded cell's count in the text colour, since the muted one fails on some shades", () => {
+    expect(css).toMatch(/td\[data-step\]:not\(\[data-step="0"\]\) \.dc-retention-count \{ color: var\(--dc-color-text\)/);
+  });
+
+  it.each([analyticstrend, joy, tailwind].flatMap((theme) => (["light", "dark"] as const).map((mode) => [theme.name, mode, theme[mode]] as const)))(
+    "keeps the figure and its count, both in the text colour, at 4.5:1 or more on every shade in %s %s",
+    (_name, _mode, colours) => {
+      const accent = colours.accent;
+      const toRgb = (hex: string) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)).join(" ");
+      for (const alpha of Object.values(MIX)) {
+        const cell = compositeOver(`rgb(${toRgb(accent)} / ${alpha})`, colours["surface-raised"]);
+        expect(contrastRatio(colours.text, cell)).toBeGreaterThanOrEqual(4.5);
+      }
+      // Unshaded cells (step 0) keep the muted count on the bare surface.
+      expect(contrastRatio(colours["text-muted"], colours["surface-raised"])).toBeGreaterThanOrEqual(4.5);
+    },
+  );
 });

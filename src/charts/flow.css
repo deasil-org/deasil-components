@@ -136,6 +136,42 @@
     stroke-width: 3;
   }
 
+  /* The table is the path to every step link for a finger and for a keyboard:
+     its links are underlined at rest like the page's other lists. */
+  .dc-flow-table-link {
+    color: var(--dc-color-text);
+    text-decoration-line: underline;
+    text-decoration-color: var(--dc-color-border-strong);
+    text-underline-offset: 0.2em;
+  }
+
+  .dc-flow-table-link:hover,
+  .dc-flow-table-link:focus-visible {
+    color: var(--dc-color-accent-hover);
+    text-decoration-color: currentColor;
+  }
+
+  .dc-flow-table-link:focus-visible {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  /* A finger cannot hit the drawing's links, which are as small as the steps
+     they name: it is drawn at 1:1 here (the viewBox is 976 wide) and scrolls in
+     its own region, and the table's links are a full touch target. */
+  @media (pointer: coarse) {
+    .dc-flow svg {
+      min-inline-size: 976px;
+    }
+
+    .dc-flow-table-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--dc-touch-target);
+      min-inline-size: var(--dc-touch-target);
+    }
+  }
+
   @media (forced-colors: active) {
     .dc-flow-band {
       stroke: CanvasText;
@@ -153,6 +189,14 @@
     .dc-flow-edge,
     .dc-flow-label {
       stroke: CanvasText;
+    }
+
+    /* Other keeps its hatch (a pattern fill, drawn below with CanvasText
+       lines), so it is the one box not filled with the ground. */
+    .dc-flow-label,
+    .dc-flow-edge,
+    .dc-flow-card:not(.dc-flow-hatched),
+    .dc-flow-bar:not(.dc-flow-hatched) {
       fill: Canvas;
     }
 
@@ -188,10 +232,21 @@
       stroke-width: 3;
     }
 
-    .dc-flow a:focus-visible .dc-flow-bar,
+    /* Focus is wider than choice: the label card or card takes a width of 5,
+       the choice keeps 3, and a focused chosen card is dashed as well, so both
+       show. A bar is too thin for a wider edge, so its label carries the focus. */
+    .dc-flow a:focus-visible .dc-flow-bar {
+      stroke: Highlight;
+    }
+
     .dc-flow a:focus-visible .dc-flow-card,
     .dc-flow a:focus-visible .dc-flow-label {
       stroke: Highlight;
+      stroke-width: 5;
+    }
+
+    .dc-flow a:focus-visible .dc-flow-card[data-chosen] {
+      stroke-dasharray: 10 4;
     }
 
     .dc-flow-scroll:focus-visible {

@@ -43,7 +43,7 @@ ChartFrame
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `title` | `string` | | Required. |
-| `flow` | `{ total; columns; moves }` | | Required. A column has `index`, `total`, `steps` (`step`, `value`, `chosen?`), `other` and `ended`. A move runs between `{ column, step }` ends; `step: null` is a column's bundle of others. |
+| `flow` | `{ total; columns; moves }` | | Required. A column has `index`, `total` (can be `null` when it is not known; a step's share of its previous step is then left out), `steps` (`step`, `value`, `chosen?`), `other` and `ended`. A move runs between `{ column, step }` ends; `step: null` is a column's bundle of others. |
 | `direction` | `"forward"` or `"backward"` | `"forward"` | Backward reads the flow from where it ended, and names the bundle "No earlier step". |
 | `view` | `"bars"` or `"cards"` | `"bars"` | Slim bars with a label beside each, or whole cards. |
 | `nodeHref` | `(column, step) => string` | | Makes each step a link. Without it, steps are named but not links. |
@@ -63,17 +63,19 @@ ChartFrame
   or focusing a step previews its path.
 - **Keyboard.** Arrow keys move between the steps that are links: up and down in a column, left and
   right to the nearest step of the next column.
-- **Table.** Behind the Table switch: column, step, value and share for every node.
+- **Table.** Behind the Table switch: column, step, value and share for every node. With `nodeHref`, each step is a link in its step cell, underlined at rest; links exist in the table as well as the drawing.
 
 ## Narrow screens
 
 The drawing keeps a 640px minimum width and scrolls sideways inside its own box, which is a labelled
 region the keyboard can reach. The page never scrolls sideways.
 
+The links in the drawing are dense: a step is only as tall as its value, and neighbours sit a few pixels apart. On a coarse pointer the drawing is therefore drawn at 1:1 (976px wide, scrolling in its region), but the table is the touch and keyboard path to every step link: there each link is at least `--dc-touch-target` tall.
+
 ## Forced colours
 
 Bands, bars and cards get a `CanvasText` edge and fill; the chosen step and the focused step use
-`Highlight`. Names and shares stay `CanvasText`. Step names that are links are underlined at rest.
+`Highlight`. Focus is told from choice: a focused card or label takes a wider edge (5) than a chosen one (3), and a focused chosen card is also dashed. Other keeps its hatch, drawn with `CanvasText` lines. Names and shares stay `CanvasText`. Step names that are links are underlined at rest.
 
 ## Departures
 
