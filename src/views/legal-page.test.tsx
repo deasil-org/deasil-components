@@ -210,7 +210,7 @@ describe("LegalPage styles", () => {
   });
 
   it("puts On this page before the text on a phone, in CSS", () => {
-    const narrow = media("(max-width: 600px)");
+    const narrow = media("(max-width: 959px)");
     expect(narrow).toMatch(/\.dc-legal-toc\s*\{[^}]*order:\s*-1/);
     expect(narrow).toContain("display: contents");
   });
@@ -219,7 +219,8 @@ describe("LegalPage styles", () => {
     expect(CSS).toMatch(/\.dc-legal-aside\s*\{[^}]*max-block-size:[^}]*overflow-y:\s*auto/);
   });
 
-  it("stacks the side lists below the text on a phone, in CSS", () => {
-    expect(media("(max-width: 600px)")).toContain("grid-template-columns: minmax(0, 1fr)");
+  it("stacks the side lists below the text until 960px, in CSS", () => {
+    expect(media("(max-width: 959px)")).toContain("grid-template-columns: minmax(0, 1fr)");
+    expect(CSS).not.toContain("max-width: 600px");
   });
 });

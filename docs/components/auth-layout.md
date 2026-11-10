@@ -49,8 +49,8 @@ The skip link says "Skip to content" in the active language (`skipToContent`).
 
 ## Variants
 
-There are none. The layout changes at 600px: two columns above when there is an `aside`, one column
-at 600px and narrower, with the panel below the form. The breakpoint is fixed in CSS because
+There are none. The layout changes at 960px: two columns from 960px up when there is an `aside`, one column
+under that, with the panel below the form (spacing is tighter again at 600px and narrower). The breakpoint is fixed in CSS because
 variables cannot be used in media queries, and CSS alone decides it, so the server's markup is already
 right on a phone.
 

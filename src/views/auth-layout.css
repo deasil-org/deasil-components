@@ -1,6 +1,7 @@
 /*
- * Narrow is 600px and narrower; CSS variables cannot be used in media
- * queries, so the width is fixed here.
+ * The panel sits beside the form from 960px up and below it under that;
+ * the phone's tighter spacing is 600px and narrower. CSS variables cannot be
+ * used in media queries, so the widths are fixed here.
  */
 @layer dc.components {
   .dc-auth {
@@ -33,6 +34,15 @@
       align-items: center;
       min-block-size: var(--dc-touch-target);
     }
+
+    /* The logo and the footer's links stand on their own lines: each is a full touch target. */
+    .dc-auth-header a,
+    .dc-auth-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--dc-touch-target);
+      min-inline-size: var(--dc-touch-target);
+    }
   }
 
   .dc-auth-skip:focus {
@@ -64,8 +74,10 @@
     padding: var(--dc-space-5);
   }
 
-  .dc-auth-body[data-aside] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  @media (min-width: 960px) {
+    .dc-auth-body[data-aside] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
   }
 
   .dc-auth-main {
@@ -121,11 +133,11 @@
     line-height: var(--dc-text-sm-line-height);
   }
 
-  /* One column on a phone: the panel falls below the form. This is CSS so the server's markup is already right. */
+  /* One column below 960px, the panel under the form, whatever the width: the grid is one column
+     until the wide rule above. This is CSS so the server's markup is already right. The phone's
+     tighter spacing follows at 600px and narrower. */
   @media (max-width: 600px) {
-    .dc-auth-body,
-    .dc-auth-body[data-aside] {
-      grid-template-columns: minmax(0, 1fr);
+    .dc-auth-body {
       padding: var(--dc-space-4);
     }
 

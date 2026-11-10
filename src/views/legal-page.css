@@ -1,6 +1,6 @@
 /*
- * Narrow is 600px and narrower; CSS variables cannot be used in media
- * queries, so the width is fixed here.
+ * One column until the wide breakpoint (960px and up gives two); CSS
+ * variables cannot be used in media queries, so the width is fixed here.
  */
 @layer dc.components {
   .dc-legal {
@@ -69,8 +69,8 @@
     overflow-wrap: anywhere;
   }
 
-  /* One column on a phone: the lists fall below the text. This is CSS so the server's markup is already right. */
-  @media (max-width: 600px) {
+  /* One column below the wide breakpoint: the lists fall below the text. This is CSS so the server's markup is already right. */
+  @media (max-width: 959px) {
     .dc-legal {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--dc-space-6);

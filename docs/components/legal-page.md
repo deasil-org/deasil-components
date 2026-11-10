@@ -57,8 +57,8 @@ Heading ids come from the document, so two copies of the same document on one pa
 
 ## Variants
 
-There are none. Above 600px the text and the side lists sit in two columns, and the lists stay in view
-as the page scrolls, and scroll on their own when they are longer than the window. At 600px and narrower there is one column:
+There are none. From 960px up the text and the side lists sit in two columns, and the lists stay in view
+as the page scrolls, and scroll on their own when they are longer than the window. Under 960px there is one column:
 "On this page" comes before the text and "Other documents" after it, ordered with CSS, so the server's markup is already right
 on a phone. The reading order for assistive technology is the source order: text, then the lists.
 

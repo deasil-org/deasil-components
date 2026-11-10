@@ -88,8 +88,17 @@ describe("AuthLayout", () => {
 });
 
 describe("AuthLayout styles", () => {
-  it("stacks the aside below the form at 600px and narrower, in CSS", () => {
-    expect(media("(max-width: 600px)")).toContain("grid-template-columns: minmax(0, 1fr)");
+  it("puts the aside beside the form only from 960px, in CSS", () => {
+    expect(CSS).toContain("grid-template-columns: minmax(0, 1fr);");
+    expect(media("(min-width: 960px)")).toContain("grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)");
+    expect(media("(max-width: 600px)")).not.toContain("grid-template-columns");
+  });
+
+  it("makes the skip link, the logo and the footer's links full touch targets under a coarse pointer", () => {
+    const coarse = media("(pointer: coarse)");
+    expect(coarse).toContain(".dc-auth-skip {");
+    expect(coarse).toContain(".dc-auth-footer a");
+    expect(coarse).toContain("min-block-size: var(--dc-touch-target)");
   });
 
   it("draws the panels with a border when colours are forced", () => {
