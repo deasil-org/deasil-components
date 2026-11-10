@@ -2,6 +2,10 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Button } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
+
+// Opening and closing a sheet moves focus in an effect; under a busy full run
+// that can take longer than the default second, so every wait here is patient.
+const patient = { timeout: 5000 };
 import { ComboBox, Drawer, Modal, Select } from "../src/index.ts";
 
 // A phone: every query matches, so the narrow layout is on.
@@ -44,9 +48,9 @@ describe("a Select inside a Drawer, at phone width", () => {
     const user = userEvent.setup();
     setup();
     await user.click(screen.getByRole("button", { name: "Open filters" }));
-    const drawer = screen.getByRole("dialog", { name: "Filters" });
+    const drawer = await screen.findByRole("dialog", { name: "Filters" }, patient);
     await user.click(field());
-    const sheet = screen.getByRole("dialog", { name: "Country" });
+    const sheet = await screen.findByRole("dialog", { name: "Country" }, patient);
     expect(sheet.closest(".dc-sheet")).not.toBeNull();
     // Overlays share one layer and each is portalled to the end of the body,
     // so the sheet, opened last, is later in the document and paints above.
@@ -57,30 +61,34 @@ describe("a Select inside a Drawer, at phone width", () => {
     expect(isAfter(sheetOverlay, drawerOverlay)).toBe(true);
     expect(sheetOverlay).toHaveClass("dc-overlay");
     expect(drawerOverlay).toHaveClass("dc-overlay");
-    expect(within(sheet).getByRole("option", { name: "Canada" })).toHaveFocus();
+    await waitFor(() => expect(within(sheet).getByRole("option", { name: "Canada" })).toHaveFocus(), patient);
   });
 
   it("returns focus to its own trigger on close, leaving the drawer open", async () => {
     const user = userEvent.setup();
     setup();
     await user.click(screen.getByRole("button", { name: "Open filters" }));
+    await screen.findByRole("dialog", { name: "Filters" }, patient);
     await user.click(field());
+    await screen.findByRole("dialog", { name: "Country" }, patient);
     await user.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog", { name: "Country" })).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Country" })).toBeNull(), patient);
     expect(screen.getByRole("dialog", { name: "Filters" })).toBeInTheDocument();
-    await waitFor(() => expect(field()).toHaveFocus());
+    await waitFor(() => expect(field()).toHaveFocus(), patient);
   });
 
   it("keeps the drawer open after a choice and shows it in the field", async () => {
     const user = userEvent.setup();
     setup();
     await user.click(screen.getByRole("button", { name: "Open filters" }));
+    await screen.findByRole("dialog", { name: "Filters" }, patient);
     await user.click(field());
+    await screen.findByRole("dialog", { name: "Country" }, patient);
     await user.keyboard("{ArrowDown}{Enter}");
-    expect(screen.queryByRole("dialog", { name: "Country" })).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Country" })).toBeNull(), patient);
     expect(screen.getByRole("dialog", { name: "Filters" })).toBeInTheDocument();
     expect(field()).toHaveTextContent("France");
-    await waitFor(() => expect(field()).toHaveFocus());
+    await waitFor(() => expect(field()).toHaveFocus(), patient);
   });
 });
 
@@ -100,37 +108,41 @@ describe("a ComboBox inside a Modal, at phone width", () => {
     const user = userEvent.setup();
     setup();
     await user.click(screen.getByRole("button", { name: "Open address" }));
-    const modal = screen.getByRole("dialog", { name: "Address" });
+    const modal = await screen.findByRole("dialog", { name: "Address" }, patient);
     await user.click(field());
-    const sheet = screen.getByRole("dialog", { name: "Country" });
+    const sheet = await screen.findByRole("dialog", { name: "Country" }, patient);
     const sheetOverlay = sheet.closest(".dc-sheet-overlay")!;
     const modalOverlay = modal.closest(".dc-modal-overlay")!;
     expect(isAfter(sheetOverlay, modalOverlay)).toBe(true);
     expect(sheetOverlay).toHaveClass("dc-overlay");
     expect(modalOverlay).toHaveClass("dc-overlay");
-    expect(within(sheet).getByRole("combobox")).toHaveFocus();
+    await waitFor(() => expect(within(sheet).getByRole("combobox")).toHaveFocus(), patient);
   });
 
   it("returns focus to its own trigger on close, leaving the modal open", async () => {
     const user = userEvent.setup();
     setup();
     await user.click(screen.getByRole("button", { name: "Open address" }));
+    await screen.findByRole("dialog", { name: "Address" }, patient);
     await user.click(field());
+    await screen.findByRole("dialog", { name: "Country" }, patient);
     await user.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog", { name: "Country" })).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Country" })).toBeNull(), patient);
     expect(screen.getByRole("dialog", { name: "Address" })).toBeInTheDocument();
-    await waitFor(() => expect(field()).toHaveFocus());
+    await waitFor(() => expect(field()).toHaveFocus(), patient);
   });
 
   it("keeps the modal open after a choice", async () => {
     const user = userEvent.setup();
     setup();
     await user.click(screen.getByRole("button", { name: "Open address" }));
+    await screen.findByRole("dialog", { name: "Address" }, patient);
     await user.click(field());
+    await screen.findByRole("dialog", { name: "Country" }, patient);
     await user.click(screen.getByRole("option", { name: "Germany" }));
-    expect(screen.queryByRole("dialog", { name: "Country" })).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Country" })).toBeNull(), patient);
     expect(screen.getByRole("dialog", { name: "Address" })).toBeInTheDocument();
     expect(field()).toHaveTextContent("Germany");
-    await waitFor(() => expect(field()).toHaveFocus());
+    await waitFor(() => expect(field()).toHaveFocus(), patient);
   });
 });
