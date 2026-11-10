@@ -70,7 +70,7 @@ export interface LineChartProps extends Pick<ChartFrameProps, "empty" | "onRetry
 
 /** Stands in for the figure while the sentence is built, so it can be styled on its own. */
 // A private-use character, so no translation or date can contain it.
-const FIGURE = "";
+const FIGURE = "\uE000";
 
 /**
  * One series over time: the figure alone for a single point, a dot on every
