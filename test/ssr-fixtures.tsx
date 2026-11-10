@@ -3,7 +3,6 @@ import { Search } from "lucide-react";
 import type { ReactElement } from "react";
 import { Button, DialogTrigger, Input, TextField } from "react-aria-components";
 import * as main from "../src/index.ts";
-import * as icons from "../src/icons/index.ts";
 import * as charts from "../src/charts/index.ts";
 import { squares } from "../src/charts/choropleth-fixture.ts";
 import * as views from "../src/views/index.ts";
