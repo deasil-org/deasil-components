@@ -3,6 +3,7 @@ import { forwardRef, memo, type ReactElement } from "react";
 import { describe, expect, it } from "vitest";
 import { THEME_NAMES, applyTheme } from "../.storybook/themes.ts";
 import * as charts from "../src/charts/index.ts";
+import { squares } from "../src/charts/choropleth-fixture.ts";
 import { seriesColour } from "../src/charts/index.ts";
 
 /**
@@ -76,6 +77,7 @@ export const CHART_FIXTURES: Record<string, () => ReactElement> = {
       ]}
     />
   ),
+  Choropleth: () => <charts.Choropleth title="Sales by region" geography={squares()} values={{ AA: 100, BB: 10, CC: 40 }} />,
   Sankey: () => (
     <charts.Sankey
       title="Paths"

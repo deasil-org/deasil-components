@@ -36,6 +36,7 @@
     "@internationalized/date": "^3.12.4",
     "@visx/scale": "^4.0.0",
     "@visx/shape": "^4.0.0",
+    "d3-geo": "^3.1.0",
     "lucide-react": "^1.70.0"
   },
   "devDependencies": {
@@ -46,6 +47,7 @@
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.7",
+    "@types/d3-geo": "^3.1.0",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

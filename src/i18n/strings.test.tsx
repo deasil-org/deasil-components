@@ -12,14 +12,15 @@ const KEYS = Object.keys(STRINGS.en) as StringKey[];
 // Words that really are the same in the other language. Each needs a reason.
 const SAME_AS_ENGLISH: Record<Foreign, Partial<Record<StringKey, string>>> = {
   fr: {
+    mapRegion: "Only placeholders and commas, written the same",
     menu: "Menu is the French word too",
     date: "Date is the French word too",
     actions: "Actions is the French word too",
     confirmation: "Confirmation is the French word too",
   },
-  es: { tooltipRows: "Only placeholders and a colon, written the same" },
-  pt: { menu: "Menu is the Portuguese word too", tooltipRows: "Only placeholders and a colon, written the same" },
-  de: { optional: "Optional is the German word too", tooltipRows: "Only placeholders and a colon, written the same" },
+  es: { mapRegion: "Only placeholders and commas, written the same", tooltipRows: "Only placeholders and a colon, written the same" },
+  pt: { menu: "Menu is the Portuguese word too", mapRegion: "Only placeholders and commas, written the same", tooltipRows: "Only placeholders and a colon, written the same" },
+  de: { mapRegionColumn: "Region is the German word too", mapRegion: "Only placeholders and commas, written the same", optional: "Optional is the German word too", tooltipRows: "Only placeholders and a colon, written the same" },
 };
 
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();

@@ -9,6 +9,7 @@ import { describe, expect, it, vi } from "vitest";
 import * as main from "../src/index.ts";
 import * as icons from "../src/icons/index.ts";
 import * as charts from "../src/charts/index.ts";
+import { squares } from "../src/charts/choropleth-fixture.ts";
 import * as views from "../src/views/index.ts";
 import { Icon } from "../src/icons/index.ts";
 import {
@@ -468,6 +469,7 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       ]}
     />
   ),
+  Choropleth: () => <charts.Choropleth title="Sales by region" geography={squares()} values={{ AA: 100, BB: 10, XX: 3 }} href={(id) => `#${id}`} />,
   Sankey: () => (
     <charts.Sankey
       title="Paths"

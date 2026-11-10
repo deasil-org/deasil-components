@@ -1,0 +1,158 @@
+@layer dc.components {
+  /* The choropleth: shapes shaded by band, a legend of the bands, and the
+     tooltip the charts use. Every colour is a token. The drawing scales to its
+     box at any width, so it never pushes the page sideways. */
+
+  .dc-map-plot {
+    position: relative;
+  }
+
+  .dc-map-svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--dc-radius-control);
+    outline: none;
+  }
+
+  .dc-map-svg:focus-visible {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  .dc-map-shape {
+    stroke: var(--dc-color-surface);
+    stroke-width: 0.5;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .dc-map-shape-none {
+    fill: var(--dc-color-map-none);
+  }
+
+  .dc-map-band-1 {
+    fill: var(--dc-color-map-1);
+  }
+
+  .dc-map-band-2 {
+    fill: var(--dc-color-map-2);
+  }
+
+  .dc-map-band-3 {
+    fill: var(--dc-color-map-3);
+  }
+
+  .dc-map-band-4 {
+    fill: var(--dc-color-map-4);
+  }
+
+  .dc-map-band-5 {
+    fill: var(--dc-color-map-5);
+  }
+
+  .dc-map-shape[data-region] {
+    cursor: pointer;
+  }
+
+  .dc-map-shape[data-active] {
+    stroke: var(--dc-color-map-outline);
+    stroke-width: 1.5;
+  }
+
+  .dc-map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dc-space-2) var(--dc-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--dc-color-text-muted);
+    font-size: var(--dc-text-xs);
+  }
+
+  .dc-map-legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--dc-space-2);
+  }
+
+  .dc-map-swatch {
+    display: inline-block;
+    flex: none;
+    inline-size: 14px;
+    block-size: 10px;
+    border-radius: 3px;
+    border: var(--dc-border-width) solid var(--dc-color-border);
+  }
+
+  .dc-map-swatch-none {
+    background: var(--dc-color-map-none);
+  }
+
+  .dc-map-swatch-1 {
+    background: var(--dc-color-map-1);
+  }
+
+  .dc-map-swatch-2 {
+    background: var(--dc-color-map-2);
+  }
+
+  .dc-map-swatch-3 {
+    background: var(--dc-color-map-3);
+  }
+
+  .dc-map-swatch-4 {
+    background: var(--dc-color-map-4);
+  }
+
+  .dc-map-swatch-5 {
+    background: var(--dc-color-map-5);
+  }
+
+  .dc-map-note {
+    margin: 0;
+    font-size: var(--dc-text-xs);
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-map-table-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .dc-map-table-link:focus-visible {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  /* A finger cannot hit small shapes: the table is the touch path to every
+     region, and its links are a full touch target. */
+  @media (pointer: coarse) {
+    .dc-map-table-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--dc-touch-target);
+      min-inline-size: var(--dc-touch-target);
+    }
+  }
+
+  /* With forced colours every fill becomes the same colour, so outlines carry
+     the shapes and the active one; the legend's shades are lost, and the table
+     carries every value. */
+  @media (forced-colors: active) {
+    .dc-map-shape {
+      stroke: CanvasText;
+    }
+
+    .dc-map-shape[data-active] {
+      stroke: Highlight;
+      stroke-width: 2.5;
+    }
+
+    .dc-map-swatch {
+      border-color: CanvasText;
+    }
+  }
+}

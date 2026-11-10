@@ -55,3 +55,4 @@ export {
   type ChartMode,
   type Point,
 } from "./states.ts";
+export { Choropleth, type ChoroplethProps, type Feature, type FeatureCollection, type MapProjection } from "./choropleth.tsx";
