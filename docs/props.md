@@ -106,6 +106,9 @@ Everything else uses React Aria's names, so a product that knows React Aria alre
   `selectedKeys` and `defaultSelectedKeys`.
 - `Section` takes `surface`, `"plain"` or `"raised"`, for the background it sits on. It is not a `tone`, because a surface carries no meaning.
 - A field's visible name is `label`, its help is `description`, its error is `errorMessage`.
+- A group with no visible text of its own is named with `aria-label`: `ToggleButtonGroup`, `SegmentedLinks` and `Pagination` all take it. An item's `label` (a link in `SegmentedLinks`) is visible text.
+- A number that is not a variant's size has its own name: `pageSize` for the rows in a page, `cohortSize` for the people in a retention cohort. `size` is always `"sm" | "md" | "lg"`.
+- A way to change a value is `on<Value>Change`: `Pagination` takes `onPageChange`.
 
 ## Mapping from earlier names
 

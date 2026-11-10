@@ -1,12 +1,12 @@
 import { useEffect, useState, type RefObject } from "react";
 
-export interface FieldError {
+export interface FormFieldError {
   /** The id of the field's control, or of its group, for `FormMessage`'s `errors`. */
   fieldId: string;
   message: string;
 }
 
-const same = (a: FieldError[], b: FieldError[]) =>
+const same = (a: FormFieldError[], b: FormFieldError[]) =>
   a.length === b.length && a.every((error, index) => error.fieldId === b[index]!.fieldId && error.message === b[index]!.message);
 
 /** The control that an error element describes, found through `aria-describedby`. */
@@ -25,7 +25,7 @@ function controlOf(form: HTMLElement, errorId: string): Element | undefined {
  * ref of the `Form`.
  */
 export function useErrorSummary(form: RefObject<HTMLFormElement | null>) {
-  const [errors, setErrors] = useState<FieldError[]>([]);
+  const [errors, setErrors] = useState<FormFieldError[]>([]);
   useEffect(() => {
     const element = form.current;
     if (!element) return;
@@ -34,7 +34,7 @@ export function useErrorSummary(form: RefObject<HTMLFormElement | null>) {
     const read = () => {
       scheduled = false;
       if (!attempted) return;
-      const found: FieldError[] = [];
+      const found: FormFieldError[] = [];
       for (const error of element.querySelectorAll<HTMLElement>("[data-dc-field-error]")) {
         const control = error.id ? controlOf(element, error.id) : undefined;
         if (control?.id) found.push({ fieldId: control.id, message: error.textContent ?? "" });

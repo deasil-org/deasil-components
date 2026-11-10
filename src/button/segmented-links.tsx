@@ -12,7 +12,7 @@ export interface SegmentedLink {
 
 export interface SegmentedLinksProps {
   /** Names the navigation for assistive technology. */
-  label: string;
+  "aria-label": string;
   items: SegmentedLink[];
   /** Defaults to `md`. */
   size?: ButtonSize;
@@ -24,7 +24,7 @@ export interface SegmentedLinksProps {
  * presets: real links, so they work before scripts load and can be shared, with
  * the current one marked `aria-current="page"`.
  */
-export function SegmentedLinks({ label, items, size = "md", className }: SegmentedLinksProps) {
+export function SegmentedLinks({ "aria-label": label, items, size = "md", className }: SegmentedLinksProps) {
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
     if (nav.current) revealCurrent(nav.current);

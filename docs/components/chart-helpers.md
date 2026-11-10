@@ -55,7 +55,7 @@ seriesColour(1); // "var(--dc-color-chart-2)"
   [LineChart](line-chart.md).
 - `cohortGrid(cohorts, now?)` and `retentionLines(cohorts, strings, locale, now?)` read cohorts as a
   grid of week by weeks later, and as the lines a retention chart draws. See
-  [RetentionChart](retention-chart.md).
+  [RetentionChart](retention-chart.md). A cell of the grid holds `{ count, cohortSize, share, percent }`.
 - `layoutFlow(flow, options)` lays out a Sankey as bars or cards. See [Sankey](sankey.md).
 
 ## Departures

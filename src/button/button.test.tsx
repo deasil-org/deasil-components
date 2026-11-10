@@ -445,7 +445,7 @@ describe("SegmentedLinks", () => {
   ];
 
   it("is a navigation of links with the current one marked as the page", () => {
-    render(<SegmentedLinks label="Range" items={items} />);
+    render(<SegmentedLinks aria-label="Range" items={items} />);
     expect(screen.getByRole("navigation", { name: "Range" })).toBeInTheDocument();
     expect(screen.getAllByRole("link")).toHaveLength(3);
     expect(screen.getByRole("link", { name: "30 days" })).toHaveAttribute("aria-current", "page");
@@ -454,7 +454,7 @@ describe("SegmentedLinks", () => {
 
   it("tabs through the links", async () => {
     const user = userEvent.setup();
-    render(<SegmentedLinks label="Range" items={items} />);
+    render(<SegmentedLinks aria-label="Range" items={items} />);
     await user.tab();
     expect(screen.getByRole("link", { name: "7 days" })).toHaveFocus();
     await user.tab();
@@ -489,7 +489,7 @@ describe("accessibility", () => {
           <ToggleButton id="b">B</ToggleButton>
         </ToggleButtonGroup>
         <SegmentedLinks
-          label="Range"
+          aria-label="Range"
           items={[
             { href: "/a", label: "A", current: true },
             { href: "/b", label: "B", current: false },

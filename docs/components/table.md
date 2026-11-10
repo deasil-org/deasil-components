@@ -23,7 +23,7 @@ const pages = usePages(rows, 15);
   selectionMode="multiple"
   narrowLayout="cards"
 />
-<Pagination label="Pages of results" {...pages} />
+<Pagination aria-label="Pages of results" {...pages} />
 ```
 
 ## Anatomy
@@ -68,8 +68,8 @@ const pages = usePages(rows, 15);
 | `narrowLayout` | `"scroll" \| "cards"` | `"scroll"` | What a screen of 600px or less does. |
 | `className` | `string` | | Added to `.dc-table-wrap`. |
 
-`usePages(rows, size = PAGE_SIZE)` (`PAGE_SIZE` is exported, and is 15) returns `{ rows, page, pages, size, total, setPage }`. `Pagination`
-takes `label` (required), `page`, `pages` and `setPage`, so `{...pages}` fits, and renders nothing
+`usePages(rows, pageSize = PAGE_SIZE)` (`PAGE_SIZE` is exported, and is 15) returns `{ rows, page, pages, pageSize, total, onPageChange }`. `Pagination`
+takes `aria-label` (required, as on every named group), `page`, `pages` and `onPageChange`, so `{...pages}` fits, and renders nothing
 when there is one page.
 
 ## Variants

@@ -5,7 +5,7 @@ import { useStrings } from "../i18n/use-strings.ts";
 import { Icon } from "../icons/index.ts";
 import "./pagination.css";
 
-/** Rows a long table shows at a time unless `usePages` is given another size. */
+/** Rows a long table shows at a time unless `usePages` is given another page size. */
 export const PAGE_SIZE = 15;
 
 export interface Pages<T> {
@@ -13,25 +13,33 @@ export interface Pages<T> {
   rows: T[];
   page: number;
   pages: number;
-  size: number;
+  /** How many rows a page holds. */
+  pageSize: number;
   total: number;
-  setPage: (page: number) => void;
+  onPageChange: (page: number) => void;
 }
 
 /**
  * One page of `rows`, and the way to the others. A page past the end, after
  * the rows shrink, reads as the last one.
  */
-export function usePages<T>(rows: T[], size = PAGE_SIZE): Pages<T> {
-  const [asked, setPage] = useState(1);
-  const pages = Math.max(1, Math.ceil(rows.length / size));
+export function usePages<T>(rows: T[], pageSize = PAGE_SIZE): Pages<T> {
+  const [asked, onPageChange] = useState(1);
+  const pages = Math.max(1, Math.ceil(rows.length / pageSize));
   const page = Math.min(asked, pages);
-  return { rows: rows.slice((page - 1) * size, page * size), page, pages, size, total: rows.length, setPage };
+  return {
+    rows: rows.slice((page - 1) * pageSize, page * pageSize),
+    page,
+    pages,
+    pageSize,
+    total: rows.length,
+    onPageChange,
+  };
 }
 
-export interface PaginationProps extends Pick<Pages<unknown>, "page" | "pages" | "setPage"> {
+export interface PaginationProps extends Pick<Pages<unknown>, "page" | "pages" | "onPageChange"> {
   /** Names the navigation for assistive technology, for example "Pages of results". */
-  label: string;
+  "aria-label": string;
   className?: string;
 }
 
@@ -40,7 +48,7 @@ export interface PaginationProps extends Pick<Pages<unknown>, "page" | "pages" |
  * It renders nothing when every row fits on one page. The buttons are icons
  * named in the active language, so a long translation never widens them.
  */
-export function Pagination({ label, page, pages, setPage, className }: PaginationProps) {
+export function Pagination({ "aria-label": label, page, pages, onPageChange, className }: PaginationProps) {
   const t = useStrings();
   if (pages <= 1) return null;
   return (
@@ -53,7 +61,7 @@ export function Pagination({ label, page, pages, setPage, className }: Paginatio
           variant="outlined"
           aria-label={t("previousPage")}
           isDisabled={page <= 1}
-          onPress={() => setPage(page - 1)}
+          onPress={() => onPageChange(page - 1)}
         >
           <Icon icon={ChevronLeft} className="dc-pagination-icon" />
         </Button>
@@ -61,7 +69,7 @@ export function Pagination({ label, page, pages, setPage, className }: Paginatio
           variant="outlined"
           aria-label={t("nextPage")}
           isDisabled={page >= pages}
-          onPress={() => setPage(page + 1)}
+          onPress={() => onPageChange(page + 1)}
         >
           <Icon icon={ChevronRight} className="dc-pagination-icon" />
         </Button>

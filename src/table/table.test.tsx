@@ -362,7 +362,7 @@ function Paged({ count = 40 }: { count?: number }) {
   return (
     <>
       <p data-testid="rows">{pages.rows.join(",")}</p>
-      <Pagination label="Pages" {...pages} />
+      <Pagination aria-label="Pages" {...pages} />
     </>
   );
 }
@@ -419,5 +419,17 @@ describe("Pagination", () => {
   it("wraps on a narrow screen and flips its chevrons for right-to-left", () => {
     expect(PAGINATION_CSS).toMatch(/\.dc-pagination\s*\{[^}]*flex-wrap:\s*wrap/);
     expect(PAGINATION_CSS).toMatch(/:dir\(rtl\)/);
+  });
+});
+
+describe("usePages", () => {
+  it("reports its page size and takes the way to another page as onPageChange", () => {
+    const rows = Array.from({ length: 40 }, (_, index) => index);
+    function Probe() {
+      const pages = usePages(rows, 15);
+      return <p data-testid="probe">{`${pages.pageSize}:${typeof pages.onPageChange}:${"size" in pages}:${"setPage" in pages}`}</p>;
+    }
+    render(<Probe />);
+    expect(screen.getByTestId("probe")).toHaveTextContent("15:function:false:false");
   });
 });

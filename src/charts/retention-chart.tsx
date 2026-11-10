@@ -25,7 +25,8 @@ export interface Cohort {
 
 export interface CohortCell {
   count: number;
-  size: number;
+  /** How many were in the cohort: its week 0 count. */
+  cohortSize: number;
   /** Of the cohort's size, from 0 to 1. */
   share: number;
   percent: number;
@@ -71,7 +72,7 @@ export function cohortGrid(cohorts: Cohort[], now?: Date): CohortGrid {
       const count = row?.count ?? 0;
       const size = sizeOf.get(week) ?? 0;
       const share = size === 0 ? 0 : count / size;
-      return { count, size, share, percent: Math.round(share * 100) };
+      return { count, cohortSize: size, share, percent: Math.round(share * 100) };
     },
   };
 }
@@ -190,7 +191,7 @@ export function RetentionChart({
       return next;
     });
 
-  const cellText = (cell: CohortCell) => t("retentionCell", { percent: percentOf(cell.share), count: cell.count, size: cell.size });
+  const cellText = (cell: CohortCell) => t("retentionCell", { percent: percentOf(cell.share), count: cell.count, size: cell.cohortSize });
   const summary = [...visible]
     .reverse()
     .map((line) => {
@@ -245,7 +246,7 @@ export function RetentionChart({
               ) : (
                 <td className="dc-chart-numeric" key={offset} data-step={stepOf(cell.share)}>
                   <span className="dc-retention-percent">{percentOf(cell.share)}</span>
-                  <span className="dc-retention-count">{t("shareOf", { count: cell.count, total: cell.size })}</span>
+                  <span className="dc-retention-count">{t("shareOf", { count: cell.count, total: cell.cohortSize })}</span>
                 </td>
               );
             })}

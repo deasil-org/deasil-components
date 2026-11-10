@@ -47,7 +47,7 @@ export const FIXTURES: Record<string, () => ReactElement> = {
   ),
   SegmentedLinks: () => (
     <main.SegmentedLinks
-      label="Range"
+      aria-label="Range"
       items={[
         { href: "/7d", label: "7 days", current: false },
         { href: "/30d", label: "30 days", current: true },
@@ -188,7 +188,7 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       narrowLayout="cards"
     />
   ),
-  Pagination: () => <main.Pagination label="Pages" page={2} pages={3} setPage={() => {}} />,
+  Pagination: () => <main.Pagination aria-label="Pages" page={2} pages={3} onPageChange={() => {}} />,
   Form: () => (
     <main.Form labelPlacement="side" isPending lockWhilePending>
       <main.TextField label="Email" name="email" type="email" isRequired />

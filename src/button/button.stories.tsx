@@ -167,7 +167,7 @@ export const SegmentedLinkRow: Story = {
       {SIZES.map((size) => (
         <SegmentedLinks
           key={size}
-          label={`Range, size ${size}`}
+          aria-label={`Range, size ${size}`}
           size={size}
           items={[
             { href: "#7d", label: "7 days", current: false },
@@ -194,7 +194,7 @@ export const PhoneWidth: Story = {
         <ToggleButton id="c">Einmalig bezahlen</ToggleButton>
       </ToggleButtonGroup>
       <SegmentedLinks
-        label="Zeitraum"
+        aria-label="Zeitraum"
         items={[
           { href: "#7", label: "7 Tage", current: false },
           { href: "#30", label: "30 Tage", current: true },

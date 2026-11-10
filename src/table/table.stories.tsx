@@ -105,7 +105,7 @@ function Paged() {
   return (
     <div>
       <Demo caption="Paged pages" rows={pages.rows} />
-      <Pagination label="Pages of results" {...pages} />
+      <Pagination aria-label="Pages of results" {...pages} />
     </div>
   );
 }

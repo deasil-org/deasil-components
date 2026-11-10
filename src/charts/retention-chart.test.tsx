@@ -43,7 +43,7 @@ describe("cohortGrid, given today", () => {
   const now = new Date("2026-09-10T12:00:00Z");
 
   it("reads a week the cohort has reached but nobody came back in as 0%", () => {
-    expect(cohortGrid(cohorts, now).cell("2026-08-24", 1)).toEqual({ count: 0, size: 10, share: 0, percent: 0 });
+    expect(cohortGrid(cohorts, now).cell("2026-08-24", 1)).toEqual({ count: 0, cohortSize: 10, share: 0, percent: 0 });
   });
 
   it("keeps a week the cohort has not reached missing", () => {
@@ -52,13 +52,13 @@ describe("cohortGrid, given today", () => {
   });
 
   it("counts a week as reached from its first day", () => {
-    expect(cohortGrid(cohorts, new Date("2026-09-14T00:00:00Z")).cell("2026-09-07", 1)).toEqual({ count: 0, size: 5, share: 0, percent: 0 });
+    expect(cohortGrid(cohorts, new Date("2026-09-14T00:00:00Z")).cell("2026-09-07", 1)).toEqual({ count: 0, cohortSize: 5, share: 0, percent: 0 });
   });
 
   it("draws a reached week with nobody back as a point at 0%, not a gap", () => {
     const { lines } = retentionLines(cohorts, EN.t, EN.locale, now);
     const old = lines.find((line) => line.value === "2026-08-24")!;
-    expect(old.points[0]).toEqual({ count: 0, size: 10, share: 0, percent: 0 });
+    expect(old.points[0]).toEqual({ count: 0, cohortSize: 10, share: 0, percent: 0 });
   });
 });
 
@@ -69,12 +69,12 @@ describe("cohortGrid", () => {
       { week: "2026-08-31", offset: 1, count: 3 },
       { week: "2026-09-07", offset: 0, count: 2 },
     ]);
-    expect(grid.cell("2026-08-31", 1)).toEqual({ count: 3, size: 4, share: 0.75, percent: 75 });
+    expect(grid.cell("2026-08-31", 1)).toEqual({ count: 3, cohortSize: 4, share: 0.75, percent: 75 });
     expect(grid.cell("2026-09-07", 1)).toBeNull();
   });
 
   it("gives a cohort with no week-0 row a share of 0, not NaN", () => {
-    expect(cohortGrid([{ week: "2026-08-31", offset: 1, count: 3 }]).cell("2026-08-31", 1)).toEqual({ count: 3, size: 0, share: 0, percent: 0 });
+    expect(cohortGrid([{ week: "2026-08-31", offset: 1, count: 3 }]).cell("2026-08-31", 1)).toEqual({ count: 3, cohortSize: 0, share: 0, percent: 0 });
   });
 });
 

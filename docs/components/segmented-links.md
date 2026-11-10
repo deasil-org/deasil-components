@@ -8,7 +8,7 @@ real links, so they work before scripts load and can be shared, and the current 
 import { SegmentedLinks } from "deasil-components";
 
 <SegmentedLinks
-  label="Range"
+  aria-label="Range"
   items={[
     { href: "?range=7d", label: "7 days", current: false },
     { href: "?range=30d", label: "30 days", current: true },
@@ -19,7 +19,7 @@ import { SegmentedLinks } from "deasil-components";
 ## Anatomy
 
 ```
-nav.dc-segmented-links[data-size]     named by label
+nav.dc-segmented-links[data-size]     named by aria-label
   ul.dc-segmented
     li > a.dc-segmented-item          aria-current="page" on the current one
 ```
@@ -28,7 +28,7 @@ nav.dc-segmented-links[data-size]     named by label
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `label` | `string` | required | Names the navigation. |
+| `aria-label` | `string` | required | Names the navigation. It is React Aria's name for this, as on `ToggleButtonGroup`; an item's `label` is visible text. |
 | `items` | `{ href: string; label: ReactNode; current: boolean }[]` | required | |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | |
 | `className` | `string` | | Added after `dc-segmented-links`. |

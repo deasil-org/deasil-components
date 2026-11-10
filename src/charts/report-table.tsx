@@ -157,7 +157,7 @@ export function ReportTable({
   const pages = usePages(sorted);
   const sortBy = (next: TableSort) => {
     setSort(next);
-    pages.setPage(1);
+    pages.onPageChange(1);
   };
 
   const columns: TableColumn[] = [
@@ -224,7 +224,7 @@ export function ReportTable({
         onSortChange={sortBy}
         narrowLayout={narrowLayout}
       />
-      <Pagination label={t("pagesOf", { list: caption })} {...pages} />
+      <Pagination aria-label={t("pagesOf", { list: caption })} {...pages} />
       {toolbar ? <div className="dc-report-toolbar">{toolbar}</div> : null}
     </div>
   );
