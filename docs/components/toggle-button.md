@@ -32,6 +32,7 @@ import { ToggleButton, ToggleButtonGroup } from "deasil-components";
 | `variant` | `"solid" \| "soft" \| "outlined" \| "plain"` | `"outlined"` | Ignored inside a group. |
 | `tone` | `"accent" \| "neutral" \| "danger" \| "success" \| "warning"` | `"neutral"` | Ignored inside a group. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Ignored inside a group; the group sets it. |
+| `ref` | `Ref<HTMLButtonElement>` | | The element, for moving focus to it. |
 
 `isSelected`, `defaultSelected`, `onChange`, `isDisabled` and `id` keep React Aria's names.
 

@@ -1,4 +1,4 @@
-import { useContext, type ReactNode } from "react";
+import { useContext, type ReactNode, type Ref } from "react";
 import {
   Button as AriaButton,
   Link as AriaLink,
@@ -30,11 +30,17 @@ interface ButtonStyleProps {
 
 export interface ButtonProps
   extends ButtonStyleProps,
-    Omit<AriaButtonProps, "children" | "className" | "isPending"> {}
+    Omit<AriaButtonProps, "children" | "className" | "isPending"> {
+  /** The button element. */
+  ref?: Ref<HTMLButtonElement>;
+}
 
 export interface LinkButtonProps
   extends ButtonStyleProps,
-    Omit<AriaLinkProps, "children" | "className"> {}
+    Omit<AriaLinkProps, "children" | "className"> {
+  /** The anchor element. */
+  ref?: Ref<HTMLAnchorElement>;
+}
 
 function look({ variant = "solid", tone, size = "md", className }: ButtonStyleProps) {
   return {

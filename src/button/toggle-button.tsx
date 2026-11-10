@@ -1,4 +1,4 @@
-import { useContext, type ReactNode } from "react";
+import { useContext, type ReactNode, type Ref } from "react";
 import {
   ToggleButton as AriaToggleButton,
   ToggleButtonGroup as AriaToggleButtonGroup,
@@ -19,6 +19,8 @@ export interface ToggleButtonProps extends Omit<AriaToggleButtonProps, "children
   size?: ButtonSize;
   children?: ReactNode;
   className?: string;
+  /** The button element. */
+  ref?: Ref<HTMLButtonElement>;
 }
 
 /** A button that stays pressed: bold, a filter, a view. */

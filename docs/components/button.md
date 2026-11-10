@@ -37,6 +37,7 @@ Aria's `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled` and
 | `loadingLabel` | `string` | "Loading" in the active language | The spinner's accessible name. |
 | `isDisabled` | `boolean` | `false` | React Aria's name. |
 | `className` | `string` | | Added after `dc-button`. |
+| `ref` | `Ref<HTMLButtonElement>` (`Ref<HTMLAnchorElement>` on `LinkButton`) | | The element, for moving focus to it. |
 
 Every other prop keeps React Aria's name and is passed through: `onPress`, `type`, `form`, `href`,
 `target`, `aria-label` and so on. `LinkButton` takes React Aria's `Link` props.

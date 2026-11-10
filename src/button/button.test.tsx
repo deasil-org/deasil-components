@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Search } from "lucide-react";
@@ -498,5 +499,25 @@ describe("accessibility", () => {
       </main>,
     );
     await expectNoAxeViolations(container);
+  });
+});
+
+describe("refs", () => {
+  it("reaches the element of a Button, a LinkButton and a ToggleButton", () => {
+    const button = createRef<HTMLButtonElement>();
+    const link = createRef<HTMLAnchorElement>();
+    const toggle = createRef<HTMLButtonElement>();
+    render(
+      <>
+        <Button ref={button}>Save</Button>
+        <LinkButton ref={link} href="/docs">
+          Docs
+        </LinkButton>
+        <ToggleButton ref={toggle}>Bold</ToggleButton>
+      </>,
+    );
+    expect(button.current).toBe(screen.getByRole("button", { name: "Save" }));
+    expect(link.current).toBe(screen.getByRole("link", { name: "Docs" }));
+    expect(toggle.current).toBe(screen.getByRole("button", { name: "Bold" }));
   });
 });

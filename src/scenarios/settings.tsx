@@ -115,14 +115,14 @@ export function InlineEdit({ delay = 400 }: ScenarioProps) {
   const [value, setValue] = useState("Quarterly report");
   const [editing, setEditing] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
-  const view = useRef<HTMLDivElement>(null);
+  const editButton = useRef<HTMLButtonElement>(null);
   const leaving = useRef(false);
   const { pending, run } = useSubmission(delay);
 
   useEffect(() => {
     if (!editing && leaving.current) {
       leaving.current = false;
-      view.current?.querySelector("button")?.focus();
+      editButton.current?.focus();
     }
   }, [editing]);
 
@@ -159,12 +159,13 @@ export function InlineEdit({ delay = 400 }: ScenarioProps) {
           </Form>
         </div>
       ) : (
-        <div ref={view} style={{ display: "flex", alignItems: "center", gap: "var(--dc-space-3)", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "var(--dc-space-3)", flexWrap: "wrap" }}>
           <p style={{ margin: 0 }}>
             <span style={{ color: "var(--dc-color-text-muted)" }}>Report name: </span>
             <strong>{value}</strong>
           </p>
           <Button
+            ref={editButton}
             variant="plain"
             tone="neutral"
             size="sm"
