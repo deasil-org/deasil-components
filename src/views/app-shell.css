@@ -3,6 +3,8 @@
  * queries, so the width is fixed here. Sticky layers sit at 10, far below the
  * overlay layer (100000).
  */
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   .dc-shell {
     /* The phone bar's height, which a sticky header slot sits below. */

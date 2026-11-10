@@ -241,7 +241,7 @@ describe("DateRangePicker", () => {
 
   describe("stylesheet", () => {
     it("reads tokens only and sits in the components layer", () => {
-      expect(CSS.trimStart().startsWith("@layer dc.components")).toBe(true);
+      expect(CSS.includes("\n@layer dc.components")).toBe(true);
       expect(CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
     });
 

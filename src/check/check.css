@@ -1,3 +1,5 @@
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   /* Checkbox, radio and switch: a control, its label beside it, and an optional
      description under the label, outside it, so it describes rather than names. */

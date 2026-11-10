@@ -1,5 +1,7 @@
 /* Code is dark in every theme and mode, the way a terminal is, so everything
    inside the panel takes its colours from the code tokens and never the page's. */
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   .dc-code-panel {
     display: grid;

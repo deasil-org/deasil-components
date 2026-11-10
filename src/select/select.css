@@ -1,3 +1,5 @@
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   /* The box, label, description and error are the shared field anatomy
      (shared/field.css). The trigger fills the box and the box draws the

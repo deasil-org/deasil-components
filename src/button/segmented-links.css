@@ -1,4 +1,6 @@
 /* The pill of toggle-button.css where each option is a link. */
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   .dc-segmented-links {
     max-inline-size: 100%;

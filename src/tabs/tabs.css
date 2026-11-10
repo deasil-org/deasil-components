@@ -1,6 +1,8 @@
 /* Underlined tabs: a hairline under the row, and the selected tab in the text
    colour with a 2px accent underline. Tabs and TabLinks share this, so the two
    look the same and differ only in what they are. */
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   .dc-tabs,
   .dc-tab-links {

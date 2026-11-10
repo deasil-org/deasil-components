@@ -1,3 +1,5 @@
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   /* Under a long table: where the page is on the left, previous and next on the
      right. It wraps, so a long translation never pushes the page sideways. */

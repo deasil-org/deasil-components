@@ -1,3 +1,5 @@
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   /* Charts are SVG. Their paint is authored as token references and stays as
      authored unless the person forces colours; then the rules at the end draw

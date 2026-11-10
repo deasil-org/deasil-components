@@ -356,7 +356,7 @@ describe("Switch", () => {
 
 describe("check.css", () => {
   it("lays out in the components layer and uses no literal colours", () => {
-    expect(CSS.trimStart().startsWith("@layer dc.components")).toBe(true);
+    expect(CSS.includes("\n@layer dc.components")).toBe(true);
     expect(CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
   });
 

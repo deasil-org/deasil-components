@@ -1,5 +1,7 @@
 /* Popover (rich content) and Tooltip. The popover surface itself is `.dc-popover`
    in shared/responsive-overlay.css, shared with Select and Menu. */
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   .dc-popover-rich {
     box-sizing: border-box;

@@ -1,3 +1,5 @@
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   /* RetentionChart: a number under every week, since a cohort chart has a
      dozen at most and the reader counts along them, then the axis's name; and a

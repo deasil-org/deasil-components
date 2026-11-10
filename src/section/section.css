@@ -1,3 +1,5 @@
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   /* The page width, with a gutter that is at least a space-5 step (space-4 on a
      phone) and grows to clear a notch or a rounded corner. */

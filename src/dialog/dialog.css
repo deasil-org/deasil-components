@@ -3,6 +3,8 @@
  * `dc-overlay`, which places it on the one shared layer (shared/overlay-layer.css);
  * none sets a stacking value here.
  */
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   .dc-dialog {
     outline: none;

@@ -1,3 +1,5 @@
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   /* BarList and ReportTable. Bars are backgrounds, so in forced colours they get
      system colours and an edge (the block at the end). */

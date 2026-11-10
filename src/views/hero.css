@@ -2,6 +2,8 @@
  * Narrow is 600px and narrower; CSS variables cannot be used in media
  * queries, so the width is fixed here.
  */
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   .dc-hero {
     box-sizing: border-box;

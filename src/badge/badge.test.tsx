@@ -61,7 +61,7 @@ describe("Badge", () => {
   });
 
   it("writes no literal colour and sits in the components layer", () => {
-    expect(BADGE_CSS.trimStart().startsWith("@layer dc.components {")).toBe(true);
+    expect(BADGE_CSS.includes("\n@layer dc.components {")).toBe(true);
     expect(BADGE_CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
   });
 });

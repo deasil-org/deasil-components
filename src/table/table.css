@@ -1,3 +1,5 @@
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   /* A data table: muted headers over a hairline, rows divided by hairlines, numbers
      right-aligned in tabular figures, and the row under the pointer on the raised

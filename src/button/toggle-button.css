@@ -2,6 +2,8 @@
    with an inset ring in the text colour of that pair, so the choice does not
    rest on colour alone. A standalone toggle is otherwise drawn as a Button
    (button.css). */
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   .dc-toggle-button[data-tone="accent"][data-selected] {
     background: var(--dc-color-accent);

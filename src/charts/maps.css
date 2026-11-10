@@ -1,3 +1,5 @@
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   /* The choropleth: shapes shaded by band, a legend of the bands, and the
      tooltip the charts use. Every colour is a token. The drawing scales to its

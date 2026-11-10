@@ -2,6 +2,8 @@
  * One column until the wide breakpoint (960px and up gives two); CSS
  * variables cannot be used in media queries, so the width is fixed here.
  */
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   .dc-legal {
     box-sizing: border-box;

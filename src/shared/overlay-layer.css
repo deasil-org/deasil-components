@@ -8,6 +8,8 @@
  * sits above it with no ladder of values. Add `dc-overlay` to an overlay's
  * outermost element; never give an overlay a z-index of its own.
  */
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
 @layer dc.components {
   .dc-overlay {
     z-index: 100000;
