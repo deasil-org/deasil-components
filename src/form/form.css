@@ -122,11 +122,11 @@
   }
 
   /* Forced colours drop the tone's fill and colour, so each tone is told apart
-     by its border: danger is drawn twice as thick as success. Both keep their
+     by its border: danger is a double line, three times as thick as success's single one, which holds up magnified. Both keep their
      words. */
   @media (forced-colors: active) {
     .dc-form-message[data-tone="danger"] {
-      border: calc(2 * var(--dc-border-width)) solid CanvasText;
+      border: calc(3 * var(--dc-border-width)) double CanvasText;
     }
 
     .dc-form-message[data-tone="success"] {

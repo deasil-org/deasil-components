@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
+import { declarations, rules, splitForced, tokens, weight } from "./forced-css.ts";
 
 // Windows forced colours drop shadows and backgrounds and replace colours, so
 // each state that is drawn only with those needs a border or outline in a
@@ -9,49 +10,15 @@ import { describe, expect, it } from "vitest";
 const ROOT = join(import.meta.dirname, "..");
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
 
-/** Everything inside every `@media (forced-colors: active)` block of a stylesheet. */
-function forcedBlock(css: string): string {
-  let out = "";
-  let from = 0;
-  for (;;) {
-    const at = css.indexOf("@media (forced-colors: active)", from);
-    if (at === -1) return out;
-    const open = css.indexOf("{", at);
-    let depth = 1;
-    let i = open + 1;
-    for (; i < css.length && depth > 0; i++) {
-      if (css[i] === "{") depth++;
-      else if (css[i] === "}") depth--;
-    }
-    out += css.slice(open + 1, i - 1) + "\n";
-    from = i;
-  }
-}
-
-type Rule = { selectors: string[]; body: string };
-
-function rules(css: string): Rule[] {
-  const found: Rule[] = [];
-  for (const match of css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    found.push({
-      selectors: match[1]!.split(/,(?![^(]*\))/).map((s) => s.trim().replace(/\s+/g, " ")),
-      body: match[2]!,
-    });
-  }
-  return found;
-}
+const forcedBlock = (css: string) => splitForced(css).forced;
+const forced = (path: string) => forcedBlock(read(path));
 
 /** The value each rule that lists exactly `selector` gives `property`, last one last. */
 function values(css: string, selector: string, property: string): string[] {
   return rules(css)
     .filter((rule) => rule.selectors.includes(selector))
-    .flatMap((rule) =>
-      [...rule.body.matchAll(new RegExp(`(?:^|[;\\s])${property}:\\s*([^;]+);`, "g"))].map((m) => m[1]!.trim()),
-    );
+    .flatMap((rule) => declarations(rule).get(property) ?? []);
 }
-
-const forced = (path: string) => forcedBlock(read(path));
-const weight = (selector: string) => (selector.match(/\.[\w-]+|\[[^\]]+\]|:not\(/g) ?? []).length;
 
 function expectForced(path: string, selector: string, property: string, pattern: RegExp) {
   const found = values(forced(path), selector, property);
@@ -71,6 +38,111 @@ describe("forced colours: the helpers", () => {
     const css = ".a { color: red; }\n@media (forced-colors: active) {\n  .b, .c { border: 1px solid CanvasText; }\n}";
     expect(values(forcedBlock(css), ".c", "border")).toEqual(["1px solid CanvasText"]);
     expect(values(forcedBlock(css), ".a", "color")).toEqual([]);
+  });
+});
+
+describe("forced colours: no rule outweighed by an unforced one", () => {
+  // A forced rule is dead if an unforced rule for the same property is stronger and
+  // asks for the same element and a more particular state (the invalid checked box
+  // bug). Each such unforced rule needs a forced rule at least as strong that covers it.
+  const PROPERTIES = new Map([
+    ["background", "background"],
+    ["background-color", "background"],
+    ["color", "color"],
+    ["border-color", "border-color"],
+    ["border-style", "border-style"],
+    ["border-width", "border-width"],
+    ["border", "border"],
+    ["outline-color", "outline-color"],
+  ]);
+  // The sheets this sweep gave forced-colours rules to.
+  const sheets = [
+    "styles/base.css",
+    "src/button/button.css",
+    "src/button/link.css",
+    "src/button/toggle-button.css",
+    "src/button/segmented-links.css",
+    "src/shared/field.css",
+    "src/text-field/text-field.css",
+    "src/select/select.css",
+    "src/select/option.css",
+    "src/check/check.css",
+    "src/form/form.css",
+    "src/list-box/list-box.css",
+    "src/menu/menu.css",
+    "src/shared/responsive-overlay.css",
+    "src/charts/maps.css",
+  ].map((path) => [path, join(ROOT, path)]);
+
+  it("finds the unforced rule that would win, and accepts a forced rule that covers it", () => {
+    const css = `.a[x] .b { background: red; }
+.a[x][y] .b { background: blue; }
+@media (forced-colors: active) {
+  .a[x] .b { background: Highlight; }
+}`;
+    expect(problems(css)).toEqual([".a[x] .b { background } loses to .a[x][y] .b"]);
+    expect(problems(css.replace("}\n}", "}\n  .a[x][y] .b { background: Highlight; }\n}"))).toEqual([]);
+  });
+
+  const lastCompound = (selector: string) => selector.split(/[\s>+~]+/).at(-1) ?? "";
+  /** Whether `narrow` matches only elements `wide` matches: the same last compound, and every token of `wide` present. */
+  function covers(narrow: string, wide: string): boolean {
+    const last = tokens(lastCompound(narrow));
+    if (![...tokens(lastCompound(wide))].every((token) => last.has(token))) return false;
+    const all = tokens(narrow);
+    return [...tokens(wide)].every((token) => all.has(token));
+  }
+
+  function problems(css: string): string[] {
+    const { forced: forcedCss, unforced } = splitForced(css);
+    const forcedRules = rules(forcedCss).flatMap((rule) =>
+      rule.selectors.map((selector) => ({ selector, declared: declarations(rule) })),
+    );
+    const normal = rules(unforced).flatMap((rule) =>
+      rule.selectors.map((selector) => ({ selector, declared: declarations(rule) })),
+    );
+    const found = new Set<string>();
+    for (const each of forcedRules) {
+      for (const [name] of each.declared) {
+        const property = PROPERTIES.get(name);
+        if (!property) continue;
+        for (const other of normal) {
+          if (![...other.declared.keys()].some((key) => PROPERTIES.get(key) === property)) continue;
+          if (weight(other.selector) <= weight(each.selector)) continue;
+          // The same element: the last compound matches, and it asks for no less than the forced one.
+          if (!covers(other.selector, each.selector)) continue;
+          // Giving the same value as the forced rule loses nothing.
+          if (other.declared.get(name) === each.declared.get(name)) continue;
+          const covered = forcedRules.some(
+            (cover) =>
+              [...cover.declared.keys()].some((key) => PROPERTIES.get(key) === property) &&
+              weight(cover.selector) >= weight(other.selector) &&
+              covers(cover.selector, other.selector),
+          );
+          if (!covered) found.add(`${each.selector} { ${property} } loses to ${other.selector}`);
+        }
+      }
+    }
+    return [...found];
+  }
+
+  it.each(sheets)("%s", (_name, path) => {
+    expect(problems(readFileSync(path!, "utf8"))).toEqual([]);
+  });
+});
+
+describe("forced colours: system colours need no opt-out", () => {
+  it("never switches forced-color-adjust off in the controls' rules, which would let a theme colour back in, the focus ring included", () => {
+    const offenders = [
+      "src/button/toggle-button.css",
+      "src/button/segmented-links.css",
+      "src/check/check.css",
+      "src/text-field/text-field.css",
+      "src/select/select.css",
+      "src/select/option.css",
+      "src/menu/menu.css",
+    ].filter((path) => /forced-color-adjust:\s*none/.test(forced(path)));
+    expect(offenders).toEqual([]);
   });
 });
 
@@ -127,7 +199,6 @@ describe("forced colours: toggles", () => {
     expectForced(TOGGLE, selector, "background", /^Highlight$/);
     expectForced(TOGGLE, selector, "color", /^HighlightText$/);
     expectForced(TOGGLE, selector, "box-shadow", /^none$/);
-    expectForced(TOGGLE, selector, "forced-color-adjust", /^none$/);
     expectForced(TOGGLE, selector, "border-color", /^HighlightText$/);
     // The button rules for hover are one attribute stronger, so the pair says so again.
     expectForced(
@@ -156,6 +227,13 @@ describe("forced colours: toggles", () => {
       "box-shadow",
       /^none$/,
     );
+  });
+
+  it("tells a chosen disabled standalone toggle from an unchosen one with a double border", () => {
+    const selector = ".dc-toggle-button[data-selected][data-disabled][data-tone]";
+    expectForced(TOGGLE, selector, "border-style", /^double$/);
+    expectForced(TOGGLE, selector, "border-width", /^calc\(3 \* var\(--dc-border-width\)\)$/);
+    expectForced("src/button/button.css", ".dc-button[data-disabled][data-variant][data-tone]", "border-color", /^GrayText$/);
   });
 
   it("greys a disabled toggle", () => {
@@ -188,6 +266,7 @@ describe("forced colours: fields", () => {
 
   it("draws an invalid field with a dashed border, so it is not colour alone", () => {
     expectForced(FIELD, ".dc-field-group[data-invalid]", "border-style", /^dashed$/);
+    expectForced(FIELD, ".dc-field-group[data-invalid]", "border-width", /^calc\(2 \* var\(--dc-border-width\)\)$/);
   });
 
   it("greys a disabled field and its text", () => {
@@ -217,7 +296,6 @@ describe("forced colours: checkbox, radio and switch", () => {
       expectForced(CHECK, selector, "background", /^Highlight$/);
       expectForced(CHECK, selector, "color", /^HighlightText$/);
       expectForced(CHECK, selector, "border-color", /^Highlight$/);
-      expectForced(CHECK, selector, "forced-color-adjust", /^none$/);
     }
   });
 
@@ -232,12 +310,33 @@ describe("forced colours: checkbox, radio and switch", () => {
     const selector = ".dc-radio[data-selected] .dc-radio-dot";
     expectForced(CHECK, selector, "border-color", /^Highlight$/);
     expectForced(CHECK, selector, "background", /^Canvas$/);
-    expectForced(CHECK, selector, "forced-color-adjust", /^none$/);
   });
 
-  it("draws an invalid box and radio with a dashed border", () => {
-    expectForced(CHECK, ".dc-checkbox[data-invalid] .dc-checkbox-box", "border-style", /^dashed$/);
-    expectForced(CHECK, ".dc-radio[data-invalid] .dc-radio-dot", "border-style", /^dashed$/);
+  it("draws an invalid box and radio with a dashed border at twice the usual width", () => {
+    for (const selector of [".dc-checkbox[data-invalid] .dc-checkbox-box", ".dc-radio[data-invalid] .dc-radio-dot"]) {
+      expectForced(CHECK, selector, "border-style", /^dashed$/);
+      expectForced(CHECK, selector, "border-width", /^calc\(2 \* var\(--dc-border-width\)\)$/);
+      expectForced(CHECK, selector, "border-color", /^ButtonText$/);
+    }
+    expectForced(CHECK, ".dc-radio[data-pressed] .dc-radio-dot", "border-color", /^Highlight$/);
+  });
+
+  it("keeps the chosen pair on an invalid chosen or indeterminate box, with dashes in the mark's colour over the fill", () => {
+    for (const state of ["selected", "indeterminate"]) {
+      const selector = `.dc-checkbox[data-invalid][data-${state}] .dc-checkbox-box`;
+      expectForced(CHECK, selector, "background", /^Highlight$/);
+      expectForced(CHECK, selector, "color", /^HighlightText$/);
+      expectForced(CHECK, selector, "border-color", /^HighlightText$/);
+      expectForced(CHECK, selector, "border-style", /^dashed$/);
+      expectForced(CHECK, selector, "border-width", /^calc\(2 \* var\(--dc-border-width\)\)$/);
+    }
+  });
+
+  it("keeps a chosen invalid radio's thick ring, dashed", () => {
+    const selector = ".dc-radio[data-invalid][data-selected] .dc-radio-dot";
+    expectForced(CHECK, selector, "border-color", /^Highlight$/);
+    expectForced(CHECK, selector, "border-style", /^dashed$/);
+    expectForced(CHECK, selector, "border-width", /^var\(--dc-space-1\)$/);
   });
 
   it("greys a disabled control, its box and its label", () => {
@@ -259,7 +358,6 @@ describe("forced colours: checkbox, radio and switch", () => {
     }
     expectForced(CHECK, ".dc-switch .dc-switch-track", "border", /^[^;]*solid ButtonText$/);
     expectForced(CHECK, ".dc-switch:not([data-selected]) .dc-switch-thumb", "background", /^ButtonText$/);
-    expectForced(CHECK, ".dc-switch-thumb", "forced-color-adjust", /^none$/);
   });
 
   it("draws the switch on as a Highlight track with a HighlightText thumb, whatever the hover", () => {
@@ -278,7 +376,6 @@ describe("forced colours: options", () => {
   it("draws a chosen option in Highlight and HighlightText, focused or not", () => {
     expectForced(OPTION, ".dc-option[data-selected]", "background", /^Highlight$/);
     expectForced(OPTION, ".dc-option[data-selected]", "color", /^HighlightText$/);
-    expectForced(OPTION, ".dc-option[data-selected]", "forced-color-adjust", /^none$/);
     expectForced(OPTION, ".dc-option[data-selected] .dc-option-description", "color", /^inherit$/);
   });
 
@@ -308,7 +405,7 @@ describe("forced colours: form messages", () => {
   const FORM = "src/form/form.css";
 
   it("tells the tones apart by the weight of the border, not by colour or fill", () => {
-    expectForced(FORM, '.dc-form-message[data-tone="danger"]', "border", /^calc\(2 \* var\(--dc-border-width\)\) solid CanvasText$/);
+    expectForced(FORM, '.dc-form-message[data-tone="danger"]', "border", /^calc\(3 \* var\(--dc-border-width\)\) double CanvasText$/);
     expectForced(FORM, '.dc-form-message[data-tone="success"]', "border", /^var\(--dc-border-width\) solid CanvasText$/);
   });
 
@@ -325,7 +422,7 @@ describe("forced colours: menu", () => {
     const disabled = '.dc-menu-item.dc-option[data-tone="danger"][data-disabled]';
     expectForced(MENU, disabled, "color", /^GrayText$/);
     expectForced(MENU, disabled, "background", /^Canvas$/);
-    expect(weight(disabled)).toBeGreaterThan(weight('.dc-menu-item.dc-option[data-tone="danger"][data-focused]') - 1);
+    expect(weight(disabled)).toBeGreaterThanOrEqual(weight('.dc-menu-item.dc-option[data-tone="danger"][data-focused]'));
     // Below the highlighted danger rules in the file, so a disabled item that is hovered stays grey.
     const block = forced(MENU);
     expect(block.indexOf(disabled)).toBeGreaterThan(block.indexOf('[data-tone="danger"][data-focused]'));

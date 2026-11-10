@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
+import { splitForced, withoutComments } from "./forced-css.ts";
 
 // Every colour is a token, set once in a theme. A literal anywhere else is a
 // colour that dark mode, the contrast tests and the next theme cannot see.
@@ -44,21 +45,9 @@ describe("colours", () => {
 
   it("allows system-colour keywords inside a forced-colours block and nowhere else in the stylesheets", () => {
     const outside = [...files(join(ROOT, "src"), /\.css$/), ...files(join(ROOT, "styles"), /\.css$/)].flatMap((path) => {
-      const css = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ""));
-      let kept = "";
-      let from = 0;
-      for (;;) {
-        const at = css.indexOf("@media (forced-colors: active)", from);
-        if (at === -1) break;
-        kept += css.slice(from, at);
-        let depth = 1;
-        let i = css.indexOf("{", at) + 1;
-        for (; i < css.length && depth > 0; i++) depth += css[i] === "{" ? 1 : css[i] === "}" ? -1 : 0;
-        from = i;
-      }
-      kept += css.slice(from);
-      return kept
-        .split("\n")
+      const { unforced } = splitForced(withoutComments(readFileSync(path, "utf8")));
+      return unforced
+        .split(String.fromCharCode(10))
         .map((line, n) => [line, n + 1] as const)
         .filter(([line]) => SYSTEM_COLOUR.test(line) && !/^\s*(\/\/|\/?\*)/.test(line))
         .map(([, n]) => `${relative(ROOT, path)}:${n}`);

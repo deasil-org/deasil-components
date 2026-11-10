@@ -102,7 +102,6 @@
     .dc-option[data-selected] {
       background: Highlight;
       color: HighlightText;
-      forced-color-adjust: none;
     }
 
     .dc-option[data-selected] .dc-option-description {

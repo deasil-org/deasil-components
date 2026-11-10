@@ -228,8 +228,19 @@
     }
 
     .dc-checkbox[data-hovered] .dc-checkbox-box,
-    .dc-radio[data-hovered] .dc-radio-dot {
+    .dc-radio[data-hovered] .dc-radio-dot,
+    .dc-radio[data-pressed] .dc-radio-dot {
       border-color: Highlight;
+    }
+
+    /* Invalid is a dashed border at twice the usual width, so the dashes read;
+       the error text stays. These come before the chosen rules, which they
+       share a weight with, so a chosen radio keeps its Highlight. */
+    .dc-checkbox[data-invalid] .dc-checkbox-box,
+    .dc-radio[data-invalid] .dc-radio-dot {
+      border-color: ButtonText;
+      border-style: dashed;
+      border-width: calc(2 * var(--dc-border-width));
     }
 
     .dc-checkbox[data-selected] .dc-checkbox-box,
@@ -239,18 +250,29 @@
       background: Highlight;
       color: HighlightText;
       border-color: Highlight;
-      forced-color-adjust: none;
     }
 
     .dc-radio[data-selected] .dc-radio-dot {
       border-color: Highlight;
       background: Canvas;
-      forced-color-adjust: none;
     }
 
-    .dc-checkbox[data-invalid] .dc-checkbox-box,
-    .dc-radio[data-invalid] .dc-radio-dot {
+    /* An invalid chosen box is filled, which hides a border in the fill's own
+       colour, so its dashes are drawn in the mark's colour, over the fill. The
+       rules are as strong as the unforced danger fill they replace. */
+    .dc-checkbox[data-invalid][data-selected] .dc-checkbox-box,
+    .dc-checkbox[data-invalid][data-indeterminate] .dc-checkbox-box {
+      background: Highlight;
+      color: HighlightText;
+      border-color: HighlightText;
       border-style: dashed;
+      border-width: calc(2 * var(--dc-border-width));
+    }
+
+    .dc-radio[data-invalid][data-selected] .dc-radio-dot {
+      border-color: Highlight;
+      border-style: dashed;
+      border-width: var(--dc-space-1);
     }
 
     .dc-checkbox[data-disabled],
@@ -282,7 +304,6 @@
     }
 
     .dc-switch-thumb {
-      forced-color-adjust: none;
     }
 
     .dc-switch:not([data-selected]) .dc-switch-thumb {
@@ -294,7 +315,6 @@
     .dc-switch[data-selected][data-pressed] .dc-switch-track {
       background: Highlight;
       border-color: Highlight;
-      forced-color-adjust: none;
     }
 
     .dc-switch[data-selected] .dc-switch-thumb {

@@ -212,6 +212,14 @@ describe("maps.css", () => {
   });
 });
 
+describe("choropleth.md", () => {
+  it("keeps every line of the Touch section within the file's wrap", () => {
+    const touch = /## Touch\n\n([\s\S]*?)\n\n## /.exec(DOC)?.[1] ?? "";
+    expect(touch.length).toBeGreaterThan(0);
+    for (const line of touch.split("\n")) expect(line.length).toBeLessThanOrEqual(110);
+  });
+});
+
 describe("Choropleth on touch, by keyboard and with geography that cannot be measured", () => {
   describe("a tap on a touch screen", () => {
     it("keeps the region active when the finger lifts, until the next tap on another region", () => {

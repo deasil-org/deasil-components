@@ -151,7 +151,6 @@
       color: HighlightText;
       border-color: HighlightText;
       box-shadow: none;
-      forced-color-adjust: none;
     }
 
     .dc-toggle-button[data-tone][data-selected]:is([data-hovered], [data-pressed]),
@@ -173,6 +172,14 @@
       background: Canvas;
       color: GrayText;
       border-color: GrayText;
+    }
+
+    /* A disabled button keeps a GrayText border whether or not it is chosen, so
+       the chosen one is told apart by a double line. (A grouped option has no
+       border unless chosen.) */
+    .dc-toggle-button[data-selected][data-disabled][data-tone] {
+      border-style: double;
+      border-width: calc(3 * var(--dc-border-width));
     }
 
     .dc-toggle-button[data-grouped][data-disabled] {

@@ -91,6 +91,7 @@
 
     .dc-field-group[data-invalid] {
       border-style: dashed;
+      border-width: calc(2 * var(--dc-border-width));
     }
 
     .dc-field-group[data-disabled] {

@@ -67,8 +67,9 @@ scrolls sideways.
 ## Touch
 
 Small shapes cannot be 44px. On a coarse pointer the table is the path to every region: each link
-there is at least `--dc-touch-target` tall and wide. The map itself answers a tap with the tooltip. A tapped region stays active until the next tap on
-another shaded region, or until focus leaves the map; lifting the finger does not clear it, as
+there is at least `--dc-touch-target` tall and wide. The map itself answers a tap with the tooltip.
+A tapped region stays active until the next tap on another shaded region, or until focus leaves the
+map; lifting the finger does not clear it, as
 moving a mouse off a shape does.
 
 ## Forced colours

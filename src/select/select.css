@@ -117,7 +117,6 @@
     .dc-combobox-button[data-pressed] {
       background: Highlight;
       color: HighlightText;
-      forced-color-adjust: none;
     }
 
     .dc-select-value[data-placeholder] {

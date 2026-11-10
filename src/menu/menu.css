@@ -71,13 +71,11 @@
     .dc-menu-item.dc-option[data-tone="danger"][data-focused] {
       background: Highlight;
       color: HighlightText;
-      forced-color-adjust: none;
     }
 
     .dc-menu-item.dc-option[data-tone="danger"][data-selected] {
       background: Highlight;
       color: HighlightText;
-      forced-color-adjust: none;
     }
 
     /* The danger rules above are three classes and an attribute, which would
