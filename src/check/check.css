@@ -233,14 +233,20 @@
       border-color: Highlight;
     }
 
-    /* Invalid is a dashed border at twice the usual width, so the dashes read;
-       the error text stays. These come before the chosen rules, which they
-       share a weight with, so a chosen radio keeps its Highlight. */
+    /* Invalid is a dashed border, with dashes twice as wide drawn as an outline
+       just inside it, so the box keeps its size; the error text stays. Focus has
+       its own outline, so it wins. These come before the chosen rules, which
+       they share a weight with, so a chosen radio keeps its Highlight. */
     .dc-checkbox[data-invalid] .dc-checkbox-box,
     .dc-radio[data-invalid] .dc-radio-dot {
       border-color: ButtonText;
       border-style: dashed;
-      border-width: calc(2 * var(--dc-border-width));
+    }
+
+    .dc-checkbox[data-invalid]:not([data-focus-visible]) .dc-checkbox-box,
+    .dc-radio[data-invalid]:not([data-focus-visible]) .dc-radio-dot {
+      outline: calc(2 * var(--dc-border-width)) dashed ButtonText;
+      outline-offset: calc(-3.5 * var(--dc-border-width));
     }
 
     .dc-checkbox[data-selected] .dc-checkbox-box,
@@ -266,7 +272,6 @@
       color: HighlightText;
       border-color: HighlightText;
       border-style: dashed;
-      border-width: calc(2 * var(--dc-border-width));
     }
 
     .dc-radio[data-invalid][data-selected] .dc-radio-dot {

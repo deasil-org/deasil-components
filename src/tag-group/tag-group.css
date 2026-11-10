@@ -132,6 +132,10 @@
       border-color: CanvasText;
     }
 
+    .dc-tag[data-hovered] {
+      border-color: Highlight;
+    }
+
     .dc-tag[data-selected] {
       background: Highlight;
       color: HighlightText;
@@ -152,6 +156,14 @@
     .dc-tag-remove[data-pressed] {
       background: Highlight;
       color: HighlightText;
+    }
+
+    /* On a chosen tag the remove button's own fill would vanish into the tag's,
+       so its hover is the pair turned round. */
+    .dc-tag[data-selected] .dc-tag-remove[data-hovered],
+    .dc-tag[data-selected] .dc-tag-remove[data-pressed] {
+      background: HighlightText;
+      color: Highlight;
     }
 
     .dc-tag[data-disabled] {

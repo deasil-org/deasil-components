@@ -283,7 +283,8 @@ describe("AppShell's CSS", () => {
     expect(forced).toMatch(/\[aria-current="page"\]/);
     expect(forced).toMatch(/Highlight\b/);
     expect(forced).toMatch(/HighlightText/);
-    expect(forced).toMatch(/forced-color-adjust:\s*none/);
+    // System colours are kept as they are; opting out would let the theme's focus colour back in.
+    expect(forced).not.toMatch(/forced-color-adjust:\s*none/);
   });
 
   it("reads tokens only, with no colour of its own", () => {

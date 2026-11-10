@@ -89,9 +89,15 @@
       outline-color: Highlight;
     }
 
+    /* Dashes twice the border's width, drawn as an outline just inside the
+       border so the box keeps its size. Focus has its own outline, so it wins. */
     .dc-field-group[data-invalid] {
       border-style: dashed;
-      border-width: calc(2 * var(--dc-border-width));
+    }
+
+    .dc-field-group[data-invalid]:not([data-focus-within]) {
+      outline: calc(2 * var(--dc-border-width)) dashed ButtonText;
+      outline-offset: calc(-3 * var(--dc-border-width));
     }
 
     .dc-field-group[data-disabled] {

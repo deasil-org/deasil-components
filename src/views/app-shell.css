@@ -223,7 +223,6 @@
   /* A background is dropped, so the current page takes the selection colours. */
   @media (forced-colors: active) {
     .dc-shell-link[aria-current="page"] {
-      forced-color-adjust: none;
       background: Highlight;
       color: HighlightText;
     }

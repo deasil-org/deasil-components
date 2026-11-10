@@ -55,24 +55,11 @@ describe("forced colours: no rule outweighed by an unforced one", () => {
     ["border", "border"],
     ["outline-color", "outline-color"],
   ]);
-  // The sheets this sweep gave forced-colours rules to.
-  const sheets = [
-    "styles/base.css",
-    "src/button/button.css",
-    "src/button/link.css",
-    "src/button/toggle-button.css",
-    "src/button/segmented-links.css",
-    "src/shared/field.css",
-    "src/text-field/text-field.css",
-    "src/select/select.css",
-    "src/select/option.css",
-    "src/check/check.css",
-    "src/form/form.css",
-    "src/list-box/list-box.css",
-    "src/menu/menu.css",
-    "src/shared/responsive-overlay.css",
-    "src/charts/maps.css",
-  ].map((path) => [path, join(ROOT, path)]);
+  // Every stylesheet there is.
+  const sheets = [...files(join(ROOT, "src"), /.css$/), join(ROOT, "styles", "base.css")].map((path) => [
+    relative(ROOT, path).replaceAll("\\", "/"),
+    path,
+  ]);
 
   it("finds the unforced rule that would win, and accepts a forced rule that covers it", () => {
     const css = `.a[x] .b { background: red; }
@@ -133,15 +120,9 @@ describe("forced colours: no rule outweighed by an unforced one", () => {
 
 describe("forced colours: system colours need no opt-out", () => {
   it("never switches forced-color-adjust off in the controls' rules, which would let a theme colour back in, the focus ring included", () => {
-    const offenders = [
-      "src/button/toggle-button.css",
-      "src/button/segmented-links.css",
-      "src/check/check.css",
-      "src/text-field/text-field.css",
-      "src/select/select.css",
-      "src/select/option.css",
-      "src/menu/menu.css",
-    ].filter((path) => /forced-color-adjust:\s*none/.test(forced(path)));
+    const offenders = files(join(ROOT, "src"), /\.css$/)
+      .map((path) => relative(ROOT, path).replaceAll("\\", "/"))
+      .filter((path) => /forced-color-adjust:\s*none/.test(forced(path)));
     expect(offenders).toEqual([]);
   });
 });
@@ -266,7 +247,8 @@ describe("forced colours: fields", () => {
 
   it("draws an invalid field with a dashed border, so it is not colour alone", () => {
     expectForced(FIELD, ".dc-field-group[data-invalid]", "border-style", /^dashed$/);
-    expectForced(FIELD, ".dc-field-group[data-invalid]", "border-width", /^calc\(2 \* var\(--dc-border-width\)\)$/);
+    expectForced(FIELD, ".dc-field-group[data-invalid]:not([data-focus-within])", "outline", /^calc\(2 \* var\(--dc-border-width\)\) dashed ButtonText$/);
+    expectForced(FIELD, ".dc-field-group[data-invalid]:not([data-focus-within])", "outline-offset", /^calc\(-3 \* var\(--dc-border-width\)\)$/);
   });
 
   it("greys a disabled field and its text", () => {
@@ -312,11 +294,13 @@ describe("forced colours: checkbox, radio and switch", () => {
     expectForced(CHECK, selector, "background", /^Canvas$/);
   });
 
-  it("draws an invalid box and radio with a dashed border at twice the usual width", () => {
+  it("draws an invalid box and radio with a dashed border, and dashes twice as wide inside it as an outline", () => {
     for (const selector of [".dc-checkbox[data-invalid] .dc-checkbox-box", ".dc-radio[data-invalid] .dc-radio-dot"]) {
       expectForced(CHECK, selector, "border-style", /^dashed$/);
-      expectForced(CHECK, selector, "border-width", /^calc\(2 \* var\(--dc-border-width\)\)$/);
       expectForced(CHECK, selector, "border-color", /^ButtonText$/);
+      const unfocused = selector.replace("] .", "]:not([data-focus-visible]) .");
+      expectForced(CHECK, unfocused, "outline", /^calc\(2 \* var\(--dc-border-width\)\) dashed ButtonText$/);
+      expectForced(CHECK, unfocused, "outline-offset", /^calc\(-[\d.]+ \* var\(--dc-border-width\)\)$/);
     }
     expectForced(CHECK, ".dc-radio[data-pressed] .dc-radio-dot", "border-color", /^Highlight$/);
   });
@@ -328,8 +312,24 @@ describe("forced colours: checkbox, radio and switch", () => {
       expectForced(CHECK, selector, "color", /^HighlightText$/);
       expectForced(CHECK, selector, "border-color", /^HighlightText$/);
       expectForced(CHECK, selector, "border-style", /^dashed$/);
-      expectForced(CHECK, selector, "border-width", /^calc\(2 \* var\(--dc-border-width\)\)$/);
     }
+  });
+
+  it("changes no box's size when it is invalid: no border width, padding or margin in the invalid rules", () => {
+    const SIZE = /^(border|border-(block|inline)(-(start|end))?|border-.*-width|border-width|padding.*|margin.*|inline-size|block-size|width|height|min-.*|max-.*)$/;
+    const invalid = (path: string) =>
+      rules(forced(path))
+        .filter((rule) => rule.selectors.some((selector) => selector.includes("[data-invalid]")))
+        .flatMap((rule) => rule.selectors.map((selector) => ({ selector, declared: declarations(rule) })));
+    const offenders = ["src/check/check.css", "src/shared/field.css"].flatMap((path) =>
+      invalid(path).flatMap(({ selector, declared }) =>
+        [...declared.keys()].filter((name) => SIZE.test(name)).map((name) => `${selector} { ${name} }`),
+      ),
+    );
+    // A chosen invalid radio restates the thick ring it already has, at the same width.
+    expect(offenders).toEqual([".dc-radio[data-invalid][data-selected] .dc-radio-dot { border-width }"]);
+    expectForced("src/check/check.css", ".dc-radio[data-invalid][data-selected] .dc-radio-dot", "border-width", /^var\(--dc-space-1\)$/);
+    expect(read("src/check/check.css")).toMatch(/\.dc-radio\[data-selected\] \.dc-radio-dot \{[^}]*border: var\(--dc-space-1\) solid/);
   });
 
   it("keeps a chosen invalid radio's thick ring, dashed", () => {
