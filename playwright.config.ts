@@ -7,7 +7,10 @@ export default defineConfig({
   testDir: "test/mobile",
   testMatch: "*.spec.ts",
   fullyParallel: true,
-  workers: process.env.CI ? 2 : "75%",
+  workers: process.env.CI ? 2 : "50%",
+  // A browser page now and then takes over 30s to set up on a loaded machine; one retry
+  // absorbs that, and Playwright still reports any retried test as flaky.
+  retries: 1,
   reporter: process.env.CI ? "dot" : "line",
   timeout: 30_000,
   outputDir: "test-results",
