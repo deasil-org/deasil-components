@@ -141,6 +141,18 @@ describe("DisclosureGroup", () => {
 });
 
 describe("Disclosure CSS", () => {
+  it("lines the content up with the title, past the chevron and its gap", () => {
+    const root = CSS.match(/\.dc-disclosure\s*\{([^}]*)\}/)?.[1] ?? "";
+    const trigger = CSS.match(/\.dc-disclosure-trigger\s*\{([^}]*)\}/)?.[1] ?? "";
+    const content = CSS.match(/\.dc-disclosure-content\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(root).toMatch(/--disclosure-icon-size:\s*16px/);
+    expect(trigger).toMatch(/gap:\s*var\(--dc-space-3\)/);
+    expect(trigger).toMatch(/padding:\s*var\(--dc-space-2\) var\(--dc-space-1\)/);
+    expect(content).toMatch(
+      /padding-inline-start:\s*calc\(var\(--dc-space-1\) \+ var\(--disclosure-icon-size\) \+ var\(--dc-space-3\)\)/,
+    );
+  });
+
   it("shows the expanded state by rotating the chevron, not by colour", () => {
     expect(CSS).toMatch(/\.dc-disclosure\[data-expanded\][^{]*\.dc-disclosure-icon\s*\{[^}]*rotate/);
     expect(CSS).not.toMatch(/\[data-expanded\][^{]*\{[^}]*color:/);

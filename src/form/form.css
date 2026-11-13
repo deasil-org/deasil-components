@@ -112,8 +112,11 @@
     }
   }
 
-  /* Labels beside their fields, only on a wide screen. The label takes the
-     first column over every row; the rest of the field sits in the second. */
+  /* Labels beside their fields, only on a wide screen. The label sits in the
+     first column, level with the control; the rest of the field fills the
+     second column, a row each. The label takes only the first row: spanning
+     the rows a description and an error would use leaves their gaps behind
+     when a field has neither, and pushes the next field down. */
   @media (min-width: 960px) {
     .dc-form[data-label-placement="side"] .dc-field {
       grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
@@ -127,7 +130,7 @@
 
     .dc-form[data-label-placement="side"] .dc-field > .dc-field-label {
       grid-column: 1;
-      grid-row: 1 / span 4;
+      grid-row: 1;
       padding-block-start: var(--dc-space-2);
     }
   }

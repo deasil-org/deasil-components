@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Forms with `labelPlacement="side"` no longer leave empty space under a field that has no
+  description or error: the label takes only the first row of the field's grid.
+- Line and retention charts keep room above the drawing for the top value label, which was clipped
+  in half.
+- A Disclosure's content lines up with its title, past the chevron, rather than with the chevron.
+
 ## 0.1.0
 
 The first release: accessible React components built on React Aria Components, styled through

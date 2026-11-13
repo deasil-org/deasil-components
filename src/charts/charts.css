@@ -132,6 +132,10 @@
     grid-template-columns: 40px minmax(0, 1fr);
     column-gap: var(--dc-space-2);
     min-inline-size: 0;
+    /* Each value label is centred on its gridline, so the top one hangs half
+       a line above the drawing. The body scrolls sideways, which also clips
+       above, so the plot keeps that half-line free. */
+    padding-block-start: calc(var(--dc-text-xs) * var(--dc-text-xs-line-height) / 2);
   }
 
   .dc-chart-canvas {

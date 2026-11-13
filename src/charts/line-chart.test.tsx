@@ -28,6 +28,13 @@ function expectFinite(container: HTMLElement) {
   expect(container.innerHTML).not.toMatch(/NaN|Infinity|undefined/);
 }
 
+describe("plot CSS", () => {
+  it("leaves room above the drawing for the top value label, which hangs half above the first gridline", () => {
+    const plot = CSS.match(/\.dc-chart-plot\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(plot).toMatch(/padding-block-start:\s*calc\(var\(--dc-text-xs\) \* var\(--dc-text-xs-line-height\) \/ 2\)/);
+  });
+});
+
 describe("LineChart", () => {
   it.each(["en", "fr", "es", "pt", "de"])("writes the single-point sentence whole, with the figure inside it, in %s", (locale) => {
     const { container } = draw(<LineChart title="V" points={days([37])} formatValue={(n) => `<${n}>`} />, locale);

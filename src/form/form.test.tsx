@@ -407,6 +407,13 @@ describe("Form: label placement", () => {
     const outside = FORM_CSS.replace(/@media \(min-width: 960px\) \{[\s\S]*?\n  \}\n/, "");
     expect(outside).not.toContain('data-label-placement="side"');
   });
+
+  it("keeps a side label in the first row only, so a field with no description adds no empty rows", () => {
+    const side = FORM_CSS.match(/@media \(min-width: 960px\) \{([\s\S]*?)\n  \}\n/)?.[1] ?? "";
+    const label = side.match(/\.dc-field > \.dc-field-label\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(label).toMatch(/grid-row:\s*1;/);
+    expect(label).not.toMatch(/span/);
+  });
 });
 
 describe("Form: default messages in each language", () => {
