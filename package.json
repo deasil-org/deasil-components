@@ -20,9 +20,11 @@
     "test": "vitest run",
     "test:mobile": "playwright test",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint . --quiet",
+    "lint": "oxlint . --quiet && node scripts/no-prettier.mjs",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
   },
   "peerDependencies": {
     "@internationalized/date": "^3.12.4",
@@ -54,6 +56,7 @@
     "@types/react-dom": "^19.2.0",
     "axe-core": "^4.13.0",
     "jsdom": "^30.0.1",
+    "oxfmt": "^0.78.0",
     "oxlint": "^1.81.0",
     "react": "^19.2.0",
     "react-aria-components": "^1.21.1",
