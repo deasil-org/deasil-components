@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@12.5.1",
+  "engines": {
+    "node": "^24.22.3"
+  },
   "type": "module",
   "license": "UNLICENSED",
   "sideEffects": [
@@ -51,7 +54,7 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.7",
     "@types/d3-geo": "^3.1.0",
-    "@types/node": "^24.13.3",
+    "@types/node": "^24.19.2",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "axe-core": "^4.13.0",
