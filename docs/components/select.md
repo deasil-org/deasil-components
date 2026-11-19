@@ -58,6 +58,7 @@ Phones:        .dc-sheet-overlay > .dc-sheet > .dc-sheet-dialog > .dc-listbox
 | `errorMessage` | `ReactNode \| (validation) => string` | | Shown only while invalid. |
 | `necessity` | `"required" \| "optional"` | | Writes the word after the label, in the active language. |
 | `placeholder` | `string` | React Aria's own "Select an item" | Shown until something is chosen. |
+| `emptyOption` | `string` | | Adds an entry, first and in these words, that chooses nothing. See below. |
 | `isPending` | `boolean` | `false` | Shows a spinner after the trigger and marks the box `aria-busy`. |
 | `loadingLabel` | `string` | "Loading" in the active language | The spinner's accessible name. |
 | `className` | `string` | | Added after `dc-field dc-select`. |
@@ -66,6 +67,16 @@ Every other prop keeps React Aria's name: `selectedKey`, `defaultSelectedKey`,
 `onSelectionChange`, `isDisabled`, `isRequired`, `isInvalid`, `validate`, `name`, `autoFocus` and
 so on. `SelectOption` takes `id`, `label`, `description`, `icon`, `lang` and `isDisabled`. `SelectSection`
 takes a `title`.
+
+**An entry that chooses nothing.** React Aria's Select cannot go back to nothing once something
+is chosen. `emptyOption` adds an entry for it, first in the list and in its words, such as "None".
+It shows while nothing is chosen, in place of the placeholder; choosing it reports `null` to
+`onSelectionChange` and `onChange`, and a form posts an empty value under `name`. A controlled
+`null` shows it too. It is for a field that may be left empty, so not with `isRequired`.
+
+**Naming.** The trigger is named by the chosen value and then the label ("France Country"), as React
+Aria names it, so a screen reader says what is chosen first. Look it up by the label with a pattern,
+such as `{ name: /Country/ }`.
 
 `lang` is set on the option and on its label, so a screen reader says a name such as "Deutsch" in
 the right language even on a page in another. The chosen option is shown in the trigger by the same

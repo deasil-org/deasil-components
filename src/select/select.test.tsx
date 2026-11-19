@@ -146,6 +146,55 @@ describe("Select", () => {
     expect(new FormData(container.querySelector("form")!).get("country")).toBe("de");
   });
 
+  // React Aria's Select cannot go back to nothing once something is chosen.
+  describe("an entry that chooses nothing", () => {
+    const posted = (container: HTMLElement) => new FormData(container.querySelector("form")!).get("country");
+
+    it("comes first, in emptyOption's words, and shows while nothing is chosen", async () => {
+      const user = userEvent.setup();
+      const { container } = render(<form>{select({ name: "country", emptyOption: "None" })}</form>);
+      expect(trigger()).toHaveTextContent("None");
+      expect(posted(container)).toBe("");
+      await user.click(trigger());
+      const options = within(screen.getByRole("listbox")).getAllByRole("option");
+      expect(options.map((option) => option.textContent)).toEqual(["None", "CanadaNorth America", "France", "Germany"]);
+      expect(options[0]).toHaveAttribute("aria-selected", "true");
+    });
+
+    it("clears a choice, reports null and posts an empty value", async () => {
+      const user = userEvent.setup();
+      const onSelectionChange = vi.fn();
+      const { container } = render(
+        <form>{select({ name: "country", emptyOption: "None", defaultSelectedKey: "fr", onSelectionChange })}</form>,
+      );
+      expect(posted(container)).toBe("fr");
+      await user.click(trigger());
+      await user.click(screen.getByRole("option", { name: "None" }));
+      expect(onSelectionChange).toHaveBeenLastCalledWith(null);
+      expect(trigger()).toHaveTextContent("None");
+      expect(posted(container)).toBe("");
+    });
+
+    it("stands for a controlled null", () => {
+      render(select({ emptyOption: "None", selectedKey: null }));
+      expect(trigger()).toHaveTextContent("None");
+    });
+
+    it("works with options written as children", async () => {
+      const user = userEvent.setup();
+      render(
+        <Select label="Country" emptyOption="None">
+          <SelectOption id="fr" label="France" />
+        </Select>,
+      );
+      await user.click(trigger());
+      expect(within(screen.getByRole("listbox")).getAllByRole("option").map((option) => option.textContent)).toEqual([
+        "None",
+        "France",
+      ]);
+    });
+  });
+
   describe("states", () => {
     it("is required: marked required, and invalid when empty on submit", async () => {
       const user = userEvent.setup();
