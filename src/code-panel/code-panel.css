@@ -3,6 +3,12 @@
 @layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
 
 @layer dc.components {
+  /* With keepAllTabs every tab's code is in the page; React Aria leaves the
+     ones not chosen inert, and they are hidden here. */
+  .dc-code-panel .dc-tab-panel[inert] {
+    display: none;
+  }
+
   .dc-code-panel {
     display: grid;
     gap: var(--dc-space-2);

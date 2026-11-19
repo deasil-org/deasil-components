@@ -21,6 +21,12 @@ export interface CodePanelProps {
   label: string;
   /** Called with the block's id once its code is on the clipboard. */
   onCopied?: (id: string) => void;
+  /**
+   * Keeps every tab's code in the page, hidden and inert but for the chosen
+   * tab's, so the page holds all of it without script and a search of its
+   * source finds it. Only the chosen tab's code is drawn otherwise.
+   */
+  keepAllTabs?: boolean;
 }
 
 /**
@@ -30,7 +36,7 @@ export interface CodePanelProps {
  * is a named region that takes focus, so a keyboard can scroll it sideways.
  * The code is shown as written, without highlighting.
  */
-export function CodePanel({ tabs, label, onCopied }: CodePanelProps) {
+export function CodePanel({ tabs, label, onCopied, keepAllTabs = false }: CodePanelProps) {
   const captionId = useId();
   const [selected, setSelected] = useState(tabs[0]?.id ?? "");
   const current = tabs.find((tab) => tab.id === selected) ?? tabs[0];
@@ -97,7 +103,7 @@ export function CodePanel({ tabs, label, onCopied }: CodePanelProps) {
           {tools}
         </div>
         {tabs.map((tab) => (
-          <TabPanel key={tab.id} id={tab.id}>
+          <TabPanel key={tab.id} id={tab.id} shouldForceMount={keepAllTabs}>
             {block(tab)}
           </TabPanel>
         ))}
