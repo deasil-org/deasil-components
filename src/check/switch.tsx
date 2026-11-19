@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from "react";
 import { useFormLock } from "../shared/form-pending.ts";
 import { Switch as AriaSwitch, type SwitchProps as AriaSwitchProps } from "react-aria-components";
+import { joinIds } from "../shared/join-ids.ts";
 import { CheckDescription } from "./check-row.tsx";
 import "./check.css";
 
@@ -26,7 +27,7 @@ export function Switch({ children, description, ...props }: SwitchProps) {
         id={props.id ?? generated}
         isReadOnly={props.isReadOnly || locked}
         className="dc-switch"
-        aria-describedby={description ? descriptionId : undefined}
+        aria-describedby={joinIds(props["aria-describedby"], description ? descriptionId : undefined)}
       >
         <span className="dc-switch-track" aria-hidden="true">
           <span className="dc-switch-thumb" />
