@@ -7,6 +7,12 @@
     min-width: 0;
   }
 
+  /* The form is a grid, which stretches what is put straight in it. A lone
+     button keeps its own width, as it does inside FormActions. */
+  .dc-form > .dc-button {
+    justify-self: start;
+  }
+
   .dc-fieldset {
     display: grid;
     gap: var(--dc-space-4);

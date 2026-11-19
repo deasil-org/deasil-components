@@ -36,6 +36,10 @@ Every other prop keeps React Aria's name: `onSubmit`, `onReset`, `action`, `meth
 
 ## Variants
 
+**A lone button.** The form is a grid, which would stretch what is put straight in it. A button put
+straight in it keeps its own width, as it does inside `FormActions`; a product that wants one across
+the form sets that on its own class.
+
 **When errors appear.** A field reports a problem when the person leaves it, and an untouched field
 reports on submit. Nothing is reported while the first value is still being typed, so "ab" in an
 email field is not an error until the person moves on.

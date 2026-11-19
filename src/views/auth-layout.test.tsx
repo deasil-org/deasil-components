@@ -88,6 +88,12 @@ describe("AuthLayout", () => {
 });
 
 describe("AuthLayout styles", () => {
+  // The body grows to fill the window. Stacked, its two rows would share the
+  // height left over, which opens a gap under the form.
+  it("keeps the form and its aside at the top of a window taller than both", () => {
+    expect(CSS).toMatch(/\.dc-auth-body\s*\{[^}]*align-content:\s*start/);
+  });
+
   it("puts the aside beside the form only from 960px, in CSS", () => {
     expect(CSS).toContain("grid-template-columns: minmax(0, 1fr);");
     expect(media("(min-width: 960px)")).toContain("grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)");
