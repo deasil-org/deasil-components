@@ -36,6 +36,8 @@ describe("Meter", () => {
     expect(meter).toHaveAttribute("aria-valuenow", "30");
     expect(meter).toHaveAttribute("aria-valuetext", "30%");
     expect(meter).toHaveClass("dc-meter");
+    // One role: "meter progressbar" fails axe 4.13 and later.
+    expect(meter).toHaveAttribute("role", "meter");
     expect(meter).toHaveTextContent("30%");
     await expectNoAxeViolations(container);
   });

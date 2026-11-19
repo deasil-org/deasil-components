@@ -13,3 +13,11 @@ it("asks the product for @internationalized/date, in React Aria Components' rang
   expect(pkg.peerDependencies["@internationalized/date"]).toBe(aria.dependencies["@internationalized/date"]);
   expect(pkg.dependencies["@internationalized/date"]).toBeUndefined();
 });
+
+// From 1.22 a Meter's role is "meter" alone. Earlier versions wrote
+// "meter progressbar", which axe 4.13 and later reject as allowing no value
+// attributes, so a product on 1.21 failed its own checks.
+it("asks for React Aria Components 1.22.1 or later", () => {
+  expect(pkg.peerDependencies["react-aria-components"]).toBe("^1.22.1");
+  expect(pkg.devDependencies["react-aria-components"]).toBe("^1.22.1");
+});
