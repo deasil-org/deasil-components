@@ -89,6 +89,11 @@ when there is one page.
   shorter than the table, so give `className` a `max-block-size`.
 - **Empty.** With no rows the table shows "No data" in the active language.
 
+**Surface.** The cells are not painted, so a table shows the surface it sits on, such as a card on
+the raised surface. Only the cells that stay put while the rest scrolls under them, the first column
+and a sticky header, are painted, in `--dc-color-surface`. A container on another surface sets
+`--dc-color-surface` on itself (see [Styling options](../styling-options.md)), and those cells follow.
+
 Rows under the pointer use the raised surface, selected rows the accent-soft pair. In forced-colours
 mode a selected row is `Highlight` with `HighlightText`, and focus rings are drawn in `CanvasText`.
 Rows and sortable headers reach `--dc-touch-target` under `(pointer: coarse)`, and so do the
