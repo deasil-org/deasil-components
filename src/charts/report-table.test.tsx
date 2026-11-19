@@ -97,6 +97,8 @@ describe("ReportTable", () => {
     const rows: ReportRow[] = [{ value: "a", label: "A", count: 9, previous: null, href: "/a", tag: "Newest", series: 2 }];
     const { container } = draw(<ReportTable {...base} rows={rows} denominator={9} />);
     expect(screen.getByRole("link", { name: "A" })).toHaveAttribute("href", "/a");
+    // A class of its own, so a product's rule for its own links can leave it out.
+    expect(screen.getByRole("link", { name: "A" })).toHaveClass("dc-report-link");
     expect(screen.getByText("Newest")).toBeInTheDocument();
     expect((container.querySelector(".dc-report-swatch") as HTMLElement).style.background).toBe("var(--dc-color-chart-2)");
   });

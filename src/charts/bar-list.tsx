@@ -84,7 +84,13 @@ export function BarList({
         {top.map((row, index) => (
           <tr key={`${index}:${row.label}`}>
             <th scope="row">
-              {row.href ? <a href={row.href}>{row.label}</a> : row.label}
+              {row.href ? (
+                <a className="dc-bar-list-link" href={row.href}>
+                  {row.label}
+                </a>
+              ) : (
+                row.label
+              )}
               {withBars ? (
                 <span aria-hidden="true" className="dc-bar-list-track">
                   <span className="dc-bar-list-bar" style={{ inlineSize: `${(row.value / max) * 100}%` }} />
@@ -108,7 +114,9 @@ export function BarList({
 
   const foot = seeAll ? (
     <p className="dc-bar-list-more">
-      <a href={seeAll.href}>{seeAll.label}</a>
+      <a className="dc-bar-list-more-link" href={seeAll.href}>
+        {seeAll.label}
+      </a>
     </p>
   ) : null;
 

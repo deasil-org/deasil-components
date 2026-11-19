@@ -7,6 +7,10 @@
 - Line and retention charts keep room above the drawing for the top value label, which was clipped
   in half.
 - A Disclosure's content lines up with its title, past the chevron, rather than with the chevron.
+- The links a ReportTable and a BarList draw have classes of their own (`dc-report-link`,
+  `dc-bar-list-link`, `dc-bar-list-more-link`), so a product's rule for its own links can leave
+  them out the way it leaves out every other `dc-` element.
+- A Menu entry that is a link is drawn like the other entries, without a link's underline.
 
 ## 0.1.0
 

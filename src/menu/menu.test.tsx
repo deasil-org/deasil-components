@@ -155,6 +155,12 @@ describe("Menu", () => {
     expect(onAction).toHaveBeenCalledOnce();
   });
 
+  it("draws an entry that is a link like any other entry, without the link's underline", () => {
+    // An entry with href is an <a>, which the browser underlines; in a menu it
+    // reads as one more choice, as it does to a screen reader.
+    expect(CSS).toMatch(/\.dc-menu-item\s*\{[^}]*text-decoration:\s*none/);
+  });
+
   it("passes axe, open", async () => {
     const user = userEvent.setup();
     render(basic());

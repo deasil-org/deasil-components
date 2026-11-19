@@ -16,6 +16,12 @@
     outline: none;
   }
 
+  /* An entry with href is a link, which the browser underlines. In a menu it
+     is one more choice, drawn like the others. */
+  .dc-menu-item {
+    text-decoration: none;
+  }
+
   .dc-menu-shortcut {
     flex: none;
     margin-inline-start: auto;
