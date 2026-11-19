@@ -178,7 +178,13 @@ export function ReportTable({
           {row.series ? (
             <span className="dc-report-swatch" style={{ background: seriesColour(row.series - 1) }} aria-hidden="true" />
           ) : null}
-          {row.href ? <a href={row.href}>{label}</a> : label}
+          {row.href ? (
+            <a className="dc-report-link" href={row.href}>
+              {label}
+            </a>
+          ) : (
+            label
+          )}
           {row.tag ? <Badge>{row.tag}</Badge> : null}
         </span>
       );

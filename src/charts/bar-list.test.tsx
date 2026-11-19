@@ -64,11 +64,14 @@ describe("BarList", () => {
   it("makes a row's label a link when it has an href", () => {
     draw(<BarList {...base} rows={[{ label: "Search", value: 5, href: "/g" }]} total={5} />);
     expect(screen.getByRole("link", { name: "Search" })).toHaveAttribute("href", "/g");
+    // A class of its own, so a product's rule for its own links can leave it out.
+    expect(screen.getByRole("link", { name: "Search" })).toHaveClass("dc-bar-list-link");
   });
 
   it("puts a link to the whole report after the list", () => {
     draw(<BarList {...base} rows={ROWS.slice(0, 2)} total={TOTAL} seeAll={{ href: "/all", label: "See all sources" }} />);
     expect(screen.getByRole("link", { name: "See all sources" })).toHaveAttribute("href", "/all");
+    expect(screen.getByRole("link", { name: "See all sources" })).toHaveClass("dc-bar-list-more-link");
   });
 
   it("offers the same numbers as a table without bars", async () => {
