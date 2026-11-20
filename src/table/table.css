@@ -46,7 +46,6 @@
   .dc-table-column {
     padding: var(--dc-space-3) var(--dc-space-4) var(--dc-space-3) 0;
     border-block-end: var(--dc-border-width) solid var(--dc-color-border);
-    background: var(--dc-color-surface);
     color: var(--dc-color-text-muted);
     font-size: var(--dc-text-sm);
     font-weight: var(--dc-font-weight-semibold);
@@ -58,7 +57,6 @@
   .dc-table-cell {
     padding: var(--dc-space-3) var(--dc-space-4) var(--dc-space-3) 0;
     border-block-end: var(--dc-border-width) solid var(--dc-color-border);
-    background: var(--dc-color-surface);
     color: var(--dc-color-text);
     outline: none;
   }
@@ -128,23 +126,28 @@
   /* ---------- fixed first column and sticky header ---------- */
 
   /* The first column stays put while the rest scrolls. Its cells need a surface,
-     or the cells passing under them show through. */
+     or the cells passing under them show through. Every other cell is left
+     unpainted, so a table shows the surface it sits on; a container painted in
+     another colour sets --dc-color-surface on itself, and these follow it. */
   .dc-table-cell[data-row-header] {
     position: sticky;
     inset-inline-start: 0;
     z-index: 1;
+    background: var(--dc-color-surface);
   }
 
   .dc-table-column[data-row-header] {
     position: sticky;
     inset-inline-start: 0;
     z-index: 1;
+    background: var(--dc-color-surface);
   }
 
   .dc-table-select {
     position: sticky;
     inset-inline-start: 0;
     z-index: 1;
+    background: var(--dc-color-surface);
   }
 
   /* With a selection column in front, the fixed column sits beside it. */
@@ -157,6 +160,7 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 2;
+    background: var(--dc-color-surface);
   }
 
   /* The corner is in both the fixed column and the sticky header, so it stays

@@ -50,7 +50,8 @@ marks say something. In forced-colours mode the track is bordered in `CanvasText
 ## Departures
 
 - The earlier meter was drawn by hand because React Aria's meter once failed the accessibility
-  checks; it now uses React Aria's `Meter`, which passes.
+  checks; it now uses React Aria's `Meter`. Before React Aria Components 1.22 its role was
+  `meter progressbar`, which axe 4.13 and later reject, so the library asks for 1.22.1 or later.
 - It is a `role="meter"` element, so `valueLabel` replaces the value text as well as the figure.
 - `tone` is new; the earlier meter was always accent.
 - `marks` are placed by logical position, so they mirror in right-to-left languages.

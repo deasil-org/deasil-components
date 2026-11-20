@@ -7,6 +7,7 @@ import {
   type RadioProps as AriaRadioProps,
 } from "react-aria-components";
 import { FieldDescription, FieldErrorText, FieldLabel } from "../shared/field.tsx";
+import { joinIds } from "../shared/join-ids.ts";
 import { CheckDescription } from "./check-row.tsx";
 import "./check.css";
 
@@ -59,7 +60,7 @@ export function Radio({ children, description, ...props }: RadioProps) {
         {...props}
         id={props.id ?? generated}
         className="dc-radio"
-        aria-describedby={description ? descriptionId : undefined}
+        aria-describedby={joinIds(props["aria-describedby"], description ? descriptionId : undefined)}
       >
         <span className="dc-radio-dot" aria-hidden="true" />
         <span className="dc-check-label">{children}</span>

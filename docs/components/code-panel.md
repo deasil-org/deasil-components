@@ -38,6 +38,7 @@ import { CodePanel } from "deasil-components";
 | `tabs` | The blocks: `id`, `label`, `code`, and optionally `language`, `caption` and `copyLabel`. |
 | `label` | Names the panel (and the tab list), and each block as "label: tab name". |
 | `onCopied` | Called with the block's `id` once its code is on the clipboard. |
+| `keepAllTabs` | Keeps every tab's code in the page, hidden and inert but for the chosen tab's, so the page holds it all without script and a search of its source finds it. Off, only the chosen tab's code is drawn. |
 
 ## Variants
 

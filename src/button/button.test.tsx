@@ -247,6 +247,13 @@ describe("variant and tone pairs", () => {
     expect(BUTTON_CSS.includes("\n@layer dc.components {")).toBe(true);
     expect(BUTTON_CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
   });
+
+  // "anywhere" also lowers a button's narrowest width to one letter, so a
+  // table sizing its columns squeezed "Revoke" into "Revo ke". "break-word"
+  // breaks a word only when it cannot fit at all.
+  it("breaks a label inside a word only when the word cannot fit", () => {
+    expect(declarations(BUTTON_CSS, ".dc-button")["overflow-wrap"]).toBe("break-word");
+  });
 });
 
 describe("Link", () => {

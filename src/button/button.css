@@ -14,7 +14,7 @@
     font-weight: var(--dc-font-weight-semibold);
     text-align: center;
     text-decoration: none;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     cursor: pointer;
     outline: none;
     transition:

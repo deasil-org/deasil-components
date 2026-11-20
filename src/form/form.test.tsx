@@ -516,6 +516,11 @@ describe("FormActions", () => {
     expect(narrow).toContain(".dc-form-actions");
     expect(narrow).toMatch(/flex-direction:\s*column/);
   });
+
+  // The form is a grid, which would stretch a lone button across it.
+  it("keeps a button put straight in a form at its own width, as FormActions does", () => {
+    expect(FORM_CSS).toMatch(/\.dc-form > \.dc-button\s*\{[^}]*justify-self:\s*start/);
+  });
 });
 
 describe("FormMessage", () => {

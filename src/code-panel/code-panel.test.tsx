@@ -69,6 +69,23 @@ describe("CodePanel", () => {
     expect(screen.queryByText("Then restart.")).toBeNull();
   });
 
+  // A page whose code should be there without script, or found by a search
+  // of the page's source, keeps every tab's.
+  it("keeps every tab's code in the page with keepAllTabs, only the chosen tab's to use", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<CodePanel label="Install" tabs={TABS} keepAllTabs />);
+    for (const tab of TABS) expect(container.textContent).toContain(tab.code);
+    const panels = [...container.querySelectorAll(".dc-tab-panel")];
+    expect(panels).toHaveLength(3);
+    expect(panels.filter((panel) => panel.hasAttribute("inert"))).toHaveLength(2);
+    expect(panels[0]).not.toHaveAttribute("inert");
+    await user.click(screen.getByRole("tab", { name: "pnpm" }));
+    expect(panels[1]).not.toHaveAttribute("inert");
+    expect(panels[0]).toHaveAttribute("inert");
+    expect(container.textContent).toContain(TABS[0]!.code);
+    await expectNoAxeViolations(container);
+  });
+
   it("moves between tabs with the arrow keys", async () => {
     const user = userEvent.setup();
     render(<CodePanel label="Install" tabs={TABS} />);
@@ -142,6 +159,10 @@ describe("CodePanel styles", () => {
   it("scrolls the block sideways and lets its text be selected", () => {
     expect(CSS).toMatch(/\.dc-code-pre\s*\{[^}]*overflow-x:\s*auto/);
     expect(CSS).toMatch(/\.dc-code-pre\s*\{[^}]*user-select:\s*text/);
+  });
+
+  it("hides the tabs kept in the page but not chosen", () => {
+    expect(CSS).toMatch(/\.dc-code-panel \.dc-tab-panel\[inert\]\s*\{[^}]*display:\s*none/);
   });
 
   it("lets the tab list shrink and scroll inside the head", () => {

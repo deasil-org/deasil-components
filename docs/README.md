@@ -75,6 +75,7 @@ Every page in this folder. The [README](../README.md) shows how to install the l
 
 - [Container](components/container.md)
 - [Section](components/section.md)
+- [Panel](components/panel.md)
 
 ### Charts and maps
 

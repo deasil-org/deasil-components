@@ -1,0 +1,110 @@
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
+@layer dc.components {
+  /* A hairline card rather than a shadow, so a page of panels keeps one level.
+     The panel does not clip its content, which would cut off a focus ring at
+     its edge. */
+  .dc-panel {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    border: var(--dc-border-width) solid var(--dc-color-border);
+    border-radius: var(--dc-radius-panel);
+    background: var(--dc-color-surface);
+    color: var(--dc-color-text);
+  }
+
+  /* Raised, the panel is the surface for what it holds: a table inside paints
+     the cells that stay put in its colour. */
+  .dc-panel[data-surface="raised"] {
+    --dc-color-surface: var(--dc-color-surface-raised);
+  }
+
+  /* The heading over a hairline inset from the panel's sides, the content
+     lined up under it. On a narrow screen the actions wrap under the heading. */
+  .dc-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dc-space-2) var(--dc-space-3);
+    margin-inline: var(--dc-space-5);
+    padding-block: var(--dc-space-4) var(--dc-space-3);
+    border-block-end: var(--dc-border-width) solid var(--dc-color-border);
+  }
+
+  .dc-panel-title {
+    margin: 0;
+    min-inline-size: 0;
+    font-family: var(--dc-font-heading);
+    font-size: var(--dc-text-md);
+    line-height: var(--dc-text-md-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    color: var(--dc-color-text);
+  }
+
+  .dc-panel-heading {
+    display: grid;
+    gap: var(--dc-space-1);
+    min-inline-size: 0;
+  }
+
+  .dc-panel-description {
+    margin: 0;
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    color: var(--dc-color-text-muted);
+  }
+
+  .dc-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dc-space-2);
+  }
+
+  .dc-panel-body {
+    min-inline-size: 0;
+    padding: var(--dc-space-4) var(--dc-space-5) var(--dc-space-5);
+  }
+
+  .dc-panel-body[data-flush] {
+    padding: 0;
+  }
+
+  .dc-panel[data-tone="danger"] {
+    border-color: var(--dc-color-danger);
+  }
+
+  .dc-panel[data-tone="danger"] .dc-panel-title {
+    color: var(--dc-color-danger);
+  }
+
+  /* On a phone a heading with a description keeps its actions beside it, and
+     the description runs under both, rather than the actions squeezing it
+     into a narrow column. */
+  @media (max-width: 600px) {
+    .dc-panel-head:has(> .dc-panel-heading) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      row-gap: var(--dc-space-1);
+    }
+
+    .dc-panel-head > .dc-panel-heading {
+      display: contents;
+    }
+
+    .dc-panel-heading > .dc-panel-title {
+      grid-area: 1 / 1;
+    }
+
+    .dc-panel-heading > .dc-panel-description {
+      grid-column: 1 / -1;
+    }
+
+    .dc-panel-head > .dc-panel-actions {
+      grid-area: 1 / 2;
+      flex-wrap: nowrap;
+    }
+  }
+}

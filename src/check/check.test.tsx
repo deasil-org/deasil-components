@@ -256,6 +256,20 @@ describe("RadioGroup", () => {
     expect(screen.getByRole("radio", { name: "Free" })).toHaveAccessibleDescription(/No cost/);
   });
 
+  it("keeps an aria-describedby passed to a radio, beside its own description", () => {
+    render(
+      <>
+        <p id="note">Billed yearly</p>
+        <RadioGroup label="Plan" name="plan">
+          <Radio value="free" description="No cost" aria-describedby="note">
+            Free
+          </Radio>
+        </RadioGroup>
+      </>,
+    );
+    expect(screen.getByRole("radio", { name: "Free" })).toHaveAccessibleDescription("Billed yearly No cost");
+  });
+
   it("draws a dot element on every radio", () => {
     const { container } = render(build());
     expect(container.querySelectorAll(".dc-radio-dot")).toHaveLength(2);
@@ -321,6 +335,30 @@ describe("Switch", () => {
   it("is described by its description", () => {
     render(<Switch description="Email me">Alerts</Switch>);
     expect(screen.getByRole("switch")).toHaveAccessibleDescription("Email me");
+  });
+
+  // A product may describe a switch with text of its own, such as a note
+  // elsewhere on the page; that and the description both reach it.
+  it("keeps an aria-describedby passed to it, beside its own description", () => {
+    render(
+      <>
+        <p id="note">Sent on Mondays</p>
+        <Switch description="Email me" aria-describedby="note">
+          Alerts
+        </Switch>
+      </>,
+    );
+    expect(screen.getByRole("switch")).toHaveAccessibleDescription("Sent on Mondays Email me");
+  });
+
+  it("is described by an aria-describedby passed to it when it has no description", () => {
+    render(
+      <>
+        <p id="note">Sent on Mondays</p>
+        <Switch aria-describedby="note">Alerts</Switch>
+      </>,
+    );
+    expect(screen.getByRole("switch")).toHaveAccessibleDescription("Sent on Mondays");
   });
 
   it("is not focusable when disabled", async () => {

@@ -61,6 +61,12 @@ function rule(selector: string): string {
   return body;
 }
 
+/** The declarations of every rule whose selector is exactly `selector`, together. */
+function rules(selector: string): string {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return [...TABLE_CSS.matchAll(new RegExp(`(?:^|\\n)\\s*${escaped}\\s*\\{([^}]*)\\}`, "g"))].map((m) => m[1]).join("\n");
+}
+
 describe("Table", () => {
   it("is a grid named by its caption, with the first column as each row's header", () => {
     render(<Demo />);
@@ -332,6 +338,24 @@ describe("table styles", () => {
     const corner = zIndex(".dc-table[data-sticky-header] .dc-table-column[data-row-header]");
     expect(corner).toBeGreaterThan(zIndex(".dc-table[data-sticky-header] .dc-table-column"));
     expect(corner).toBeGreaterThan(zIndex(".dc-table-cell[data-row-header]"));
+  });
+
+  // A table on a raised card, or any surface but the page, shows that surface
+  // rather than a band of the page colour.
+  it("leaves its plain cells unpainted, so a table shows the surface it sits on", () => {
+    expect(rule(".dc-table-cell")).not.toMatch(/background/);
+    expect(rule(".dc-table-column")).not.toMatch(/background/);
+  });
+
+  it("paints the cells that stay put while the rest scrolls under them", () => {
+    for (const selector of [
+      ".dc-table-cell[data-row-header]",
+      ".dc-table-column[data-row-header]",
+      ".dc-table-select",
+      ".dc-table[data-sticky-header] .dc-table-column",
+    ]) {
+      expect(rules(selector), selector).toMatch(/background:\s*var\(--dc-color-surface\)/);
+    }
   });
 
   it("sticks the header only while stickyHeader is on", () => {

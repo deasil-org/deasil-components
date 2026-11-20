@@ -393,6 +393,11 @@ export const FIXTURES: Record<string, () => ReactElement> = {
       ]}
     />
   ),
+  Panel: () => (
+    <main.Panel heading="Members" actions={<button type="button">Invite</button>}>
+      Content
+    </main.Panel>
+  ),
   Container: () => <main.Container>Content</main.Container>,
   Section: () => (
     <main.Section heading="Pricing" headingLevel={3} surface="raised">
