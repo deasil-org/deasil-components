@@ -1,7 +1,32 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
+### New
+
+- `Panel`: a bordered group under its own heading, set over an inset rule, with an optional
+  description under the heading and actions at the head's end. It has a `raised` surface, which
+  what it holds shares, a `flush` body for content that draws its own edges, and a `danger` tone.
+- `Select` takes `emptyOption`, an entry, first in the list, that chooses nothing: it reports
+  `null` and a form posts an empty value. React Aria's Select cannot otherwise go back to nothing.
+- `CodePanel` takes `keepAllTabs`, which keeps every tab's code in the page, hidden and inert but
+  for the chosen tab's, so the page holds it all without script.
+
+### Fixed
+
+- A `Table` no longer paints its cells, so a table on a card or any other surface shows that
+  surface rather than a band of the page colour. The cells that stay put while the rest scrolls
+  under them, the first column and a sticky header, are still painted, in `--dc-color-surface`.
+- A button in a table's cell keeps its label whole. It used to break a word, such as "Revoke",
+  to let the table narrow the column.
+- A `Switch` or a `Radio` keeps an `aria-describedby` passed to it, beside its own description,
+  where it used to drop it.
+- A button put straight in a `Form` keeps its own width, as it does inside `FormActions`, rather than
+  stretching across the form.
+- On a phone, `AuthLayout` keeps the form and its aside at the top of a window taller than both,
+  where it opened a gap under the form.
+- The library asks for React Aria Components 1.22.1 or later. Before 1.22 a `Meter`'s role was
+  `meter progressbar`, which axe 4.13 and later reject.
 - Forms with `labelPlacement="side"` no longer leave empty space under a field that has no
   description or error: the label takes only the first row of the field's grid.
 - Line and retention charts keep room above the drawing for the top value label, which was clipped
