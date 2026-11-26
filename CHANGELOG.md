@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2
+
+### Fixed
+
+- An autofilled field is tinted edge to edge. A browser paints its own fill on the input it
+  autofills, which is narrower than the field's box, so a saved email, password or one-time code
+  showed as a coloured box short of the field's edges. The input now covers that fill with the
+  box's, and the box takes `--dc-color-accent-soft` while it holds an autofilled value.
+
 ## 0.1.1
 
 ### New
