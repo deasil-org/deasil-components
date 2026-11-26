@@ -35,6 +35,9 @@
   }
 
   .dc-field-group {
+    /* The box's fill, which an input inside shares to cover a browser's
+       autofill colour. */
+    --dc-field-fill: var(--dc-color-surface);
     display: flex;
     align-items: center;
     gap: var(--dc-space-2);
@@ -43,8 +46,34 @@
     padding: 0 var(--dc-space-3);
     border: var(--dc-border-width) solid var(--dc-color-border-strong);
     border-radius: var(--dc-radius-control);
-    background: var(--dc-color-surface);
+    background: var(--dc-field-fill);
     color: var(--dc-color-text);
+  }
+
+  /* A browser paints an autofilled input's own fill, which cannot be
+     overridden, only covered, and the input is narrower than the box by its
+     padding: the fill showed as a box short of the field's edges. The input
+     covers it with the box's fill, and the box shows the field was filled,
+     edge to edge. One pseudo-class per rule: a browser that does not know one
+     drops the whole rule it is in. */
+  .dc-field-group:has(input:autofill) {
+    --dc-field-fill: var(--dc-color-accent-soft);
+  }
+
+  .dc-field-group:has(input:-webkit-autofill) {
+    --dc-field-fill: var(--dc-color-accent-soft);
+  }
+
+  .dc-field-group input:autofill {
+    box-shadow: inset 0 0 0 100vmax var(--dc-field-fill);
+    -webkit-text-fill-color: var(--dc-color-text);
+    caret-color: var(--dc-color-text);
+  }
+
+  .dc-field-group input:-webkit-autofill {
+    box-shadow: inset 0 0 0 100vmax var(--dc-field-fill);
+    -webkit-text-fill-color: var(--dc-color-text);
+    caret-color: var(--dc-color-text);
   }
 
   .dc-field-group[data-hovered] {
