@@ -1,6 +1,6 @@
 # deasil-components
 
-A private React component library built on React Aria Components. It provides accessible, themeable building blocks, charts and views, styled through design tokens so each product keeps its own look.
+A React component library built on React Aria Components. It provides accessible, themeable building blocks, charts and views, styled through design tokens so each product keeps its own look.
 
 - Accessible by construction: React Aria supplies keyboard, focus and screen-reader behaviour, and every component is tested with axe.
 - Themeable: every colour, size and font is a `--dc-*` custom property set by a theme. Three themes ship, and [writing another](docs/theming.md) is one CSS file and one TypeScript file.
@@ -220,3 +220,7 @@ Every component has a page with its anatomy, props, variants and departures from
 - [Hero](docs/components/hero.md)
 - [PricingTable](docs/components/pricing-table.md)
 - [Questions](docs/components/questions.md)
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The library is released under the MIT licence.
+
 ## 0.1.2
 
 ### Fixed

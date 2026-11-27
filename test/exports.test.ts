@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, it } from "vitest";
 import pkg from "../package.json" with { type: "json" };
@@ -13,13 +13,18 @@ it("exports every entry point and each resolves to a file", () => {
   }
 });
 
-it("is private", () => {
+// Installed from git, pinned to a tag, so never published to npm by mistake.
+it("is not published to npm", () => {
   expect(pkg.private).toBe(true);
 });
 
-it("package.json contains no email address other than darlesson@gmail.com", () => {
-  const emails = JSON.stringify(pkg).match(/[\w.+-]+@[a-z][\w-]*\.[a-z][\w.]*/gi) ?? [];
-  for (const email of emails) {
-    expect(email).toBe("darlesson@gmail.com");
-  }
+it("is released under the MIT licence, in package.json and in LICENSE", () => {
+  expect(pkg.license).toBe("MIT");
+  const licence = readFileSync(resolve(root, "LICENSE"), "utf8");
+  expect(licence).toMatch(/^MIT License\n\nCopyright \(c\) 2026 Deasil\n/);
+  expect(licence).toContain("Permission is hereby granted, free of charge");
+});
+
+it("package.json contains no email address", () => {
+  expect(JSON.stringify(pkg)).not.toMatch(/[\w.+-]+@[a-z][\w-]*\.[a-z]/i);
 });
