@@ -74,11 +74,11 @@
     align-self: stretch;
   }
 
-  .dc-code-head .dc-tab-list > li {
-    flex: none;
-  }
-
+  /* Every tab keeps the width of its name, which never wraps: on a narrow
+     screen the list scrolls rather than squeezing the names over each other.
+     Set on the tab itself, which React Aria draws as a div. */
   .dc-code-panel .dc-tab {
+    flex: none;
     color: var(--dc-color-code-comment);
     font-size: var(--dc-text-sm);
     line-height: var(--dc-text-sm-line-height);
