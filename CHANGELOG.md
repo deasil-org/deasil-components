@@ -1,10 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 
 ### Changed
 
 - The library is released under the MIT licence.
+
+### Fixed
+
+- A `CodePanel`'s tab names no longer run over each other on a narrow screen. Each tab now
+  keeps the width of its name, and the list scrolls sideways when they do not fit. The rule that
+  meant to keep them from shrinking named an `li`, and React Aria draws a tab as a `div`.
 
 ## 0.1.2
 

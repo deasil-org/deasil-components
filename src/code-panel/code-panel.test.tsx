@@ -178,3 +178,16 @@ describe("CodePanel styles", () => {
     expect(forced).toMatch(/\.dc-copy-button\[data-state="failed"\][^}]*CanvasText/);
   });
 });
+
+describe("the tabs on a narrow screen", () => {
+  // Each tab's name never wraps, so a tab narrower than its name spills it
+  // over its neighbour's. The list scrolls sideways instead: every tab keeps
+  // its own width. React Aria draws a tab as a div, not an li, so the rule
+  // must name the tab itself.
+  it("keeps every tab as wide as its name", () => {
+    render(<CodePanel label="Code" tabs={[{ id: "a", label: "Website", code: "x" }, { id: "b", label: "Browser extension", code: "y" }]} />);
+    const tab = screen.getAllByRole("tab")[0]!;
+    expect(tab.tagName).not.toBe("LI");
+    expect(CSS).toMatch(/\.dc-code-panel \.dc-tab\s*\{[^}]*flex:\s*none/);
+  });
+});
