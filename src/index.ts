@@ -11,6 +11,7 @@ export * from "./table/index.ts";
 export * from "./tag-group/index.ts";
 export * from "./badge/index.ts";
 export * from "./progress/index.ts";
+export * from "./slider/index.ts";
 export * from "./skeleton/index.ts";
 export * from "./empty-state/index.ts";
 export * from "./tabs/index.ts";

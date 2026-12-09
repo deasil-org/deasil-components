@@ -241,6 +241,7 @@ export const FIXTURES: Record<string, () => ReactElement> = {
     />
   ),
   ProgressBar: () => <main.ProgressBar label="Importing" isIndeterminate />,
+  Slider: () => <main.Slider label="Volume" defaultValue={40} />,
   Skeleton: () => <main.Skeleton lines={4} />,
   EmptyState: () => (
     <main.EmptyState
