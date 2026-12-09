@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.4
+
+### New
+
+- `Slider`: one value picked along a range by dragging a thumb, such as a volume. It takes a
+  visible `label` or an `aria-label`, React Aria's `formatOptions` for the figure, and an upright
+  `orientation`. With a visible label the figure sits at the end of the label's line; with only an
+  `aria-label` it follows the track, so the slider fits in a row of other controls. `showValue`
+  hides the figure, which is still read out.
+
 ## 0.1.3
 
 ### Changed

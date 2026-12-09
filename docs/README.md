@@ -28,6 +28,7 @@ Every page in this folder. The [README](../README.md) shows how to install the l
 - [TextField](components/text-field.md)
 - [SearchField](components/search-field.md)
 - [NumberField](components/number-field.md)
+- [Slider](components/slider.md)
 - [CodeField](components/code-field.md)
 - [Checkbox, CheckboxGroup, RadioGroup and Switch](components/checkbox.md)
 - [Select](components/select.md)

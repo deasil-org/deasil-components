@@ -1,0 +1,171 @@
+@layer dc.reset, dc.base, dc.theme, dc.components, dc.adapt;
+
+@layer dc.components {
+  .dc-slider {
+    --slider-thumb: 1.25rem;
+    --slider-length: 10rem;
+    display: grid;
+    gap: var(--dc-space-2);
+    min-inline-size: 0;
+    font-family: var(--dc-font-body);
+  }
+
+  /* With only an aria-label, the figure follows the track on the same line. */
+  .dc-slider:not(:has(.dc-slider-head)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .dc-slider-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--dc-space-3);
+  }
+
+  .dc-slider-label {
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-weight: var(--dc-font-weight-medium);
+    color: var(--dc-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .dc-slider-output {
+    min-inline-size: 4ch;
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-text-sm-line-height);
+    font-weight: var(--dc-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    color: var(--dc-color-text);
+  }
+
+  /* The track is the area that takes a press: the thumb's height, wider than
+     the groove drawn across it. */
+  .dc-slider-track {
+    position: relative;
+    block-size: var(--slider-thumb);
+    touch-action: none;
+  }
+
+  .dc-slider-track::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    block-size: var(--dc-space-1);
+    translate: 0 -50%;
+    border-radius: var(--dc-radius-pill);
+    background: var(--dc-color-neutral-soft);
+  }
+
+  /* Its side is set inline, from the locale's direction, as the thumb's is. */
+  .dc-slider-fill {
+    position: absolute;
+    inset-block-start: 50%;
+    block-size: var(--dc-space-1);
+    translate: 0 -50%;
+    border-radius: var(--dc-radius-pill);
+    background: var(--dc-color-accent);
+    pointer-events: none;
+  }
+
+  /* React Aria places the thumb along the track and centres it on that point. */
+  .dc-slider-thumb {
+    inset-block-start: 50%;
+    inline-size: var(--slider-thumb);
+    block-size: var(--slider-thumb);
+    box-sizing: border-box;
+    border: calc(var(--dc-border-width) * 2) solid var(--dc-color-accent);
+    border-radius: var(--dc-radius-pill);
+    background: var(--dc-color-surface-raised);
+    box-shadow: var(--dc-shadow-raised);
+  }
+
+  .dc-slider-thumb[data-focus-visible] {
+    outline: var(--dc-focus-ring-width) solid var(--dc-color-focus);
+    outline-offset: var(--dc-focus-ring-offset);
+  }
+
+  .dc-slider-thumb[data-dragging] {
+    background: var(--dc-color-accent-soft);
+  }
+
+  /* Upright: the track runs from the bottom up, and the figure sits under it. */
+  .dc-slider[data-orientation="vertical"] {
+    grid-template-columns: auto;
+    justify-items: center;
+  }
+
+  .dc-slider[data-orientation="vertical"] .dc-slider-track {
+    inline-size: var(--slider-thumb);
+    block-size: var(--slider-length);
+  }
+
+  /* React Aria's translate centres the thumb from its left edge in either
+     direction, so the upright parts are centred with left, not a logical side. */
+  .dc-slider[data-orientation="vertical"] .dc-slider-track::before {
+    inset-inline: auto;
+    inset-block: 0;
+    left: 50%;
+    inline-size: var(--dc-space-1);
+    block-size: auto;
+    translate: -50% 0;
+  }
+
+  .dc-slider[data-orientation="vertical"] .dc-slider-fill {
+    inset-inline: auto;
+    inset-block-start: auto;
+    inset-block-end: 0;
+    left: 50%;
+    inline-size: var(--dc-space-1);
+    translate: -50% 0;
+  }
+
+  .dc-slider[data-orientation="vertical"] .dc-slider-thumb {
+    left: 50%;
+  }
+
+  .dc-slider[data-disabled] {
+    opacity: var(--dc-opacity-disabled);
+  }
+
+  .dc-slider[data-disabled] .dc-slider-thumb {
+    box-shadow: none;
+  }
+
+  @media (pointer: coarse) {
+    .dc-slider {
+      --slider-thumb: var(--dc-touch-target);
+    }
+  }
+
+  /* ---------- forced colours ---------- */
+
+  /* Backgrounds and shadows are dropped, so the groove is bordered, the fill is
+     Highlight and the thumb a button with its own edge. */
+  @media (forced-colors: active) {
+    .dc-slider-track::before {
+      border: var(--dc-border-width) solid CanvasText;
+    }
+
+    .dc-slider-fill {
+      background: Highlight;
+    }
+
+    .dc-slider-thumb,
+    .dc-slider-thumb[data-dragging] {
+      border: calc(var(--dc-border-width) * 2) solid ButtonText;
+      background: ButtonFace;
+    }
+
+    .dc-slider-thumb[data-focus-visible] {
+      outline-color: Highlight;
+    }
+
+    .dc-slider[data-disabled] .dc-slider-thumb {
+      border-color: GrayText;
+    }
+  }
+}
