@@ -1,4 +1,14 @@
-# pnpm 11 blocks dependency build scripts until approved. esbuild is
+# pnpm blocks dependency build scripts until approved. esbuild is
 # first-party tooling that Vite and Storybook need.
 allowBuilds:
   esbuild: true
+
+# Dependencies are written as exact versions: `pnpm add` saves 1.2.3, never ^1.2.3.
+saveExact: true
+
+# A release is not installed until it has been public for 6 days (8640
+# minutes), so a compromised or broken release is usually caught first.
+minimumReleaseAge: 8640
+
+# Peer dependencies are installed with the package that asks for them.
+autoInstallPeers: true

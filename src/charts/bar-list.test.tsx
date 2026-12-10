@@ -48,7 +48,12 @@ describe("BarList", () => {
   it("sizes each bar against the largest row and hides the bars from assistive technology", () => {
     const { container } = draw(<BarList {...base} rows={ROWS.slice(0, 2)} total={TOTAL} />);
     const bars = [...container.querySelectorAll<HTMLElement>(".dc-bar-list-bar")];
-    expect(bars.map((bar) => bar.style.inlineSize)).toEqual(["100%", `${(1311 / 2104) * 100}%`]);
+    // Compared as numbers: the style serializes a percentage to six significant
+    // digits, as browsers do (jsdom from 31), so "62.3099%", not the full float.
+    const sizes = bars.map((bar) => bar.style.inlineSize);
+    expect(sizes.every((size) => size.endsWith("%"))).toBe(true);
+    expect(parseFloat(sizes[0]!)).toBe(100);
+    expect(parseFloat(sizes[1]!)).toBeCloseTo((1311 / 2104) * 100, 3);
     for (const bar of bars) expect(bar.closest(".dc-bar-list-track")).toHaveAttribute("aria-hidden", "true");
   });
 
