@@ -19,5 +19,8 @@ it("asks the product for @internationalized/date, in React Aria Components' rang
 // attributes, so a product on 1.21 failed its own checks.
 it("asks for React Aria Components 1.22.1 or later", () => {
   expect(pkg.peerDependencies["react-aria-components"]).toBe("^1.22.1");
-  expect(pkg.devDependencies["react-aria-components"]).toBe("^1.22.1");
+  // Developed against one exact version, as every dependency is, within that range.
+  const [major, minor, patch] = pkg.devDependencies["react-aria-components"].split(".").map(Number);
+  expect(pkg.devDependencies["react-aria-components"]).toMatch(/^\d+\.\d+\.\d+$/);
+  expect(major === 1 && (minor > 22 || (minor === 22 && patch >= 1))).toBe(true);
 });
