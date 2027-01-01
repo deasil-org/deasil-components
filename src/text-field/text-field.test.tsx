@@ -351,6 +351,10 @@ describe("SearchField", () => {
     expect(onClear).toHaveBeenCalled();
   });
 
+  it("hides the clear button a browser draws, so only its own shows", () => {
+    expect(declarations(FIELD_CSS, ".dc-field-input::-webkit-search-cancel-button")).toEqual({ display: "none" });
+  });
+
   it("clears with Escape", async () => {
     const user = userEvent.setup();
     render(<SearchField label="Find" defaultValue="abc" />);

@@ -14,7 +14,7 @@ A React component library built on React Aria Components. It provides accessible
 Install straight from git, pinned to a tag:
 
 ```json
-"deasil-components": "github:deasil-org/deasil-components#v0.1.4"
+"deasil-components": "github:deasil-org/deasil-components#v0.1.5"
 ```
 
 React, React DOM, React Aria Components and `@internationalized/date` are peer dependencies:
