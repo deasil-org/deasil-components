@@ -35,6 +35,12 @@
     cursor: not-allowed;
   }
 
+  /* Chrome, Edge and Safari draw a clear button of their own on a search
+     input, beside the one SearchField has. */
+  .dc-field-input::-webkit-search-cancel-button {
+    display: none;
+  }
+
   /* A multi-line field grows with its text up to eight lines, then scrolls.
      Where field-sizing is unsupported it stays at its three rows and scrolls. */
   .dc-field-input[data-multiline] {

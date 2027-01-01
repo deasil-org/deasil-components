@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5
+
+### Fixed
+
+- A `SearchField` with text in it shows one clear button. Chrome, Edge and Safari draw one of
+  their own on a search input, which sat beside the field's.
+
 ## 0.1.4
 
 ### New
